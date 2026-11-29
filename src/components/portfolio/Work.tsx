@@ -8,7 +8,7 @@ import {
   Maximize2,
   X,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence, useReducedMotion } from 'framer-motion';
 import {
   portfolioProjects,
   type PortfolioProject,
@@ -59,6 +59,22 @@ export default function Work({ activeProject = null }: WorkProps) {
   const [activeFilter, setActiveFilter] = useState<'All' | ProjectCategory>('All');
   const [viewMode, setViewMode] = useState<'grid' | 'list'>('grid');
   const [selectedLogo, setSelectedLogo] = useState<number | null>(null);
+
+  // List-view floating preview: a small thumbnail that follows the pointer
+  // over list rows. Fine-pointer desktops only; off for touch and reduced
+  // motion, where it would be useless or unwanted.
+  const prefersReducedMotion = useReducedMotion();
+  const [listPreviewEnabled, setListPreviewEnabled] = useState(false);
+  const [listPreview, setListPreview] = useState<PortfolioProject | null>(null);
+  const [previewPos, setPreviewPos] = useState({ x: 0, y: 0 });
+
+  useEffect(() => {
+    const media = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const update = () => setListPreviewEnabled(media.matches && !prefersReducedMotion);
+    update();
+    media.addEventListener('change', update);
+    return () => media.removeEventListener('change', update);
+  }, [prefersReducedMotion]);
 
   const visibleProjects =
     activeFilter === 'All'
@@ -359,7 +375,7 @@ export default function Work({ activeProject = null }: WorkProps) {
             {visibleProjects.map((project) => (
               <article
                 key={project.slug}
-                className="group"
+                className="group transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] hover:-translate-y-1 hover:shadow-[0_18px_40px_-18px_rgba(52,54,56,0.35)]"
               >
                 <div className="relative">
                   <Link
@@ -422,6 +438,17 @@ export default function Work({ activeProject = null }: WorkProps) {
                 key={project.slug}
                 to={`/work/${project.slug}`}
                 className="group grid grid-cols-1 items-center gap-6 py-7 transition-colors hover:bg-paper-raised/70 md:grid-cols-12"
+                onMouseEnter={() => {
+                  if (listPreviewEnabled) setListPreview(project);
+                }}
+                onMouseMove={(e) => {
+                  if (!listPreviewEnabled) return;
+                  setPreviewPos({
+                    x: Math.min(e.clientX + 24, window.innerWidth - 288),
+                    y: Math.max(16, e.clientY - 96),
+                  });
+                }}
+                onMouseLeave={() => setListPreview(null)}
               >
                 <div className="md:col-span-5">
                   <h2 className="font-serif text-2xl text-graphite transition-transform duration-300 group-hover:translate-x-2 sm:text-3xl">
@@ -444,6 +471,23 @@ export default function Work({ activeProject = null }: WorkProps) {
                 </div>
               </Link>
             ))}
+          </div>
+        )}
+
+        {/* Floating image preview that follows the pointer over list rows */}
+        {viewMode === 'list' && listPreview && (
+          <div
+            aria-hidden="true"
+            className="pointer-events-none fixed z-[70]"
+            style={{ left: previewPos.x, top: previewPos.y }}
+          >
+            <img
+              src={listPreview.image}
+              alt=""
+              width={256}
+              height={170}
+              className="h-44 w-64 border border-stone object-cover shadow-[0_18px_40px_-12px_rgba(52,54,56,0.45)]"
+            />
           </div>
         )}
 

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import Work from '../components/portfolio/Work';
 import SEO from '../components/SEO';
+import SectionLinework from '../components/brand/SectionLinework';
 import PhotographySection from '../components/portfolio/PhotographySection';
 import { portfolioProjects } from '../data/projects';
 
@@ -89,6 +90,7 @@ export default function WorkPage() {
           jsonLd={workCollectionSchema}
         />
       )}
+      {!activeProject && <SectionLinework className="border-b border-stone bg-paper py-10" />}
       <Work activeProject={activeProject} />
       {!activeProject && <PhotographySection />}
     </div>

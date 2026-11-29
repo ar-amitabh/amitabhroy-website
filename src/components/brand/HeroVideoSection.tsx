@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react';
+import { useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { motion, useReducedMotion, useScroll, useTransform, type Variants } from 'framer-motion';
 import { ArrowDown, ArrowRight, Download } from 'lucide-react';
 
 const NAME_TEXT = 'Amitabh Chondro Roy';
@@ -7,22 +8,15 @@ const TITLE_TEXT = 'ARCHITECT & URBAN PLANNING RESEARCHER';
 const SUBTITLE_TEXT =
   'Human-centred, climate-responsive and sustainable design, informed by architecture, urban planning and research.';
 
-type Stage =
-  | 'waiting'
-  | 'typing-name'
-  | 'pause-after-name'
-  | 'typing-title'
-  | 'pause-after-title'
-  | 'typing-subtitle'
-  | 'blinking-caret'
-  | 'fading-caret'
-  | 'done';
-
 /**
  * Renders every character in the DOM from the start so there is zero layout shift
  * and search engines / No-JS visitors have the complete text in the initial HTML.
  * Words are wrapped in `whitespace-nowrap` spans so line breaks are fixed from frame 0,
  * and individual character spans toggle opacity from 0 to 1.
+ *
+ * The old letter-by-letter typing effect is gone: the hero now reveals as
+ * whole blocks (see the staggered variants below), so the name is never
+ * seen half-typed.
  */
 function CharacterStream({
   text,
@@ -88,71 +82,69 @@ function CharacterStream({
   );
 }
 
+/* Staggered block entrance: name, title, subtitle, buttons, scroll cue —
+   each 0.5s, 12px rise, 0.08s apart. Fast on purpose: the curtain already
+   covered the wait, so the hero should arrive, not dawdle. */
+const containerVariants: Variants = {
+  hidden: {},
+  show: { transition: { staggerChildren: 0.08, delayChildren: 0.05 } },
+};
+
+const itemVariants: Variants = {
+  hidden: { opacity: 0, y: 12 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.22, 1, 0.36, 1] },
+  },
+};
+
 export default function HeroVideoSection() {
-  // Hero text renders in full on first paint — the old letter-by-letter
-  // typing effect is removed: it delayed the H1 and left it half-visible.
-  const [imageSettled, setImageSettled] = useState(true);
-  const [nameCount] = useState(NAME_TEXT.length);
-  const [titleCount] = useState(TITLE_TEXT.length);
-  const [subtitleCount] = useState(SUBTITLE_TEXT.length);
-  const [stage] = useState<Stage>('done');
-  const [showButtons] = useState(true);
+  const reduceMotion = useReducedMotion();
+  const sectionRef = useRef<HTMLElement>(null);
 
-  useEffect(() => {
-    setImageSettled(true);
-  }, []);
-
-  const isCaretOnName = stage === 'typing-name' || stage === 'pause-after-name';
-  const isCaretOnTitle = stage === 'typing-title' || stage === 'pause-after-title';
-  const isCaretOnSubtitle =
-    stage === 'typing-subtitle' || stage === 'blinking-caret' || stage === 'fading-caret';
-
-  const caretPhase =
-    stage === 'blinking-caret'
-      ? 'blinking'
-      : stage === 'fading-caret'
-        ? 'fading'
-        : stage === 'done'
-          ? 'hidden'
-          : 'solid';
+  // Scroll parallax: the poster drifts down and zooms slightly while the
+  // copy rises and fades, so the hero feels deep instead of flat.
+  const { scrollYProgress } = useScroll({
+    target: sectionRef,
+    offset: ['start start', 'end start'],
+  });
+  const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
+  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
+  const copyY = useTransform(scrollYProgress, [0, 1], [0, -56]);
+  const copyOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
   return (
     <section
       id="home"
       aria-label="Introduction"
+      ref={sectionRef}
       className="relative min-h-[100svh] w-full overflow-hidden bg-[#1E2021] select-none sm:select-auto"
     >
-      <style>{`
-        @keyframes caretBlink {
-          0%, 100% { opacity: 1; }
-          50% { opacity: 0; }
-        }
-        @media (prefers-reduced-motion: reduce) {
-          .tw-char, .tw-reveal {
-            opacity: 1 !important;
-            transform: none !important;
-          }
-          .tw-caret {
-            display: none !important;
-          }
-        }
-      `}</style>
-
-      {/* Full-Screen Architectural Hero Image (WebP with JPG fallback, fetchpriority="high") */}
-      <picture className="pointer-events-none absolute inset-0 h-full w-full">
-        <source srcSet="/hero-courtyard-poster.webp" type="image/webp" />
-        <img
-          src="/hero-courtyard-poster.jpg"
-          alt="Human-Centered Work Environment at Rangpur Hi-Tech Park — shaded central courtyard, water plaza and planted terraces"
-          width={1920}
-          height={1080}
-          fetchPriority="high"
-          decoding="sync"
-          className={`h-full w-full object-cover object-center transition-transform duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            imageSettled ? 'scale-100' : 'scale-[1.04]'
-          }`}
-        />
-      </picture>
+      {/* Full-Screen Architectural Hero Image (WebP with JPG fallback, fetchpriority="high").
+          Settles from scale 1.06 on load; parallax (outer wrapper) is separate
+          so the two transforms never fight. */}
+      <motion.div
+        aria-hidden="true"
+        style={reduceMotion ? undefined : { y: bgY, scale: bgScale }}
+        className="pointer-events-none absolute -inset-y-[10%] inset-x-0"
+      >
+        <picture className="block h-full w-full">
+          <source srcSet="/hero-courtyard-poster.webp" type="image/webp" />
+          <motion.img
+            src="/hero-courtyard-poster.jpg"
+            alt="Human-Centered Work Environment at Rangpur Hi-Tech Park — shaded central courtyard, water plaza and planted terraces"
+            width={1920}
+            height={1080}
+            fetchPriority="high"
+            decoding="sync"
+            initial={reduceMotion ? false : { scale: 1.06 }}
+            animate={{ scale: 1 }}
+            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
+            className="h-full w-full object-cover object-center"
+          />
+        </picture>
+      </motion.div>
 
       {/* Legibility Gradients (WCAG >= 4.5:1 while keeping building & people clear) */}
       <div
@@ -167,58 +159,66 @@ export default function HeroVideoSection() {
         }}
       />
 
-      {/* Bottom-left placement on 12-column grid: 20px side margin mobile, 64px desktop, 96px above bottom */}
-      <div className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pb-24 pt-28 lg:px-16">
+      {/* Bottom-left placement on 12-column grid: 20px side margin mobile, 64px desktop, 96px above bottom.
+          This wrapper is also the stagger parent (containerVariants carries
+          no visual values, so it never fights the parallax y/opacity above). */}
+      <motion.div
+        variants={containerVariants}
+        initial={reduceMotion ? false : 'hidden'}
+        animate="show"
+        style={reduceMotion ? undefined : { y: copyY, opacity: copyOpacity }}
+        className="relative z-10 mx-auto flex min-h-[100svh] max-w-[1440px] flex-col justify-end px-5 pb-24 pt-28 lg:px-16"
+      >
         <div className="grid grid-cols-1 lg:grid-cols-12">
           <div className="lg:col-span-10">
             {/* 1. Name in Instrument Serif, clamp(3.5rem, 9vw, 9rem), Paper #F6F4EF */}
-            <h1
+            <motion.h1
+              variants={itemVariants}
               aria-label={NAME_TEXT}
               className="font-serif font-normal tracking-[-0.02em] text-[#F6F4EF] leading-[0.98]"
               style={{ fontSize: 'clamp(3.5rem, 9vw, 9rem)' }}
             >
               <CharacterStream
                 text={NAME_TEXT}
-                revealedCount={nameCount}
-                showCaret={isCaretOnName}
-                caretPhase={caretPhase}
+                revealedCount={NAME_TEXT.length}
+                showCaret={false}
+                caretPhase="hidden"
               />
-            </h1>
+            </motion.h1>
 
             {/* 2. Title in DM Mono, uppercase, 0.08em letter spacing, 14px, Paper #F6F4EF */}
-            <p
+            <motion.p
+              variants={itemVariants}
               aria-label={TITLE_TEXT}
               className="mt-4 font-mono text-[14px] uppercase tracking-[0.08em] text-[#F6F4EF]"
             >
               <CharacterStream
                 text={TITLE_TEXT}
-                revealedCount={titleCount}
-                showCaret={isCaretOnTitle}
-                caretPhase={caretPhase}
+                revealedCount={TITLE_TEXT.length}
+                showCaret={false}
+                caretPhase="hidden"
               />
-            </p>
+            </motion.p>
 
             {/* 3. Subtitle in Manrope 400, 18-20px, max-width 560px, Paper #F6F4EF */}
-            <p
+            <motion.p
+              variants={itemVariants}
               aria-label={SUBTITLE_TEXT}
               className="mt-3 max-w-[560px] font-sans font-normal leading-[1.6] text-[#F6F4EF]"
               style={{ fontSize: 'clamp(1.125rem, 1.35vw, 1.25rem)' }}
             >
               <CharacterStream
                 text={SUBTITLE_TEXT}
-                revealedCount={subtitleCount}
-                showCaret={isCaretOnSubtitle}
-                caretPhase={caretPhase}
+                revealedCount={SUBTITLE_TEXT.length}
+                showCaret={false}
+                caretPhase="hidden"
               />
-            </p>
+            </motion.p>
 
-            {/* 4. Buttons ("View work" primary & "Download CV" secondary) fade up (350ms) after caret fades */}
-            <div
-              className={`tw-reveal mt-7 flex flex-wrap items-center gap-4 transition-[opacity,transform] duration-[350ms] ease-out ${
-                showButtons
-                  ? 'translate-y-0 opacity-100'
-                  : 'pointer-events-none translate-y-3 opacity-0'
-              }`}
+            {/* 4. Buttons ("View work" primary & "Download CV" secondary) */}
+            <motion.div
+              variants={itemVariants}
+              className="mt-7 flex flex-wrap items-center gap-4"
             >
               <Link
                 to="/work"
@@ -235,22 +235,21 @@ export default function HeroVideoSection() {
                 <Download size={16} strokeWidth={1.75} aria-hidden="true" />
                 Download CV
               </a>
-            </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Small scroll cue at bottom */}
-        <a
+        <motion.a
+          variants={itemVariants}
           href="#selected-work"
           aria-label="Scroll to selected work"
-          className={`tw-reveal absolute bottom-7 left-5 lg:left-16 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F6F4EF]/80 transition-[opacity,transform,color] duration-[350ms] ease-out hover:text-[#F6F4EF] ${
-            showButtons ? 'translate-y-0 opacity-100' : 'pointer-events-none translate-y-2 opacity-0'
-          }`}
+          className="absolute bottom-7 left-5 lg:left-16 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.08em] text-[#F6F4EF]/80 transition-colors duration-[350ms] ease-out hover:text-[#F6F4EF]"
         >
           <span>Scroll</span>
           <ArrowDown size={13} strokeWidth={1.5} aria-hidden="true" />
-        </a>
-      </div>
+        </motion.a>
+      </motion.div>
     </section>
   );
 }

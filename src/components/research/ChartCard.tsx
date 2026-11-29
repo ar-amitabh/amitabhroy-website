@@ -1,5 +1,6 @@
 import type { ReactNode } from 'react';
 import { useId } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 
 export type CardTone = 'green' | 'blue' | 'amber' | 'violet' | 'teal' | 'rose';
 
@@ -36,6 +37,7 @@ export default function ChartCard({
   children,
 }: ChartCardProps) {
   const headingId = useId();
+  const reduceMotion = useReducedMotion();
 
   return (
     <section
@@ -52,6 +54,16 @@ export default function ChartCard({
           <h3 id={headingId} className="mt-1 font-serif text-xl sm:text-2xl text-graphite">
             {title}
           </h3>
+          {/* 2px Terracotta rule that draws left → right as the card enters
+              view. Decorative only; it carries no data. */}
+          <motion.div
+            aria-hidden="true"
+            className="mt-3 h-0.5 w-16 origin-left bg-terracotta"
+            initial={reduceMotion ? false : { scaleX: 0 }}
+            whileInView={{ scaleX: 1 }}
+            viewport={{ once: true, amount: 0.5 }}
+            transition={{ duration: 0.5, ease: 'easeOut' }}
+          />
         </div>
         <div className="flex shrink-0 flex-wrap items-center gap-2">
           <span

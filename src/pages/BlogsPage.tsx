@@ -116,7 +116,7 @@ export default function BlogsPage() {
                 <Link
                   to={`/blogs/${encodeURIComponent(featured.slug)}`}
                   aria-label={`Read ${featured.title}`}
-                  data-cursor="view"
+                  data-cursor="read"
                   className="group order-1 overflow-hidden border border-stone bg-stone/25 lg:order-2 lg:col-span-6"
                 >
                   {sanitizeUrl(featured.image) ? (
@@ -188,7 +188,7 @@ export default function BlogsPage() {
                     <Link
                       to={`/blogs/${encodeURIComponent(blog.slug)}`}
                       aria-label={`Read ${blog.title}`}
-                      data-cursor="view"
+                      data-cursor="read"
                       className="overflow-hidden border border-stone bg-stone/25"
                     >
                       {sanitizeUrl(blog.image) ? (

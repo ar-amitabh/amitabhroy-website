@@ -28,8 +28,21 @@
     <link rel="preload" href="/fonts/instrument-serif-regular.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/manrope-latin.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/hero-courtyard-poster.webp" as="image" type="image/webp" fetchpriority="high" />
+
+    <!-- Boot curtain (critical CSS): covers the pre-rendered text on a cold
+         first visit until fonts + hero image are ready, so the visitor never
+         sees raw text before the design loads. React removes it (see
+         BootCurtain.tsx); the noscript rule + 4s safety script below make
+         sure it can never stick if JS fails. -->
+    <style>
+      #boot-curtain{position:fixed;inset:0;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:#F6F4EF;color:#343638}
+      #boot-curtain .boot-wordmark{font-family:'Instrument Serif',Georgia,serif;font-size:clamp(1.75rem,5vw,2.75rem);line-height:1.1;letter-spacing:-.01em}
+      #boot-curtain .boot-rule{width:56px;height:2px;background:#A96550}
+      #boot-curtain .boot-sub{font-family:'DM Mono',ui-monospace,monospace;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#5A5D5F}
+    </style>
     <noscript>
       <style>
+        #boot-curtain{display:none !important}
         .tw-char, .tw-reveal { opacity: 1 !important; transform: none !important; }
         .tw-caret { display: none !important; }
       </style>
@@ -155,6 +168,11 @@
     </script>
   </head>
   <body>
+    <div id="boot-curtain" aria-hidden="true">
+      <span class="boot-wordmark">Amitabh Chondro Roy</span>
+      <span class="boot-rule"></span>
+      <span class="boot-sub">Architecture &middot; Urban Planning &middot; Research</span>
+    </div>
     <div id="root"></div>
 
     <noscript>
@@ -166,6 +184,18 @@
         <p style="margin:0">LinkedIn: <a style="color:#4F5E50" href="https://linkedin.com/in/aramitabh">linkedin.com/in/aramitabh</a></p>
       </div>
     </noscript>
+
+    <!-- Safety net: if React never mounts, the curtain still lifts after 4s. -->
+    <script>
+      setTimeout(function () {
+        var c = document.getElementById('boot-curtain');
+        if (c) {
+          c.style.transition = 'opacity 350ms ease-out';
+          c.style.opacity = '0';
+          setTimeout(function () { c.remove(); }, 400);
+        }
+      }, 4000);
+    </script>
 
     <script type="module" src="/src/main.tsx"></script>
   </body>

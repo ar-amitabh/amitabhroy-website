@@ -1,3 +1,4 @@
+import { motion, useReducedMotion } from 'framer-motion';
 import ChartCard from './ChartCard';
 import {
   atLeastOften,
@@ -8,6 +9,7 @@ import {
 } from '../../data/thesisSurvey';
 
 export default function HealthSymptoms() {
+  const reduceMotion = useReducedMotion();
   const ranked = [...healthSymptoms].sort((a, b) => atLeastSometimes(b) - atLeastSometimes(a));
   const worst = ranked[0];
   const eyeStrain = healthSymptoms.find((symptom) => symptom.short === 'Eye strain') ?? ranked[1];
@@ -61,10 +63,14 @@ export default function HealthSymptoms() {
                 className="mt-2 flex h-3 overflow-hidden rounded-pill bg-stone/30"
               >
                 {symptom.values.map((value, index) => (
-                  <div
+                  <motion.div
                     key={healthFrequencies[index]}
                     className="h-full first:rounded-l-full last:rounded-r-full"
-                    style={{ backgroundColor: healthColors[index], width: `${(value / total) * 100}%` }}
+                    style={{ backgroundColor: healthColors[index] }}
+                    initial={reduceMotion ? false : { width: 0 }}
+                    whileInView={{ width: `${(value / total) * 100}%` }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.7, delay: index * 0.06, ease: 'easeOut' }}
                     title={`${healthFrequencies[index]}: ${value}%`}
                   />
                 ))}

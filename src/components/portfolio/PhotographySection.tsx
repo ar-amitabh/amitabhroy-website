@@ -15,10 +15,11 @@ function srcSet(photo: GalleryPhoto) {
 }
 
 function PhotographyCard({ photo }: { photo: GalleryPhoto; index: number }) {
+  const reduceMotion = useReducedMotion();
   return (
     <figure className="group flex h-full flex-col overflow-hidden border border-stone bg-paper-raised">
       <div className="relative overflow-hidden bg-paper">
-        <img
+        <motion.img
           src={`${photo.image}-1024.webp`}
           srcSet={srcSet(photo)}
           sizes="(min-width: 1280px) 400px, (min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
@@ -27,7 +28,11 @@ function PhotographyCard({ photo }: { photo: GalleryPhoto; index: number }) {
           alt={photo.alt}
           loading="lazy"
           decoding="async"
-          className="h-auto w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.035]"
+          initial={reduceMotion ? false : { scale: 1 }}
+          whileInView={{ scale: 1.05 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1.2, ease: 'easeOut' }}
+          className="h-auto w-full object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
         />
         <span className="tag-pill absolute bottom-3 left-3 shadow-subtle">
           {photo.category}

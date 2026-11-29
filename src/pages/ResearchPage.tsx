@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowDown, Calendar, Check, Copy, ExternalLink, FileText, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -9,6 +10,7 @@ const CITATION_TEXT =
 
 export default function ResearchPage() {
   const [copiedCitation, setCopiedCitation] = useState(false);
+  const reduceMotion = useReducedMotion();
 
   const handleCopyCitation = async () => {
     try {
@@ -260,7 +262,15 @@ export default function ResearchPage() {
             aria-labelledby="project-context-heading"
             className="mt-20 scroll-mt-24 pt-16 border-t border-stone"
           >
-            <div className="mb-10">
+            {/* Fast section-header reveal: y 16px → 0, opacity → 1, once.
+                The thesis card above is untouched. */}
+            <motion.div
+              className="mb-10"
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+            >
               <p className="type-meta text-forest-deep">
                 Thesis Project Context
               </p>
@@ -273,7 +283,7 @@ export default function ResearchPage() {
               <p className="mt-3 max-w-2xl type-body text-graphite-soft">
                 The empirical survey sits inside a full architectural design investigation: translating occupant priorities into a climate-responsive workplace campus for Rangpur.
               </p>
-            </div>
+            </motion.div>
 
             <div className="bg-paper-raised rounded-card border border-stone overflow-hidden">
               <div className="grid grid-cols-1 lg:grid-cols-12">
@@ -348,12 +358,18 @@ export default function ResearchPage() {
             aria-labelledby="research-areas-heading"
             className="mt-20 pt-16 border-t border-stone"
           >
-            <div className="mb-10">
+            <motion.div
+              className="mb-10"
+              initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.3 }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+            >
               <p className="type-meta text-forest-deep mb-2">Lines of Inquiry</p>
               <h2 id="research-areas-heading" className="type-h2 text-graphite">
                 Core research themes
               </h2>
-            </div>
+            </motion.div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
               {researchAreas.map((area) => (

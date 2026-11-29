@@ -1,3 +1,5 @@
+import { motion, useReducedMotion } from 'framer-motion';
+
 export type RankedRow = {
   label: string;
   value: number;
@@ -15,10 +17,13 @@ type RankedBarsProps = {
 /**
  * Accessible ranked bar list. The bars are decorative; every value is also
  * printed as text, so the chart is readable without colour or motion.
- * Bars render at their final width on first paint — no scroll-triggered
- * fade-in or width animation, so nothing arrives pale or washed-out.
+ * Bar shapes grow 0 → final width when scrolled into view; the numeric
+ * labels are static text and never change. Visitors who prefer reduced
+ * motion see the final widths immediately.
  */
 export default function RankedBars({ rows, max, from, to, showRank = false }: RankedBarsProps) {
+  const reduceMotion = useReducedMotion();
+
   return (
     <ul className="space-y-3.5">
       {rows.map((row, index) => (
@@ -44,12 +49,15 @@ export default function RankedBars({ rows, max, from, to, showRank = false }: Ra
             aria-hidden="true"
             className={`mt-1.5 h-2 overflow-hidden rounded-pill bg-stone/35 ${showRank ? 'ml-6' : ''}`}
           >
-            <div
+            <motion.div
               className="h-full rounded-pill transition-[filter] duration-300 group-hover:brightness-95"
               style={{
                 backgroundImage: `linear-gradient(90deg, ${from}, ${to})`,
-                width: `${Math.max((row.value / max) * 100, 3)}%`,
               }}
+              initial={reduceMotion ? false : { width: 0 }}
+              whileInView={{ width: `${Math.max((row.value / max) * 100, 3)}%` }}
+              viewport={{ once: true, amount: 0.4 }}
+              transition={{ duration: 0.7, ease: 'easeOut' }}
             />
           </div>
         </li>

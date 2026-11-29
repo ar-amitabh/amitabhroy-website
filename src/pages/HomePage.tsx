@@ -1,9 +1,30 @@
 import { Link } from 'react-router-dom';
+import type { ReactNode } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight, ArrowUpRight, Compass, Download, Heart, Mail, Wind } from 'lucide-react';
 import SEO from '../components/SEO';
 import HeroVideoSection from '../components/brand/HeroVideoSection';
+import SectionLinework from '../components/brand/SectionLinework';
 import { portfolioProjects } from '../data/projects';
 import { getJournalPosts } from '../data/journal';
+
+/**
+ * Fast header reveal: 16px rise, 0.45s, ends fully opaque. Reduced motion
+ * renders the final state immediately — content never sits washed-out.
+ */
+function SectionHeaderReveal({ children }: { children: ReactNode }) {
+  const reduceMotion = useReducedMotion();
+  return (
+    <motion.div
+      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
+      whileInView={{ opacity: 1, y: 0 }}
+      viewport={{ once: true, amount: 0.2 }}
+      transition={{ duration: 0.45, ease: 'easeOut' }}
+    >
+      {children}
+    </motion.div>
+  );
+}
 
 const credentials = [
   { label: 'Degree', value: 'B.Arch · HSTU' },
@@ -67,18 +88,20 @@ export default function HomePage() {
       {/* 3. SELECTED WORK: three signature projects */}
       <section id="selected-work" className="brand-section border-b border-stone">
         <div className="brand-container">
-          <div className="mb-14 flex flex-col justify-between gap-6 border-b border-stone pb-8 lg:flex-row lg:items-end">
-            <div>
-              <p className="type-label mb-3 text-forest-deep">Selected Work</p>
-              <h2 className="type-h1 text-graphite">
-                Designing for <span className="accent-italic">place</span> and people.
-              </h2>
+          <SectionHeaderReveal>
+            <div className="mb-14 flex flex-col justify-between gap-6 border-b border-stone pb-8 lg:flex-row lg:items-end">
+              <div>
+                <p className="type-label mb-3 text-forest-deep">Selected Work</p>
+                <h2 className="type-h1 text-graphite">
+                  Designing for <span className="accent-italic">place</span> and people.
+                </h2>
+              </div>
+              <Link to="/work" className="link-underline text-base">
+                All projects &amp; case studies
+                <ArrowUpRight size={17} strokeWidth={1.5} />
+              </Link>
             </div>
-            <Link to="/work" className="link-underline text-base">
-              All projects &amp; case studies
-              <ArrowUpRight size={17} strokeWidth={1.5} />
-            </Link>
-          </div>
+          </SectionHeaderReveal>
 
           <div className="space-y-16 lg:space-y-24">
             {featuredProjects.map((project, index) => {
@@ -133,15 +156,19 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SectionLinework className="border-b border-stone bg-paper py-10" />
+
       {/* 4. APPROACH: three principles */}
       <section id="approach" className="brand-section border-b border-stone bg-paper-raised">
         <div className="brand-container">
-          <div className="max-w-3xl">
-            <p className="type-label mb-3 text-forest-deep">Approach</p>
-            <h2 className="type-h1 text-graphite">
-              Warm materials, clear <span className="accent-italic">evidence</span>, quiet form.
-            </h2>
-          </div>
+          <SectionHeaderReveal>
+            <div className="max-w-3xl">
+              <p className="type-label mb-3 text-forest-deep">Approach</p>
+              <h2 className="type-h1 text-graphite">
+                Warm materials, clear <span className="accent-italic">evidence</span>, quiet form.
+              </h2>
+            </div>
+          </SectionHeaderReveal>
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
             {principles.map((item) => (
               <div
@@ -165,12 +192,14 @@ export default function HomePage() {
       {/* 5. RESEARCH & WRITING: thesis + latest essays */}
       <section id="research-teaser" className="brand-section border-b border-stone">
         <div className="brand-container">
-          <div className="mb-12 max-w-3xl">
-            <p className="type-label mb-3 text-forest-deep">Research &amp; Writing</p>
-            <h2 className="type-h1 text-graphite">
-              Evidence from the <span className="accent-italic">field</span>.
-            </h2>
-          </div>
+          <SectionHeaderReveal>
+            <div className="mb-12 max-w-3xl">
+              <p className="type-label mb-3 text-forest-deep">Research &amp; Writing</p>
+              <h2 className="type-h1 text-graphite">
+                Evidence from the <span className="accent-italic">field</span>.
+              </h2>
+            </div>
+          </SectionHeaderReveal>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="flex flex-col rounded-card border border-stone bg-paper-raised p-8 lg:col-span-7">
@@ -249,6 +278,8 @@ export default function HomePage() {
         </div>
       </section>
 
+      <SectionLinework className="border-b border-stone bg-paper py-10" />
+
       {/* 6. ABOUT */}
       <section id="about-teaser" className="brand-section border-b border-stone bg-paper-raised">
         <div className="brand-container">
@@ -266,10 +297,12 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-8">
-              <p className="type-label mb-3 text-forest-deep">About</p>
-              <h2 className="type-h1 text-graphite">
-                Grounded in <span className="accent-italic">climate</span>, guided by people.
-              </h2>
+              <SectionHeaderReveal>
+                <p className="type-label mb-3 text-forest-deep">About</p>
+                <h2 className="type-h1 text-graphite">
+                  Grounded in <span className="accent-italic">climate</span>, guided by people.
+                </h2>
+              </SectionHeaderReveal>
               <p className="type-body-lg mt-6 max-w-[62ch] text-graphite">
                 I am an architect and urban-planning researcher in Bangladesh exploring how daylight,
                 natural ventilation, courtyards and biophilic design improve human wellbeing. A B.Arch

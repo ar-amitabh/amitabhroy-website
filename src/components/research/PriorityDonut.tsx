@@ -1,4 +1,5 @@
 import { useRef, useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import ChartCard from './ChartCard';
 import { combinedPriorityShare, priorities, surveyMeta } from '../../data/thesisSurvey';
 
@@ -14,6 +15,7 @@ export default function PriorityDonut() {
   const [active, setActive] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
+  const reduceMotion = useReducedMotion();
 
   const focus = hovered ?? active;
 
@@ -66,12 +68,13 @@ export default function PriorityDonut() {
             />
             <g transform={`rotate(-90 ${CENTER} ${CENTER})`}>
               {segments.map((segment) => {
-                // Segments render at full length on first paint — no
-                // scroll-triggered draw-in.
+                // Segments draw in on scroll into view (dash grows from
+                // empty to full). The centre label is static text throughout
+                // and the legend wording is unchanged.
                 const dash = Math.max(segment.length - SEGMENT_GAP, 0.5);
                 const dimmed = focus !== null && focus !== segment.index;
                 return (
-                  <circle
+                  <motion.circle
                     key={segment.label}
                     cx={CENTER}
                     cy={CENTER}
@@ -86,6 +89,10 @@ export default function PriorityDonut() {
                     style={{
                       transition: 'stroke-width 200ms ease, opacity 200ms ease',
                     }}
+                    initial={reduceMotion ? false : { strokeDasharray: `0 ${CIRCUMFERENCE}` }}
+                    whileInView={{ strokeDasharray: `${dash} ${CIRCUMFERENCE}` }}
+                    viewport={{ once: true, amount: 0.4 }}
+                    transition={{ duration: 0.9, delay: segment.index * 0.08, ease: 'easeOut' }}
                     onClick={() => setActive(active === segment.index ? null : segment.index)}
                     onMouseEnter={() => setHovered(segment.index)}
                     onMouseLeave={() => setHovered(null)}

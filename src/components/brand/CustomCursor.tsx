@@ -4,10 +4,11 @@ import { useReducedMotion } from 'framer-motion';
 /**
  * Small dot cursor that follows the pointer on fine-pointer desktops.
  *
- * The "View" badge no longer follows the cursor: it is a small static pill
- * anchored 12px inside the bottom-right corner of whichever
- * [data-cursor="view"] image/card is hovered, so it can never straddle the
- * image edge. It re-anchors on scroll/resize while the image stays hovered.
+ * The badge no longer follows the cursor: it is a small static pill anchored
+ * 12px inside the bottom-right corner of whichever [data-cursor] image/card
+ * is hovered, so it can never straddle the image edge. It re-anchors on
+ * scroll/resize while the image stays hovered. Its label follows the
+ * hovered element's data-cursor value: "view" -> View, "read" -> Read.
  */
 export default function CustomCursor() {
   const prefersReducedMotion = useReducedMotion();
@@ -16,6 +17,8 @@ export default function CustomCursor() {
   // Offsets of the badge from the viewport's right/bottom edges, so the
   // pill stays glued to the hovered image's bottom-right corner.
   const [viewAnchor, setViewAnchor] = useState<{ right: number; bottom: number } | null>(null);
+  const [viewLabel, setViewLabel] = useState('View');
+  const viewLabelRef = useRef('View');
   const cursorRef = useRef<HTMLDivElement | null>(null);
   const viewElRef = useRef<HTMLElement | null>(null);
   const viewAnchorRef = useRef<{ right: number; bottom: number } | null>(null);
@@ -57,9 +60,14 @@ export default function CustomCursor() {
 
     const onPointerMove = (event: MouseEvent) => {
       const target = event.target as HTMLElement | null;
-      const viewEl = target?.closest?.('[data-cursor="view"]') as HTMLElement | null;
+      const viewEl = target?.closest?.('[data-cursor]') as HTMLElement | null;
       if (viewEl !== viewElRef.current) {
         viewElRef.current = viewEl;
+        const label = viewEl?.dataset?.cursor === 'read' ? 'Read' : 'View';
+        if (label !== viewLabelRef.current) {
+          viewLabelRef.current = label;
+          setViewLabel(label);
+        }
       }
       anchorTo(viewEl);
       if (!visibleRef.current) {
@@ -116,7 +124,7 @@ export default function CustomCursor() {
           style={{ right: `${viewAnchor.right}px`, bottom: `${viewAnchor.bottom}px` }}
           className="pointer-events-none fixed z-[79] flex items-center rounded-full bg-forest px-3.5 py-2 font-mono text-[11px] uppercase tracking-[0.08em] text-paper shadow-subtle"
         >
-          View
+          {viewLabel}
         </div>
       )}
     </>

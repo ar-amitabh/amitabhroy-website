@@ -234,7 +234,8 @@ export default function Contact() {
                   <label htmlFor="name" className="block text-sm font-medium mb-2 text-graphite">
                     Full Name <span className="text-terracotta-deep">*</span>
                   </label>
-                  <input
+                  <div className="group relative">
+                    <input
                     type="text"
                     id="name"
                     name="name"
@@ -248,6 +249,8 @@ export default function Contact() {
                     }`}
                     placeholder="Your name"
                   />
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-terracotta transition-transform duration-300 ease-out group-focus-within:scale-x-100" />
+                  </div>
                   {validationErrors.name && (
                     <p id="name-error" className="mt-2 flex items-center gap-1.5 text-xs font-medium text-terracotta-deep">
                       <AlertCircle size={14} aria-hidden="true" />
@@ -260,7 +263,8 @@ export default function Contact() {
                   <label htmlFor="email" className="block text-sm font-medium mb-2 text-graphite">
                     Email Address <span className="text-terracotta-deep">*</span>
                   </label>
-                  <input
+                  <div className="group relative">
+                    <input
                     type="email"
                     id="email"
                     name="email"
@@ -274,6 +278,8 @@ export default function Contact() {
                     }`}
                     placeholder="you@institution.edu"
                   />
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-terracotta transition-transform duration-300 ease-out group-focus-within:scale-x-100" />
+                  </div>
                   {validationErrors.email && (
                     <p id="email-error" className="mt-2 flex items-center gap-1.5 text-xs font-medium text-terracotta-deep">
                       <AlertCircle size={14} aria-hidden="true" />
@@ -287,7 +293,8 @@ export default function Contact() {
                 <label htmlFor="purpose" className="block text-sm font-medium mb-2 text-graphite">
                   Purpose of Inquiry
                 </label>
-                <select
+                <div className="group relative">
+                  <select
                   id="purpose"
                   name="purpose"
                   value={formData.purpose}
@@ -300,13 +307,16 @@ export default function Contact() {
                     </option>
                   ))}
                 </select>
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-terracotta transition-transform duration-300 ease-out group-focus-within:scale-x-100" />
+                </div>
               </div>
 
               <div>
                 <label htmlFor="message" className="block text-sm font-medium mb-2 text-graphite">
                   Message <span className="text-terracotta-deep">*</span>
                 </label>
-                <textarea
+                <div className="group relative">
+                  <textarea
                   id="message"
                   name="message"
                   value={formData.message}
@@ -320,6 +330,8 @@ export default function Contact() {
                   }`}
                   placeholder="Share context about your academic program, research project, studio role, or commission..."
                 />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-terracotta transition-transform duration-300 ease-out group-focus-within:scale-x-100" />
+                </div>
                 {validationErrors.message && (
                   <p id="message-error" className="mt-2 flex items-center gap-1.5 text-xs font-medium text-terracotta-deep">
                     <AlertCircle size={14} aria-hidden="true" />
@@ -377,7 +389,8 @@ export default function Contact() {
                 <label htmlFor="captchaAnswer" className="block text-sm font-medium mb-2 text-graphite">
                   Spam check: What is 4 + 3? <span className="text-terracotta-deep">*</span>
                 </label>
-                <input
+                <div className="group relative">
+                  <input
                   type="text"
                   inputMode="numeric"
                   id="captchaAnswer"
@@ -392,6 +405,8 @@ export default function Contact() {
                   }`}
                   placeholder="Enter sum"
                 />
+                  <span aria-hidden="true" className="pointer-events-none absolute inset-x-4 bottom-0 h-0.5 origin-left scale-x-0 rounded-full bg-terracotta transition-transform duration-300 ease-out group-focus-within:scale-x-100" />
+                </div>
                 {validationErrors.captchaAnswer && (
                   <p id="captcha-error" className="mt-2 flex items-center gap-1.5 text-xs font-medium text-terracotta-deep">
                     <AlertCircle size={14} aria-hidden="true" />
@@ -408,7 +423,7 @@ export default function Contact() {
                 <button
                   type="submit"
                   disabled={status === 'sending'}
-                  className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed"
+                  className="btn-primary w-full sm:w-auto disabled:opacity-50 disabled:cursor-not-allowed active:translate-y-px"
                 >
                   {status === 'sending' ? (
                     'Sending message...'

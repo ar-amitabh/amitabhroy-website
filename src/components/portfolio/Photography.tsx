@@ -1,4 +1,7 @@
+import { motion, useReducedMotion } from 'framer-motion';
+
 export default function Photography() {
+  const reduceMotion = useReducedMotion();
   const photos = [
     {
       id: 1,
@@ -59,11 +62,15 @@ export default function Photography() {
               key={photo.id}
               className="group relative h-full overflow-hidden rounded-2xl border border-gray-800 hover:border-[#22C55E] transition-all duration-300"
             >
-              <img
+              <motion.img
                 src={photo.image}
                 alt={`Photography by Amitabh Chondro Roy - Architectural and landscape photography showcasing design perspective`}
-                className="w-full h-auto object-cover group-hover:scale-110 transition-transform duration-500"
                 loading="lazy"
+                initial={reduceMotion ? false : { scale: 1 }}
+                whileInView={{ scale: 1.05 }}
+                viewport={{ once: true, amount: 0.3 }}
+                transition={{ duration: 1.2, ease: 'easeOut' }}
+                className="h-auto w-full object-cover grayscale transition-[filter] duration-500 group-hover:grayscale-0"
               />
               <div className="absolute inset-0 bg-gradient-to-t from-[#040816]/80 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
             </div>

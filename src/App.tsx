@@ -1,5 +1,7 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
+import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
+import BootCurtain from './components/brand/BootCurtain';
 import Header from './components/portfolio/Header';
 import Footer from './components/portfolio/Footer';
 import CustomCursor from './components/brand/CustomCursor';
@@ -60,9 +62,11 @@ function NotFoundPage() {
 function Layout() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
+  const reduceMotion = useReducedMotion();
 
   return (
     <div className="min-h-screen bg-paper text-graphite transition-colors duration-300">
+      <BootCurtain />
       {!isAdminRoute && <CustomCursor />}
       {!isAdminRoute && <Header />}
       <main id="main-content">
@@ -77,6 +81,16 @@ function Layout() {
             <div className="min-h-screen bg-paper" aria-hidden="true" />
           }
         >
+          {/* Fast route fade (~200ms). Keyed by pathname only, so hash-only
+              jumps (e.g. /work#photography) don't remount the page. */}
+          <AnimatePresence mode="wait">
+            <motion.div
+              key={location.pathname}
+              initial={reduceMotion ? false : { opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={reduceMotion ? undefined : { opacity: 0 }}
+              transition={{ duration: 0.2 }}
+            >
           <Routes location={location}>
             <Route path="/" element={<HomePage />} />
             <Route path="/about" element={<AboutPage />} />
@@ -93,6 +107,8 @@ function Layout() {
             <Route path="/admin/*" element={<AdminStudioPage />} />
             <Route path="*" element={<NotFoundPage />} />
           </Routes>
+            </motion.div>
+          </AnimatePresence>
         </Suspense>
       </main>
       {!isAdminRoute && <Footer />}

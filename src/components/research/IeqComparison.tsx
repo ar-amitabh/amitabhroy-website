@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { motion, useReducedMotion } from 'framer-motion';
 import { BarChart3, Radar as RadarIcon } from 'lucide-react';
 import ChartCard from './ChartCard';
 import { ieqDimensions, surveyMeta } from '../../data/thesisSurvey';
@@ -25,11 +26,16 @@ const polygonFor = (values: number[]) =>
     .join(' ');
 
 function IeqBar({ value, color }: { value: number; color: string }) {
+  const reduceMotion = useReducedMotion();
   return (
     <div aria-hidden="true" className="h-2 overflow-hidden rounded-pill bg-stone/30">
-      <div
+      <motion.div
         className="h-full rounded-pill"
-        style={{ background: color, width: `${(value / surveyMeta.scaleMax) * 100}%` }}
+        style={{ background: color }}
+        initial={reduceMotion ? false : { width: 0 }}
+        whileInView={{ width: `${(value / surveyMeta.scaleMax) * 100}%` }}
+        viewport={{ once: true, amount: 0.4 }}
+        transition={{ duration: 0.7, ease: 'easeOut' }}
       />
     </div>
   );
@@ -37,6 +43,7 @@ function IeqBar({ value, color }: { value: number; color: string }) {
 
 export default function IeqComparison({ className = '' }: { className?: string }) {
   const [view, setView] = useState<'bar' | 'radar'>('bar');
+  const reduceMotion = useReducedMotion();
 
   const lightAndAir = ieqDimensions[2];
   const lightGain = lightAndAir.changePct;
@@ -173,7 +180,13 @@ export default function IeqComparison({ className = '' }: { className?: string }
                   );
                 })}
 
-                <g style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
+                <motion.g
+                  initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
+                  whileInView={{ opacity: 1, scale: 1 }}
+                  viewport={{ once: true, amount: 0.4 }}
+                  transition={{ duration: 0.7, ease: 'easeOut' }}
+                  style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
+                >
                   <polygon
                     points={polygonFor(baselineValues)}
                     fill="var(--stone)"
@@ -193,7 +206,7 @@ export default function IeqComparison({ className = '' }: { className?: string }
                     const [x, y] = pointFor(index, value);
                     return <circle key={ieqDimensions[index].key} cx={x} cy={y} r={3.5} fill="var(--forest)" />;
                   })}
-                </g>
+                </motion.g>
 
                 {ieqDimensions.map((dimension, index) => {
                   const angle = angleFor(index);
