@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Check } from 'lucide-react';
 import { briefMatrix, type Gap } from '../../data/thesisSurvey';
 
@@ -17,7 +16,6 @@ const gapLabel: Record<Gap, string> = {
 
 export default function BriefMatrix() {
   const headingId = useId();
-  const reduceMotion = useReducedMotion();
 
   return (
     <section
@@ -63,15 +61,11 @@ export default function BriefMatrix() {
             </tr>
           </thead>
           <tbody>
-            {briefMatrix.map((row, index) => {
+            {briefMatrix.map((row) => {
               const gain = row.gain;
               return (
-                <motion.tr
+                <tr
                   key={row.dimension}
-                  initial={reduceMotion ? false : { opacity: 0 }}
-                  whileInView={{ opacity: 1 }}
-                  viewport={{ once: true, amount: 0.3 }}
-                  transition={{ duration: 0.4, delay: index * 0.06 }}
                   className="border-b border-stone align-top last:border-0"
                 >
                   <th scope="row" className="py-5 pr-4 font-medium">
@@ -102,7 +96,7 @@ export default function BriefMatrix() {
                       ))}
                     </ul>
                   </td>
-                </motion.tr>
+                </tr>
               );
             })}
           </tbody>
@@ -111,15 +105,11 @@ export default function BriefMatrix() {
 
       {/* Narrow screens */}
       <div className="mt-6 grid gap-4 lg:hidden">
-        {briefMatrix.map((row, index) => {
+        {briefMatrix.map((row) => {
           const gain = row.gain;
           return (
-            <motion.article
+            <article
               key={row.dimension}
-              initial={reduceMotion ? false : { opacity: 0, y: 12 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.2 }}
-              transition={{ duration: 0.35, delay: index * 0.05 }}
               className="rounded-card border border-stone bg-paper p-5"
             >
               <div className="flex items-start justify-between gap-3">
@@ -143,7 +133,7 @@ export default function BriefMatrix() {
                   </li>
                 ))}
               </ul>
-            </motion.article>
+            </article>
           );
         })}
       </div>

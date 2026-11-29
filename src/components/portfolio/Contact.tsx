@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { Mail, Phone, Linkedin, Globe, Send, AlertCircle, CheckCircle2, MapPin } from 'lucide-react';
 import { isContactFormConfigured, sendContactMessage } from '../../lib/contact';
 import { contactFormSchema, PURPOSE_OPTIONS } from '../../lib/validation';
@@ -18,12 +18,26 @@ export default function Contact() {
   const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error' | 'ratelimit' | 'mailto'>('idle');
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
 
+  // When the form first rendered. A human cannot read the form and type a
+  // name, email and 10+ character message in under ~3 seconds, so a faster
+  // submission is a bot. (The existing 3-in-5-min rate limiter in
+  // src/lib/rateLimiter.ts is reused below, unchanged.)
+  const formOpenedAt = useRef(Date.now());
+  const MIN_SUBMIT_MS = 3000;
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setValidationErrors({});
 
     // Honeypot check: silently succeed if a bot filled the hidden field
     if (formData.website.trim().length > 0) {
+      setStatus('success');
+      return;
+    }
+
+    // Minimum-time check: silently succeed if the form was submitted
+    // impossibly fast. Like the honeypot, bots get no signal they were caught.
+    if (Date.now() - formOpenedAt.current < MIN_SUBMIT_MS) {
       setStatus('success');
       return;
     }
@@ -90,6 +104,7 @@ export default function Contact() {
         website: '',
         captchaAnswer: '',
       });
+      formOpenedAt.current = Date.now();
       setTimeout(() => setStatus('idle'), 6000);
     } catch {
       setStatus('error');
@@ -198,7 +213,7 @@ export default function Contact() {
           </div>
 
           {/* Right Column: Accessible Editorial Form (Section 8.7 & Section 9) */}
-          <div className="lg:col-span-7 bg-paper-raised border border-stone rounded-card p-6 sm:p-10">
+          <div className="lg:col-span-7 bg-paper-raised border border-stone rounded-card p-6 sm:px-10 sm:pt-10 sm:pb-8">
             <form onSubmit={handleSubmit} noValidate className="space-y-6">
               {/* Honeypot spam protection field */}
               <div className="sr-only" aria-hidden="true">
@@ -372,7 +387,7 @@ export default function Contact() {
                   required
                   aria-invalid={Boolean(validationErrors.captchaAnswer)}
                   aria-describedby={validationErrors.captchaAnswer ? 'captcha-error' : undefined}
-                  className={`w-full sm:w-44 h-11 px-4 bg-paper border rounded-card text-graphite placeholder:text-graphite-soft/60 focus:outline-none focus:border-forest focus:ring-2 focus:ring-sage/35 transition-colors ${
+                  className={`w-full h-12 px-4 bg-paper border rounded-card text-graphite placeholder:text-graphite-soft/60 focus:outline-none focus:border-forest focus:ring-2 focus:ring-sage/35 transition-colors ${
                     validationErrors.captchaAnswer ? 'border-terracotta-deep' : 'border-stone'
                   }`}
                   placeholder="Enter sum"
@@ -389,7 +404,7 @@ export default function Contact() {
                 Privacy notice: Your name, email and message are used solely to respond to your enquiry and are never shared with third parties or used for marketing.
               </p>
 
-              <div className="pt-2">
+              <div>
                 <button
                   type="submit"
                   disabled={status === 'sending'}

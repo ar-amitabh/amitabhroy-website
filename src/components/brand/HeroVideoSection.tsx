@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { useReducedMotion } from 'framer-motion';
 import { ArrowDown, ArrowRight, Download } from 'lucide-react';
 
 const NAME_TEXT = 'Amitabh Chondro Roy';
@@ -90,102 +89,18 @@ function CharacterStream({
 }
 
 export default function HeroVideoSection() {
-  const reduceMotion = useReducedMotion();
-  const [imageSettled, setImageSettled] = useState(Boolean(reduceMotion));
-
-  const [nameCount, setNameCount] = useState(reduceMotion ? NAME_TEXT.length : 0);
-  const [titleCount, setTitleCount] = useState(reduceMotion ? TITLE_TEXT.length : 0);
-  const [subtitleCount, setSubtitleCount] = useState(reduceMotion ? SUBTITLE_TEXT.length : 0);
-  const [stage, setStage] = useState<Stage>(reduceMotion ? 'done' : 'waiting');
-  const [showButtons, setShowButtons] = useState(Boolean(reduceMotion));
+  // Hero text renders in full on first paint — the old letter-by-letter
+  // typing effect is removed: it delayed the H1 and left it half-visible.
+  const [imageSettled, setImageSettled] = useState(true);
+  const [nameCount] = useState(NAME_TEXT.length);
+  const [titleCount] = useState(TITLE_TEXT.length);
+  const [subtitleCount] = useState(SUBTITLE_TEXT.length);
+  const [stage] = useState<Stage>('done');
+  const [showButtons] = useState(true);
 
   useEffect(() => {
-    if (reduceMotion) {
-      setImageSettled(true);
-      setNameCount(NAME_TEXT.length);
-      setTitleCount(TITLE_TEXT.length);
-      setSubtitleCount(SUBTITLE_TEXT.length);
-      setStage('done');
-      setShowButtons(true);
-      return;
-    }
-
-    const settleId = window.requestAnimationFrame(() => {
-      setImageSettled(true);
-    });
-
-    const timers: number[] = [];
-    const schedule = (fn: () => void, ms: number) => {
-      const id = window.setTimeout(fn, ms);
-      timers.push(id);
-      return id;
-    };
-
-    // 0.5s: caret appears, name types at 55ms/char
-    schedule(() => {
-      setStage('typing-name');
-      let n = 0;
-
-      const typeNextName = () => {
-        n += 1;
-        setNameCount(n);
-        if (n < NAME_TEXT.length) {
-          schedule(typeNextName, 32);
-        } else {
-          // 250ms pause after name
-          setStage('pause-after-name');
-          schedule(() => {
-            setStage('typing-title');
-            let t = 0;
-
-            const typeNextTitle = () => {
-              t += 1;
-              setTitleCount(t);
-              if (t < TITLE_TEXT.length) {
-                schedule(typeNextTitle, 14);
-              } else {
-                // 250ms pause after title
-                setStage('pause-after-title');
-                schedule(() => {
-                  setStage('typing-subtitle');
-                  let s = 0;
-
-                  const typeNextSubtitle = () => {
-                    s += 1;
-                    setSubtitleCount(s);
-                    if (s < SUBTITLE_TEXT.length) {
-                      schedule(typeNextSubtitle, 5);
-                    } else {
-                      // Caret blinks 3 times (~1260ms) then fades out
-                      setStage('blinking-caret');
-                      schedule(() => {
-                        setStage('fading-caret');
-                        schedule(() => {
-                          setStage('done');
-                          setShowButtons(true);
-                        }, 300);
-                      }, 600);
-                    }
-                  };
-
-                  typeNextSubtitle();
-                }, 120);
-              }
-            };
-
-            typeNextTitle();
-          }, 120);
-        }
-      };
-
-      typeNextName();
-    }, 150);
-
-    return () => {
-      window.cancelAnimationFrame(settleId);
-      timers.forEach((id) => window.clearTimeout(id));
-    };
-  }, [reduceMotion]);
+    setImageSettled(true);
+  }, []);
 
   const isCaretOnName = stage === 'typing-name' || stage === 'pause-after-name';
   const isCaretOnTitle = stage === 'typing-title' || stage === 'pause-after-title';
@@ -245,9 +160,9 @@ export default function HeroVideoSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background: [
-            'linear-gradient(to top, rgba(30, 32, 33, 0.68) 0%, rgba(30, 32, 33, 0.38) 30%, rgba(30, 32, 33, 0) 55%)',
-            'linear-gradient(to right, rgba(30, 32, 33, 0.42) 0%, rgba(30, 32, 33, 0.14) 45%, rgba(30, 32, 33, 0) 70%)',
-            'linear-gradient(to bottom, rgba(30, 32, 33, 0.35) 0%, rgba(30, 32, 33, 0) 16%)',
+            'linear-gradient(to top, rgba(30, 32, 33, 0.82) 0%, rgba(30, 32, 33, 0.55) 32%, rgba(30, 32, 33, 0.12) 58%, rgba(30, 32, 33, 0) 72%)',
+            'linear-gradient(to right, rgba(30, 32, 33, 0.5) 0%, rgba(30, 32, 33, 0.18) 45%, rgba(30, 32, 33, 0) 70%)',
+            'linear-gradient(to bottom, rgba(30, 32, 33, 0.45) 0%, rgba(30, 32, 33, 0) 16%)',
           ].join(', '),
         }}
       />
@@ -315,7 +230,7 @@ export default function HeroVideoSection() {
               <a
                 href="/cv/Amitabh_Chondro_Roy_Academic_CV.pdf"
                 download="Amitabh_Chondro_Roy_Academic_CV.pdf"
-                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[#F6F4EF]/55 bg-[#1E2021]/35 px-7 py-3 font-sans text-[15px] font-medium text-[#F6F4EF] backdrop-blur-sm transition-colors hover:border-[#F6F4EF] hover:bg-[#F6F4EF]/15"
+                className="inline-flex min-h-[48px] items-center gap-2.5 rounded-pill border border-[#F6F4EF]/55 bg-[#1E2021]/70 px-7 py-3 font-sans text-[15px] font-medium text-[#F6F4EF] transition-colors hover:border-[#F6F4EF] hover:bg-[#1E2021]/85"
               >
                 <Download size={16} strokeWidth={1.75} aria-hidden="true" />
                 Download CV

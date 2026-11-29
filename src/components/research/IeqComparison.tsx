@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
 import { BarChart3, Radar as RadarIcon } from 'lucide-react';
 import ChartCard from './ChartCard';
 import { ieqDimensions, surveyMeta } from '../../data/thesisSurvey';
@@ -25,17 +24,12 @@ const polygonFor = (values: number[]) =>
     })
     .join(' ');
 
-function IeqBar({ value, color, delay }: { value: number; color: string; delay: number }) {
-  const reduceMotion = useReducedMotion();
+function IeqBar({ value, color }: { value: number; color: string }) {
   return (
     <div aria-hidden="true" className="h-2 overflow-hidden rounded-pill bg-stone/30">
-      <motion.div
+      <div
         className="h-full rounded-pill"
-        style={{ background: color }}
-        initial={reduceMotion ? false : { width: 0 }}
-        whileInView={{ width: `${(value / surveyMeta.scaleMax) * 100}%` }}
-        viewport={{ once: true, amount: 0.4 }}
-        transition={{ duration: 0.8, delay, ease: [0.22, 1, 0.36, 1] }}
+        style={{ background: color, width: `${(value / surveyMeta.scaleMax) * 100}%` }}
       />
     </div>
   );
@@ -43,7 +37,6 @@ function IeqBar({ value, color, delay }: { value: number; color: string; delay: 
 
 export default function IeqComparison({ className = '' }: { className?: string }) {
   const [view, setView] = useState<'bar' | 'radar'>('bar');
-  const reduceMotion = useReducedMotion();
 
   const lightAndAir = ieqDimensions[2];
   const lightGain = lightAndAir.changePct;
@@ -119,17 +112,9 @@ export default function IeqComparison({ className = '' }: { className?: string }
           <span className="ml-auto font-mono text-[11px] text-graphite-soft">Scale 1–5</span>
         </div>
 
-        <AnimatePresence mode="wait" initial={false}>
-          {view === 'bar' ? (
-            <motion.div
-              key="bar"
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-              className="space-y-4"
-            >
-              {ieqDimensions.map((dimension, index) => {
+        {view === 'bar' ? (
+          <div className="space-y-4">
+              {ieqDimensions.map((dimension) => {
                 const gain = dimension.changePct;
                 return (
                   <div key={dimension.key}>
@@ -144,21 +129,15 @@ export default function IeqComparison({ className = '' }: { className?: string }
                       </span>
                     </div>
                     <div className="mt-2 space-y-1.5">
-                      <IeqBar value={dimension.baseline} color="var(--stone)" delay={index * 0.05} />
-                      <IeqBar value={dimension.proposed} color="var(--forest)" delay={0.1 + index * 0.05} />
+                      <IeqBar value={dimension.baseline} color="var(--stone)" />
+                      <IeqBar value={dimension.proposed} color="var(--forest)" />
                     </div>
                   </div>
                 );
               })}
-            </motion.div>
+            </div>
           ) : (
-            <motion.div
-              key="radar"
-              initial={reduceMotion ? false : { opacity: 0, y: 8 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -8 }}
-              transition={{ duration: 0.2 }}
-            >
+            <div>
               <svg
                 viewBox={`0 0 ${VIEWBOX.width} ${VIEWBOX.height}`}
                 className="mx-auto h-auto w-full max-w-[620px]"
@@ -194,13 +173,7 @@ export default function IeqComparison({ className = '' }: { className?: string }
                   );
                 })}
 
-                <motion.g
-                  initial={reduceMotion ? false : { opacity: 0, scale: 0.85 }}
-                  whileInView={{ opacity: 1, scale: 1 }}
-                  viewport={{ once: true, amount: 0.4 }}
-                  transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
-                  style={{ transformBox: 'fill-box', transformOrigin: 'center' }}
-                >
+                <g style={{ transformBox: 'fill-box', transformOrigin: 'center' }}>
                   <polygon
                     points={polygonFor(baselineValues)}
                     fill="var(--stone)"
@@ -220,7 +193,7 @@ export default function IeqComparison({ className = '' }: { className?: string }
                     const [x, y] = pointFor(index, value);
                     return <circle key={ieqDimensions[index].key} cx={x} cy={y} r={3.5} fill="var(--forest)" />;
                   })}
-                </motion.g>
+                </g>
 
                 {ieqDimensions.map((dimension, index) => {
                   const angle = angleFor(index);
@@ -264,9 +237,8 @@ export default function IeqComparison({ className = '' }: { className?: string }
                   </li>
                 ))}
               </ul>
-            </motion.div>
+            </div>
           )}
-        </AnimatePresence>
 
         <table className="sr-only">
           <caption>Mean ratings before and after the proposed intervention, out of five</caption>

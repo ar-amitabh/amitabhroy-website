@@ -16,7 +16,7 @@ function srcSet(photo: GalleryPhoto) {
 
 function PhotographyCard({ photo }: { photo: GalleryPhoto; index: number }) {
   return (
-    <figure className="group mb-6 break-inside-avoid overflow-hidden border border-stone bg-paper-raised">
+    <figure className="group flex h-full flex-col overflow-hidden border border-stone bg-paper-raised">
       <div className="relative overflow-hidden bg-paper">
         <img
           src={`${photo.image}-1024.webp`}
@@ -33,7 +33,7 @@ function PhotographyCard({ photo }: { photo: GalleryPhoto; index: number }) {
           {photo.category}
         </span>
       </div>
-      <figcaption className="p-5">
+      <figcaption className="flex-1 p-5">
         <h3 className="font-serif text-2xl text-graphite">{photo.title}</h3>
         <p className="mt-1.5 text-sm leading-relaxed text-graphite-soft">{photo.caption}</p>
       </figcaption>
@@ -93,7 +93,7 @@ export default function PhotographySection() {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.35 }}
-          className="columns-1 gap-6 sm:columns-2 lg:columns-3 [column-fill:_balance]"
+          className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3"
         >
           {visiblePhotos.map((photo, index) => (
             <PhotographyCard key={photo.id} photo={photo} index={index} />

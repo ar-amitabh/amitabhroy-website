@@ -1,4 +1,3 @@
-import { motion } from 'framer-motion';
 import { Activity, Database, MapPin, TrendingUp, Users } from 'lucide-react';
 import AnimatedNumber from './AnimatedNumber';
 import ChartCard from './ChartCard';
@@ -165,7 +164,9 @@ export default function ResearchDashboard() {
             </>
           }
         >
-          <RankedBars rows={roleRows} max={roleMax} from="var(--forest)" to="var(--sage)" />
+          {/* Demographics bars: dark forest-deep → forest gradient, not the
+              pale sage that was too low-contrast to read. */}
+          <RankedBars rows={roleRows} max={roleMax} from="var(--forest-deep)" to="var(--forest)" />
         </ChartCard>
 
         <PriorityDonut />

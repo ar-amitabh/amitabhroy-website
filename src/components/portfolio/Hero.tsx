@@ -12,7 +12,13 @@ export default function Hero() {
           backgroundImage: 'url(/amitabh-chondro-roy-architect-profile.jpg)',
         }}
       >
-        <div className="absolute inset-0 bg-gradient-to-b from-black/80 via-black/80 to-black/85"></div>
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/75 to-black/80"></div>
+        {/* Subtle dark scrim band behind the centred name/subtitle so the
+            white text reads over the busy photograph. */}
+        <div
+          aria-hidden="true"
+          className="absolute inset-x-0 bottom-[22%] top-[28%] bg-gradient-to-b from-transparent via-black/45 to-transparent"
+        ></div>
       </motion.div>
 
       <div className="relative z-10 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
@@ -28,7 +34,7 @@ export default function Hero() {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.5, ease: 'easeOut' }}
-          className="text-lg sm:text-xl text-white/95 mb-4 max-w-2xl mx-auto drop-shadow-lg"
+          className="text-lg sm:text-xl text-white mb-4 max-w-2xl mx-auto drop-shadow-lg"
         >
           Architect | Urban Planning &amp; Sustainable Design
         </motion.p>
@@ -36,7 +42,7 @@ export default function Hero() {
           initial={{ y: 30, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           transition={{ duration: 0.8, delay: 0.7, ease: 'easeOut' }}
-          className="text-lg sm:text-xl text-white/90 leading-relaxed max-w-3xl mx-auto drop-shadow-lg"
+          className="text-lg sm:text-xl text-white/95 leading-relaxed max-w-3xl mx-auto drop-shadow-lg"
         >
           Exploring human-centered, climate-responsive and sustainable environments through architecture, urban planning and research.
         </motion.p>

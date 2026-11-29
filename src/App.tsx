@@ -1,4 +1,4 @@
-import { BrowserRouter as Router, Routes, Route, Navigate, useLocation } from 'react-router-dom';
+import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
 import Header from './components/portfolio/Header';
 import Footer from './components/portfolio/Footer';
@@ -40,6 +40,23 @@ function ScrollToTop() {
   return null;
 }
 
+function NotFoundPage() {
+  return (
+    <div className="brand-container brand-section text-center">
+      <p className="type-label text-forest-deep">404 · Page not found</p>
+      <h1 className="type-h1 mt-4 text-graphite">
+        This page doesn't <span className="accent-italic">exist</span>.
+      </h1>
+      <p className="type-body-lg mx-auto mt-5 max-w-xl text-graphite-soft">
+        The link may be out of date, or the page may have moved. Start again from the homepage.
+      </p>
+      <Link to="/" className="btn-primary mt-8 inline-flex">
+        Back to home
+      </Link>
+    </div>
+  );
+}
+
 function Layout() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
@@ -74,6 +91,7 @@ function Layout() {
             <Route path="/blogs/:slug" element={<BlogArticlePage />} />
             <Route path="/admin" element={<AdminStudioPage />} />
             <Route path="/admin/*" element={<AdminStudioPage />} />
+            <Route path="*" element={<NotFoundPage />} />
           </Routes>
         </Suspense>
       </main>

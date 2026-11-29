@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight, Check, Clock, Copy, Share2 } from 'lucide-react';
 import { motion, useScroll, useSpring } from 'framer-motion';
@@ -16,7 +16,6 @@ const publishedDate = (value: string) =>
 
 export default function BlogArticlePage() {
   const { slug = '' } = useParams();
-  const proseRef = useRef<HTMLDivElement>(null);
   const [copiedLink, setCopiedLink] = useState(false);
   const { scrollYProgress } = useScroll();
   const scaleX = useSpring(scrollYProgress, {
@@ -34,39 +33,10 @@ export default function BlogArticlePage() {
 
   const blog = getJournalPost(decodedSlug);
 
-  useEffect(() => {
-    const container = proseRef.current;
-    if (!container || !blog) return;
-
-    const blocks = Array.from(container.children) as HTMLElement[];
-    if (typeof IntersectionObserver === 'undefined') {
-      blocks.forEach((el) => el.classList.add('prose-visible'));
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add('prose-visible');
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.08, rootMargin: '0px 0px -40px 0px' },
-    );
-
-    blocks.forEach((el, index) => {
-      el.classList.add('prose-reveal');
-      if (index < 3) {
-        requestAnimationFrame(() => el.classList.add('prose-visible'));
-      } else {
-        observer.observe(el);
-      }
-    });
-
-    return () => observer.disconnect();
-  }, [blog]);
+  // Prose renders fully opaque on first paint: no IntersectionObserver
+  // reveal classes are added (the old effect left blocks below the fold
+  // waiting on a scroll trigger). The reading-progress bar above is the
+  // only scroll-linked motion on this page.
 
   if (!blog) {
     return (
@@ -212,13 +182,16 @@ export default function BlogArticlePage() {
 
         {coverImage && (
           <figure className="mb-12">
-            <div className="overflow-hidden border border-stone bg-paper-raised">
+            <div className="overflow-hidden border border-stone bg-stone/25">
               <img
                 src={coverImage}
                 alt={blog.imageAlt || blog.title}
                 width={1280}
                 height={800}
-                className="h-auto w-full object-contain transition-transform duration-700 hover:scale-[1.015]"
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+                className="h-auto w-full bg-stone/25 object-contain transition-transform duration-700 hover:scale-[1.015]"
               />
             </div>
             <figcaption className="pt-3 text-center type-caption text-graphite-soft">
@@ -229,7 +202,6 @@ export default function BlogArticlePage() {
 
         <div>
           <div
-            ref={proseRef}
             className="journal-prose font-sans text-lg leading-[1.78] text-graphite [&_a]:text-forest-deep [&_a]:underline [&_a]:decoration-forest/50 [&_a]:underline-offset-4 hover:[&_a]:decoration-forest-deep [&_blockquote]:my-8 [&_blockquote]:border-l-2 [&_blockquote]:border-terracotta [&_blockquote]:bg-paper-raised [&_blockquote]:py-3 [&_blockquote]:pl-5 [&_blockquote]:pr-4 [&_blockquote]:font-serif [&_blockquote]:text-xl [&_blockquote]:italic [&_blockquote]:text-graphite [&_h1]:mb-5 [&_h1]:mt-12 [&_h1]:font-serif [&_h1]:text-3xl [&_h1]:font-normal [&_h1]:text-graphite [&_h2]:mb-4 [&_h2]:mt-12 [&_h2]:font-serif [&_h2]:text-2xl sm:[&_h2]:text-3xl [&_h2]:font-normal [&_h2]:text-graphite [&_h3]:mb-3 [&_h3]:mt-9 [&_h3]:font-serif [&_h3]:text-xl sm:[&_h3]:text-2xl [&_h3]:font-normal [&_h3]:text-graphite [&_hr]:my-10 [&_hr]:border-stone [&_img]:my-8 [&_img]:h-auto [&_img]:w-full [&_img]:border [&_img]:border-stone [&_img]:object-cover [&_li]:my-2 [&_ol]:my-6 [&_ol]:list-decimal [&_ol]:pl-7 [&_p]:my-6 [&_pre]:my-6 [&_pre]:overflow-x-auto [&_pre]:rounded-card [&_pre]:border [&_pre]:border-stone [&_pre]:bg-paper-raised [&_pre]:p-4 [&_strong]:font-semibold [&_strong]:text-graphite [&_table]:my-8 [&_table]:w-full [&_table]:border-collapse [&_table]:font-sans [&_table]:text-sm [&_td]:border-b [&_td]:border-stone [&_td]:py-3 [&_td]:pr-4 [&_th]:border-b [&_th]:border-stone [&_th]:py-3 [&_th]:pr-4 [&_th]:text-left [&_th]:font-semibold [&_th]:text-graphite [&_ul]:my-6 [&_ul]:list-disc [&_ul]:pl-7"
             dangerouslySetInnerHTML={{ __html: sanitizeHtml(renderMarkdown(blog.content)) }}
           />

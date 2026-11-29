@@ -1,5 +1,4 @@
 import { useState } from 'react';
-import { motion } from 'framer-motion';
 import { ArrowDown, Calendar, Check, Copy, ExternalLink, FileText, MapPin } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import SEO from '../components/SEO';
@@ -148,19 +147,21 @@ export default function ResearchPage() {
 
       <div className="min-h-screen bg-paper text-graphite pt-20">
         <div className="brand-container brand-section">
-          <header className="mb-14 max-w-4xl border-b border-stone pb-12">
+          {/* Full-width header: the old max-w-4xl left ~740px of empty
+              cream to the right of the thesis card. */}
+          <header className="mb-14 border-b border-stone pb-12">
             <p className="type-meta text-forest-deep mb-3">
               02 / Research &amp; Publications
             </p>
             <h1 className="type-h1 text-graphite">
               Evidence-based design for <span className="accent-italic">climate</span> and human wellbeing.
             </h1>
-            <p className="mt-5 type-body-lg text-graphite-soft max-w-2xl">
+            <p className="mt-5 type-body-lg text-graphite-soft max-w-3xl">
               Field studies on how workplaces shape thermal comfort, focus, and health—and how empirical occupant findings become measurable architectural criteria.
             </p>
 
             {/* Primary Thesis Publication Card with Copy Citation */}
-            <div className="mt-8 bg-paper-raised border border-stone rounded-card p-6 sm:p-8">
+            <div className="mt-8 bg-paper-raised border border-stone rounded-card p-5 sm:p-6">
               <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
                 <span className="type-meta text-terracotta-deep">
                   B.Arch Thesis · HSTU · 2021 (Rev. 2026)
@@ -174,7 +175,7 @@ export default function ResearchPage() {
                 {featuredResearch.description}
               </p>
 
-              <div className="bg-paper border border-stone rounded-card p-4 mb-6">
+              <div className="bg-paper border border-stone rounded-card p-4 mb-5">
                 <div className="flex flex-wrap items-center justify-between gap-2 mb-1.5">
                   <span className="type-meta text-graphite-soft flex items-center gap-1.5">
                     <FileText size={13} className="text-forest-deep" aria-hidden="true" />
@@ -220,23 +221,6 @@ export default function ResearchPage() {
                   Read on Zenodo (DOI)
                   <ExternalLink size={14} aria-hidden="true" />
                 </a>
-                <button
-                  type="button"
-                  onClick={handleCopyCitation}
-                  className="btn-secondary text-sm"
-                >
-                  {copiedCitation ? (
-                    <>
-                      <Check size={14} aria-hidden="true" />
-                      Copied
-                    </>
-                  ) : (
-                    <>
-                      <Copy size={14} aria-hidden="true" />
-                      Copy citation
-                    </>
-                  )}
-                </button>
                 <a
                   href="https://scholar.google.com/citations?user=Ab1Q_FAAAAAJ&hl=en"
                   target="_blank"
@@ -271,13 +255,9 @@ export default function ResearchPage() {
           <ResearchDashboard />
 
           {/* Project context */}
-          <motion.section
+          <section
             id="project-context"
             aria-labelledby="project-context-heading"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.1 }}
-            transition={{ duration: 0.55 }}
             className="mt-20 scroll-mt-24 pt-16 border-t border-stone"
           >
             <div className="mb-10">
@@ -361,15 +341,11 @@ export default function ResearchPage() {
                 </div>
               </div>
             </div>
-          </motion.section>
+          </section>
 
           {/* Research Areas */}
-          <motion.section
+          <section
             aria-labelledby="research-areas-heading"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.15 }}
-            transition={{ duration: 0.55 }}
             className="mt-20 pt-16 border-t border-stone"
           >
             <div className="mb-10">
@@ -380,13 +356,9 @@ export default function ResearchPage() {
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-              {researchAreas.map((area, index) => (
-                <motion.div
+              {researchAreas.map((area) => (
+                <div
                   key={area.title}
-                  initial={{ opacity: 0, y: 16 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  viewport={{ once: true, amount: 0.2 }}
-                  transition={{ duration: 0.45, delay: index * 0.07 }}
                   className="bg-paper-raised rounded-card p-6 sm:p-8 border border-stone hover:border-forest transition-colors"
                 >
                   <p className="type-meta text-terracotta-deep mb-3">
@@ -394,17 +366,13 @@ export default function ResearchPage() {
                   </p>
                   <h3 className="type-h3 text-graphite mb-3">{area.title}</h3>
                   <p className="type-body text-graphite-soft">{area.description}</p>
-                </motion.div>
+                </div>
               ))}
             </div>
-          </motion.section>
+          </section>
 
           {/* Call to Action */}
-          <motion.section
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{ duration: 0.55 }}
+          <section
             className="mt-20 bg-paper-raised rounded-card p-8 sm:p-12 border border-stone flex flex-col md:flex-row items-start md:items-center justify-between gap-6"
           >
             <div className="max-w-2xl">
@@ -417,7 +385,7 @@ export default function ResearchPage() {
             <Link to="/contact" className="btn-primary shrink-0">
               Get in touch
             </Link>
-          </motion.section>
+          </section>
         </div>
       </div>
     </>

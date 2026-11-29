@@ -38,13 +38,16 @@ export default function FiverrReviews() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-8 md:grid-cols-3">
+        <div className="grid grid-cols-1 gap-8 md:grid-cols-3 md:items-stretch">
           {reviews.map((review) => (
             <blockquote
               key={review.id}
-              className="flex flex-col justify-between rounded-card border border-stone bg-paper p-7"
+              className="flex h-full flex-col rounded-card border border-stone bg-paper p-7"
             >
-              <div>
+              {/* Quote area grows and centres its text, so a short quote
+                  fills the card instead of leaving a large blank gap
+                  between the text and the footer. */}
+              <div className="flex flex-1 flex-col justify-center">
                 <div className="mb-4 flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
                   {[...Array(5)].map((_, index) => (
                     <Star

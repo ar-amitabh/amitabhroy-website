@@ -1,5 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
-import { useInView, useReducedMotion } from 'framer-motion';
+import { useRef, useState } from 'react';
 import ChartCard from './ChartCard';
 import { combinedPriorityShare, priorities, surveyMeta } from '../../data/thesisSurvey';
 
@@ -7,20 +6,14 @@ const SIZE = 200;
 const CENTER = SIZE / 2;
 const RADIUS = 72;
 const CIRCUMFERENCE = 2 * Math.PI * RADIUS;
-const SEGMENT_GAP = 3;
+// Wide gap between segments so even similar hues read as separate slices.
+const SEGMENT_GAP = 8;
 
 export default function PriorityDonut() {
   const total = priorities.reduce((sum, item) => sum + item.count, 0);
   const [active, setActive] = useState<number | null>(null);
   const [hovered, setHovered] = useState<number | null>(null);
   const wrapperRef = useRef<HTMLDivElement>(null);
-  const inView = useInView(wrapperRef, { once: true, amount: 0.35 });
-  const reduceMotion = useReducedMotion();
-  const [drawn, setDrawn] = useState(false);
-
-  useEffect(() => {
-    if (inView) setDrawn(true);
-  }, [inView]);
 
   const focus = hovered ?? active;
 
@@ -47,9 +40,10 @@ export default function PriorityDonut() {
       tone="amber"
       insight={
         <>
-          <strong className="font-semibold text-graphite">Greenery and ventilation each hold 26.7%.</strong>{' '}
+          <strong className="font-semibold text-graphite">Views of greenery and ventilation &amp; temperature each hold 26.7%.</strong>{' '}
           Together they carry {combinedPriorityShare}% of first-choice demand, so the brief leads with
-          biophilic micro-climates rather than a single headline feature.
+          biophilic micro-climates rather than a single headline feature. 'Greenery &amp; daylight' (10.0%) is a
+          separate, smaller item and is not part of that combined share.
         </>
       }
     >
@@ -72,7 +66,9 @@ export default function PriorityDonut() {
             />
             <g transform={`rotate(-90 ${CENTER} ${CENTER})`}>
               {segments.map((segment) => {
-                const dash = drawn ? Math.max(segment.length - SEGMENT_GAP, 0.5) : 0;
+                // Segments render at full length on first paint — no
+                // scroll-triggered draw-in.
+                const dash = Math.max(segment.length - SEGMENT_GAP, 0.5);
                 const dimmed = focus !== null && focus !== segment.index;
                 return (
                   <circle
@@ -88,9 +84,7 @@ export default function PriorityDonut() {
                     opacity={dimmed ? 0.35 : 1}
                     className="cursor-pointer"
                     style={{
-                      transition: reduceMotion
-                        ? 'opacity 150ms linear'
-                        : 'stroke-dasharray 900ms cubic-bezier(0.22, 1, 0.36, 1), stroke-width 200ms ease, opacity 200ms ease',
+                      transition: 'stroke-width 200ms ease, opacity 200ms ease',
                     }}
                     onClick={() => setActive(active === segment.index ? null : segment.index)}
                     onMouseEnter={() => setHovered(segment.index)}
@@ -123,8 +117,8 @@ export default function PriorityDonut() {
                 <span className="font-serif text-3xl font-normal tabular-nums text-graphite">
                   {combinedPriorityShare}<span className="text-base">%</span>
                 </span>
-                <span className="mt-1 max-w-[7rem] font-mono text-[9px] uppercase leading-tight tracking-[0.08em] text-graphite-soft">
-                  greenery + ventilation
+                <span className="mt-1 max-w-[9rem] font-mono text-[9px] uppercase leading-tight tracking-[0.08em] text-graphite-soft">
+                  Views of greenery + Ventilation &amp; temperature
                 </span>
               </>
             )}

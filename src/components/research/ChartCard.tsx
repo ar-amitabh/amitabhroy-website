@@ -1,6 +1,5 @@
 import type { ReactNode } from 'react';
 import { useId } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 
 export type CardTone = 'green' | 'blue' | 'amber' | 'violet' | 'teal' | 'rose';
 
@@ -37,7 +36,6 @@ export default function ChartCard({
   children,
 }: ChartCardProps) {
   const headingId = useId();
-  const reduceMotion = useReducedMotion();
 
   return (
     <section

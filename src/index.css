@@ -48,7 +48,9 @@
   --paper: #F6F4EF;
   --paper-raised: #FBFAF7;
   --graphite: #343638;
-  --graphite-soft: #5A5D5F;
+  /* Darkened from #5A5D5F (~6.0:1) so body copy and small mono labels
+     clear WCAG AA with margin on paper (~9:1). Hue unchanged. */
+  --graphite-soft: #3F4244;
   --stone: #C7C4BD;
   --blush: #DCC7BC;
   --sage: #A3B09C;
@@ -201,6 +203,7 @@
     line-height: 1.4;
     letter-spacing: 0.08em;
     text-transform: uppercase;
+    color: var(--graphite-soft);
   }
 
   .type-caption {
@@ -208,6 +211,7 @@
     font-weight: 400;
     font-size: 0.875rem;
     line-height: 1.5;
+    color: var(--graphite);
   }
 
   /* Section 9: Buttons */

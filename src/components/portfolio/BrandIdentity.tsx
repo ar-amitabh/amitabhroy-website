@@ -1,12 +1,12 @@
 export default function BrandIdentity() {
   const clients = [
-    'Finance59 LLC',
     'HBCU',
     'Affordable Smart Homes',
     'Streamline Bookkeeping',
     'Benjamin Franklin',
     'My Biz Answers',
     'Opulence Radio',
+    'Black Box Advertisement',
   ];
 
   const logoImages = [
@@ -60,11 +60,11 @@ export default function BrandIdentity() {
           </div>
         </div>
 
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8">
+        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-8 items-stretch">
           {logos.map((logo) => (
             <div
               key={logo.id}
-              className="group flex flex-col items-center"
+              className="group flex flex-col items-center h-full w-full"
             >
               <div className="w-full bg-[#111827]/50 backdrop-blur-sm rounded-xl overflow-hidden border border-gray-800 hover:border-[#22C55E] transition-all duration-300 hover:transform hover:scale-105 aspect-square mb-3">
                 <img
@@ -73,7 +73,7 @@ export default function BrandIdentity() {
                   className="w-full h-full object-cover"
                 />
               </div>
-              <p className="text-sm text-[#9CA3AF] text-center">{logo.client}</p>
+              <p className="text-sm text-[#9CA3AF] text-center min-h-[2.5rem] leading-snug">{logo.client}</p>
             </div>
           ))}
         </div>

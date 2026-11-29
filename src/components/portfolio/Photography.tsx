@@ -53,11 +53,11 @@ export default function Photography() {
           <div className="w-24 h-1 bg-gradient-to-r from-[#22C55E] to-[#0EA5E9] mx-auto mt-6"></div>
         </div>
 
-        <div className="columns-1 md:columns-2 lg:columns-3 gap-6 space-y-6">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
           {photos.map((photo) => (
             <div
               key={photo.id}
-              className="group relative break-inside-avoid overflow-hidden rounded-2xl border border-gray-800 hover:border-[#22C55E] transition-all duration-300"
+              className="group relative h-full overflow-hidden rounded-2xl border border-gray-800 hover:border-[#22C55E] transition-all duration-300"
             >
               <img
                 src={photo.image}

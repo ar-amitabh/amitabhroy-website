@@ -49,6 +49,13 @@ export default function Experience() {
     },
   ];
 
+  const honours = [
+    'Diploma of High Achievement in Urbanism · Open Doors (2026)',
+    'ICT Division Freelancer Recognition, Bangladesh',
+    'Co-Founder, HSTU Photographic Society',
+    'Primary & Secondary Board Merit Scholarships',
+  ];
+
   return (
     <section id="experience" className="brand-section border-b border-stone bg-paper text-graphite">
       <div className="brand-container">
@@ -59,15 +66,18 @@ export default function Experience() {
           </h2>
         </div>
 
-        <div className="grid grid-cols-1 gap-12 lg:grid-cols-12">
-          <div className="lg:col-span-5">
+        {/* Both columns are equal-height cards (items-stretch + h-full) so
+            the shorter list no longer leaves a 250–400px empty area under
+            Courses & Certifications. */}
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:items-stretch">
+          <div className="flex h-full flex-col rounded-card border border-stone bg-paper-raised p-6 sm:p-8 lg:col-span-5">
             <div className="mb-6 flex items-center gap-3">
               <Briefcase className="text-forest" size={20} strokeWidth={1.5} />
               <h3 className="font-serif text-3xl text-graphite">Professional Experience</h3>
             </div>
-            <div className="divide-y divide-stone border-y border-stone">
+            <div className="flex-1 divide-y divide-stone border-y border-stone">
               {experiences.map((exp) => (
-                <div key={exp.role + exp.company} className="py-6">
+                <div key={exp.role + exp.company} className="py-5">
                   <div className="flex items-baseline justify-between gap-4">
                     <h4 className="font-serif text-2xl text-graphite">{exp.role}</h4>
                     <span className="type-label text-forest-deep">{exp.period}</span>
@@ -77,31 +87,18 @@ export default function Experience() {
                 </div>
               ))}
             </div>
-
-            <div className="mt-8 rounded-card border border-stone bg-paper-raised p-6">
-              <div className="mb-3 flex items-center gap-2.5">
-                <Award className="text-terracotta" size={18} strokeWidth={1.5} />
-                <h4 className="font-serif text-2xl text-graphite">Honours &amp; Leadership</h4>
-              </div>
-              <ul className="space-y-2 text-sm text-graphite-soft">
-                <li>• Diploma of High Achievement in Urbanism · Open Doors (2026)</li>
-                <li>• ICT Division Freelancer Recognition, Bangladesh</li>
-                <li>• Co-Founder, HSTU Photographic Society</li>
-                <li>• Primary &amp; Secondary Board Merit Scholarships</li>
-              </ul>
-            </div>
           </div>
 
-          <div className="lg:col-span-7">
+          <div className="flex h-full flex-col rounded-card border border-stone bg-paper-raised p-6 sm:p-8 lg:col-span-7">
             <div className="mb-6 flex items-center gap-3">
               <GraduationCap className="text-forest" size={20} strokeWidth={1.5} />
               <h3 className="font-serif text-3xl text-graphite">Courses &amp; Certifications</h3>
             </div>
-            <div className="divide-y divide-stone border-y border-stone">
+            <div className="flex-1 divide-y divide-stone border-y border-stone">
               {certifications.map((cert) => (
                 <div
                   key={cert.title}
-                  className="flex items-baseline justify-between gap-6 py-5"
+                  className="flex items-baseline justify-between gap-6 py-[18px]"
                 >
                   <p className="text-base text-graphite">{cert.title}</p>
                   <span className="type-label shrink-0 text-graphite-soft">{cert.year}</span>
@@ -109,6 +106,21 @@ export default function Experience() {
               ))}
             </div>
           </div>
+        </div>
+
+        {/* Honours & Leadership now spans the full width below the two
+            columns, instead of sitting inside the left column and making it
+            far taller than the right one. */}
+        <div className="mt-6 rounded-card border border-stone bg-paper-raised p-6 sm:p-8">
+          <div className="mb-4 flex items-center gap-2.5">
+            <Award className="text-terracotta" size={18} strokeWidth={1.5} />
+            <h4 className="font-serif text-2xl text-graphite">Honours &amp; Leadership</h4>
+          </div>
+          <ul className="grid gap-x-8 gap-y-2 text-sm text-graphite-soft sm:grid-cols-2">
+            {honours.map((honour) => (
+              <li key={honour}>• {honour}</li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>

@@ -56,12 +56,19 @@ export const priorities: Priority[] = [
   { label: 'Ergonomic furniture', count: 5, color: 'var(--terracotta)' },
   { label: 'Quiet focus zones', count: 3, color: 'var(--terracotta-deep)' },
   { label: 'Breakout & rest areas', count: 3, color: 'var(--blush)' },
-  { label: 'Greenery & daylight', count: 3, color: 'var(--stone)' },
+  // 'Greenery & daylight' is the thesis label for this item — keep it
+  // verbatim. It is a separate item from 'Views of greenery' and is not
+  // part of the combined 53.4% share, so it gets a dark, clearly distinct
+  // colour (near-black graphite) instead of the pale stone grey that was
+  // indistinguishable from the blush segment.
+  { label: 'Greenery & daylight', count: 3, color: 'var(--graphite)' },
 ];
 
 /**
- * Share choosing greenery or ventilation as their single most important
- * intervention. Sum of the two rounded 26.7% shares, as reported in the thesis.
+ * Share choosing "Views of greenery" or "Ventilation & temperature" as their
+ * single most important intervention. Sum of the two rounded 26.7% shares,
+ * as reported in the thesis. The separate "Greenery & daylight" item (3 of 30)
+ * is not part of this combined share.
  */
 export const combinedPriorityShare = 53.4;
 

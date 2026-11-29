@@ -1,5 +1,4 @@
 import { useId } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
 import { Layers } from 'lucide-react';
 import { spatialFigures, thesisFigureWidths, type ThesisFigure } from '../../data/thesisFigures';
 
@@ -11,7 +10,6 @@ function srcSet(figure: ThesisFigure) {
 
 export default function SpatialTranslation() {
   const headingId = useId();
-  const reduceMotion = useReducedMotion();
 
   return (
     <section

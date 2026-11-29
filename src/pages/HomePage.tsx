@@ -173,7 +173,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="rounded-card border border-stone bg-paper-raised p-8 lg:col-span-7">
+            <div className="flex flex-col rounded-card border border-stone bg-paper-raised p-8 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="tag-pill">B.Arch Thesis · 2021 / Rev. 2026</span>
                 <span className="type-label text-graphite-soft">DOI 10.5281/zenodo.23915357</span>
@@ -202,6 +202,20 @@ export default function HomePage() {
                   <ArrowUpRight size={15} strokeWidth={1.5} />
                 </a>
               </div>
+              <dl className="mt-auto grid grid-cols-3 gap-4 border-t border-stone pt-5">
+                <div>
+                  <dt className="type-label text-graphite-soft">Surveyed</dt>
+                  <dd className="mt-1 font-mono text-lg text-graphite">30 people</dd>
+                </div>
+                <div>
+                  <dt className="type-label text-graphite-soft">IEQ gain</dt>
+                  <dd className="mt-1 font-mono text-lg text-graphite">+30.4%</dd>
+                </div>
+                <div>
+                  <dt className="type-label text-graphite-soft">Framework</dt>
+                  <dd className="mt-1 font-mono text-lg text-graphite">18 attributes</dd>
+                </div>
+              </dl>
             </div>
 
             <div className="lg:col-span-5">
@@ -247,7 +261,7 @@ export default function HomePage() {
                   width={847}
                   height={1024}
                   loading="lazy"
-                  className="aspect-[4/5] w-full object-cover"
+                  className="aspect-[3/4] w-full object-cover object-[50%_15%]"
                 />
               </div>
             </div>

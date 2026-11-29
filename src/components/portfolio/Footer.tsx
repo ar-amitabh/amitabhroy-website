@@ -26,7 +26,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-stone bg-[#343638] text-[#F6F4EF]">
-      <div className="brand-container py-16 lg:py-24">
+      <div className="brand-container pb-8 pt-14 lg:pb-10 lg:pt-16">
         <div className="grid grid-cols-1 gap-12 border-b border-[#5A5D5F]/50 pb-14 lg:grid-cols-12">
           {/* Brand identity column */}
           <div className="lg:col-span-6">

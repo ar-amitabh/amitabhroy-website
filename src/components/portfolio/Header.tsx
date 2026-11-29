@@ -66,8 +66,8 @@ export default function Header() {
       <header
         className={`fixed left-0 right-0 top-0 z-50 border-b transition-[background-color,border-color,color,box-shadow] duration-300 ${
           isHeroTransparent
-            ? 'border-transparent bg-transparent text-[#F6F4EF]'
-            : 'border-stone bg-paper/95 backdrop-blur-md text-graphite shadow-sm'
+            ? 'border-transparent bg-[#1E2021] text-[#F6F4EF]'
+            : 'border-stone bg-paper text-graphite shadow-sm'
         }`}
       >
         <div className="mx-auto max-w-[1440px] px-5 lg:px-16">
@@ -130,7 +130,7 @@ export default function Header() {
                 title={theme === 'light' ? 'Switch to Night theme' : 'Switch to Paper theme'}
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-full border transition-colors ${
                   isHeroTransparent
-                    ? 'border-[#F6F4EF]/35 bg-[#1E2021]/35 text-[#F6F4EF] backdrop-blur-sm hover:border-[#F6F4EF]'
+                    ? 'border-[#F6F4EF]/35 bg-[#343638] text-[#F6F4EF] hover:border-[#F6F4EF]'
                     : 'border-stone bg-paper-raised text-graphite hover:border-graphite'
                 }`}
               >
@@ -150,7 +150,7 @@ export default function Header() {
                 aria-label={theme === 'light' ? 'Switch to Night theme' : 'Switch to Paper theme'}
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-full border ${
                   isHeroTransparent
-                    ? 'border-[#F6F4EF]/35 bg-[#1E2021]/35 text-[#F6F4EF] backdrop-blur-sm'
+                    ? 'border-[#F6F4EF]/35 bg-[#343638] text-[#F6F4EF]'
                     : 'border-stone bg-paper-raised text-graphite'
                 }`}
               >
@@ -164,7 +164,7 @@ export default function Header() {
                 type="button"
                 className={`inline-flex h-11 w-11 items-center justify-center rounded-full border ${
                   isHeroTransparent
-                    ? 'border-[#F6F4EF]/35 bg-[#1E2021]/35 text-[#F6F4EF] backdrop-blur-sm'
+                    ? 'border-[#F6F4EF]/35 bg-[#343638] text-[#F6F4EF]'
                     : 'border-stone bg-paper-raised text-graphite'
                 }`}
                 onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}

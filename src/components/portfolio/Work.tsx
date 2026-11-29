@@ -5,6 +5,7 @@ import {
   ArrowRight,
   LayoutGrid,
   List,
+  Maximize2,
   X,
 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
@@ -25,13 +26,13 @@ const filterCategories: ('All' | ProjectCategory)[] = [
 ];
 
 const clients = [
-  'Finance59 LLC',
   'HBCU',
   'Affordable Smart Homes',
-  'Stremline Bookeeping',
+  'Streamline Bookkeeping',
   'Benjamin Franklin',
   'My Biz Answers',
   'Opulence Radio',
+  'Black Box Advertisement',
 ];
 
 const logoImages = [
@@ -360,20 +361,38 @@ export default function Work({ activeProject = null }: WorkProps) {
                 key={project.slug}
                 className="group"
               >
-                <Link
-                  to={`/work/${project.slug}`}
-                  data-cursor="view"
-                  className="render-image-wrap block overflow-hidden border border-stone bg-paper-raised"
-                >
-                  <img
-                    src={project.image}
-                    alt={project.imageAlt}
-                    width={1200}
-                    height={800}
-                    loading="lazy"
-                    className="aspect-[3/2] w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                  />
-                </Link>
+                <div className="relative">
+                  <Link
+                    to={`/work/${project.slug}`}
+                    data-cursor="view"
+                    className="render-image-wrap block overflow-hidden border border-stone bg-paper-raised"
+                  >
+                    <img
+                      src={project.image}
+                      alt={project.imageAlt}
+                      width={1200}
+                      height={800}
+                      loading="lazy"
+                      className={`w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04] ${
+                        project.slug === 'renewal-of-public-realm-dinajpur'
+                          ? 'aspect-[16/10]'
+                          : 'aspect-[3/2]'
+                      }`}
+                    />
+                  </Link>
+                  {project.slug === 'renewal-of-public-realm-dinajpur' && (
+                    <a
+                      href={project.image}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="View the Dinajpur public-realm map at full size"
+                      className="absolute bottom-3 right-3 inline-flex min-h-[36px] items-center gap-1.5 rounded-pill bg-graphite/85 px-3 py-1.5 font-mono text-xs uppercase tracking-[0.08em] text-paper backdrop-blur-sm transition-colors hover:bg-graphite"
+                    >
+                      <Maximize2 size={13} strokeWidth={1.5} />
+                      View larger
+                    </a>
+                  )}
+                </div>
 
                 <div className="mt-5">
                   <div className="flex flex-wrap items-center justify-between gap-2">
@@ -389,7 +408,7 @@ export default function Work({ activeProject = null }: WorkProps) {
 
                   <div className="mt-2.5 h-px w-10 bg-terracotta transition-all duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:w-28" />
 
-                  <p className="mt-3 line-clamp-2 text-sm leading-relaxed text-graphite-soft">
+                  <p className="mt-3 text-sm leading-relaxed text-graphite-soft">
                     {project.overview}
                   </p>
                 </div>
@@ -441,13 +460,13 @@ export default function Work({ activeProject = null }: WorkProps) {
             </p>
           </div>
 
-          <div className="grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-7">
+          <div className="grid grid-cols-2 items-stretch gap-4 sm:grid-cols-3 lg:grid-cols-7">
             {logos.map((logo, index) => (
               <button
                 key={logo.id}
                 type="button"
                 onClick={() => setSelectedLogo(index)}
-                className="group overflow-hidden border border-stone bg-paper-raised p-2 text-left transition-colors hover:border-graphite"
+                className="group flex h-full flex-col overflow-hidden border border-stone bg-paper-raised p-2 text-left transition-colors hover:border-graphite"
               >
                 <div className="aspect-square overflow-hidden">
                   <img
@@ -459,7 +478,7 @@ export default function Work({ activeProject = null }: WorkProps) {
                     className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
                 </div>
-                <p className="type-label mt-2 truncate text-graphite-soft">{logo.client}</p>
+                <p className="type-label mt-2 min-h-[2rem] leading-snug text-graphite-soft">{logo.client}</p>
               </button>
             ))}
           </div>

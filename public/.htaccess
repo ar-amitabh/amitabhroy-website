@@ -2,6 +2,19 @@
 # Amitabh Chondro Roy - Apache config for Hostinger
 # ----------------------------------------------------------------------
 
+# --- Branded error pages -------------------------------------------------
+# Serve the SPA shell instead of Apache's plain error pages, so a guessed
+# URL such as /journal/ (a real image directory with no index file) shows
+# the site instead of a bare "403 Forbidden". /assets/ keeps Apache's
+# default empty 404 so a missing script, style or image is never answered
+# with an HTML body.
+ErrorDocument 403 /index.html
+ErrorDocument 404 /index.html
+<If "%{REQUEST_URI} =~ m#^/assets/#">
+    ErrorDocument 403 default
+    ErrorDocument 404 default
+</If>
+
 # --- Canonical host: https://amitabhroy.bd (non-www) -------------------
 # This matches <link rel="canonical">, sitemap.xml and the JSON-LD @id.
 <IfModule mod_rewrite.c>
@@ -25,6 +38,12 @@
     RewriteCond %{REQUEST_URI} ^/assets/
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteRule ^ - [L,R=404]
+
+    # Existing directories with no index file (e.g. /journal/, a real image
+    # folder) would otherwise 403 on directory listing; send them to the SPA.
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteCond %{REQUEST_FILENAME}/index.html !-f
+    RewriteRule ^ /index.html [L]
 
     # React single-page application routing + pre-rendered static route HTML
     RewriteRule (^|/)index\.html$ - [L]
@@ -68,8 +87,13 @@ Options -Indexes -MultiViews
     Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 
+    # 'unsafe-eval' removed: no eval() / new Function() anywhere in the
+    # source or the built output. 'unsafe-inline' is still required:
+    # script-src by the inline theme bootstrap in index.html (preserved
+    # verbatim in the built dist/index.html), and style-src by the inline
+    # <style> in <noscript> plus inline style attributes there.
     # Fonts are served from this origin, so fonts.googleapis.com is not needed.
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-ancestors 'self';"
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.web3forms.com; frame-ancestors 'self';"
 </IfModule>
 
 # --- Compression -------------------------------------------------------

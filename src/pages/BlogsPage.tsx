@@ -117,7 +117,7 @@ export default function BlogsPage() {
                   to={`/blogs/${encodeURIComponent(featured.slug)}`}
                   aria-label={`Read ${featured.title}`}
                   data-cursor="view"
-                  className="group order-1 overflow-hidden border border-stone bg-paper-raised lg:order-2 lg:col-span-6"
+                  className="group order-1 overflow-hidden border border-stone bg-stone/25 lg:order-2 lg:col-span-6"
                 >
                   {sanitizeUrl(featured.image) ? (
                     <img
@@ -125,7 +125,10 @@ export default function BlogsPage() {
                       alt={featured.imageAlt || featured.title}
                       width={1280}
                       height={800}
-                      className="aspect-[16/10] w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                      className="aspect-[16/10] w-full bg-stone/25 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                     />
                   ) : (
                     <div className="flex aspect-[16/10] items-center justify-center font-serif text-2xl text-graphite-soft">A field note</div>
@@ -139,7 +142,7 @@ export default function BlogsPage() {
                 {rest.map((blog) => (
                   <article
                     key={blog.slug}
-                    className="group grid grid-cols-[1fr_112px] gap-6 border-b border-stone py-8 transition-colors hover:border-forest sm:grid-cols-[1fr_144px]"
+                    className="group grid grid-cols-[1fr_144px] gap-6 border-b border-stone py-8 transition-colors hover:border-forest sm:grid-cols-[1fr_208px]"
                   >
                     <div>
                       <p className="mb-2.5 type-meta text-graphite-soft">
@@ -186,19 +189,20 @@ export default function BlogsPage() {
                       to={`/blogs/${encodeURIComponent(blog.slug)}`}
                       aria-label={`Read ${blog.title}`}
                       data-cursor="view"
-                      className="overflow-hidden border border-stone bg-paper-raised"
+                      className="overflow-hidden border border-stone bg-stone/25"
                     >
                       {sanitizeUrl(blog.image) ? (
                         <img
                           src={sanitizeUrl(blog.image)}
                           alt={blog.imageAlt || blog.title}
-                          width={400}
-                          height={400}
+                          width={416}
+                          height={234}
                           loading="lazy"
-                          className="aspect-square h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.03]"
+                          decoding="async"
+                          className="aspect-video h-full w-full bg-stone/25 object-cover transition-transform duration-700 group-hover:scale-[1.03]"
                         />
                       ) : (
-                        <span className="flex aspect-square h-full items-center justify-center font-serif text-xs text-graphite-soft">Journal</span>
+                        <span className="flex aspect-video h-full items-center justify-center font-serif text-xs text-graphite-soft">Journal</span>
                       )}
                     </Link>
                   </article>
