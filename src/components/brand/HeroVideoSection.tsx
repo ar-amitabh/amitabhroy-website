@@ -103,14 +103,14 @@ export default function HeroVideoSection() {
   const reduceMotion = useReducedMotion();
   const sectionRef = useRef<HTMLElement>(null);
 
-  // Scroll parallax: the poster drifts down and zooms slightly while the
-  // copy rises and fades, so the hero feels deep instead of flat.
+  // Scroll parallax: the poster drifts down while the copy rises and fades.
+  // No zoom: the image renders at its native size, never scaled past 100%,
+  // so its edges stay as sharp as the file allows.
   const { scrollYProgress } = useScroll({
     target: sectionRef,
     offset: ['start start', 'end start'],
   });
   const bgY = useTransform(scrollYProgress, [0, 1], ['0%', '14%']);
-  const bgScale = useTransform(scrollYProgress, [0, 1], [1, 1.06]);
   const copyY = useTransform(scrollYProgress, [0, 1], [0, -56]);
   const copyOpacity = useTransform(scrollYProgress, [0, 0.75], [1, 0]);
 
@@ -122,25 +122,23 @@ export default function HeroVideoSection() {
       className="relative min-h-[100svh] w-full overflow-hidden bg-[#1E2021] select-none sm:select-auto"
     >
       {/* Full-Screen Architectural Hero Image (WebP with JPG fallback, fetchpriority="high").
-          Settles from scale 1.06 on load; parallax (outer wrapper) is separate
-          so the two transforms never fight. */}
+          Rendered at native size with no scale animation: the old settle zoom
+          (1.06 → 1.0) and parallax zoom stretched the 1920px file past 100%
+          and visibly softened its edges. */}
       <motion.div
         aria-hidden="true"
-        style={reduceMotion ? undefined : { y: bgY, scale: bgScale }}
+        style={reduceMotion ? undefined : { y: bgY }}
         className="pointer-events-none absolute -inset-y-[10%] inset-x-0"
       >
         <picture className="block h-full w-full">
           <source srcSet="/hero-courtyard-poster.webp" type="image/webp" />
-          <motion.img
+          <img
             src="/hero-courtyard-poster.jpg"
             alt="Human-Centered Work Environment at Rangpur Hi-Tech Park — shaded central courtyard, water plaza and planted terraces"
             width={1920}
             height={1080}
             fetchPriority="high"
             decoding="sync"
-            initial={reduceMotion ? false : { scale: 1.06 }}
-            animate={{ scale: 1 }}
-            transition={{ duration: 1.6, ease: [0.16, 1, 0.3, 1] }}
             className="h-full w-full object-cover object-center"
           />
         </picture>
