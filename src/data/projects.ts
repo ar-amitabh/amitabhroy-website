@@ -68,6 +68,16 @@ export const portfolioProjects: PortfolioProject[] = [
         alt: 'Masterplan drawing showing four building blocks around a central planted courtyard at Rangpur Hi-Tech Park',
       },
       {
+        src: '/research/figures/ground-floor-plan-1024.webp',
+        caption: 'Ground floor plan · Courtyard at the centre, shallow plates to daylight',
+        alt: 'Rendered ground floor plan of the Hi-Tech Park with four blocks around a central courtyard and pond',
+      },
+      {
+        src: '/research/figures/longitudinal-section-1024.webp',
+        caption: 'Longitudinal section · Daylight and cross-ventilation through every floor',
+        alt: 'Longitudinal section render of the Hi-Tech Park blocks showing workspaces, gathering spaces and planted roofs',
+      },
+      {
         src: '/research/figures/courtyard-gathering-space-1536.webp',
         caption: 'Courtyard section · Shared outdoor gathering and microclimate cooling',
         alt: 'Courtyard gathering space rendering with mature trees, water edge and shaded walkways',
