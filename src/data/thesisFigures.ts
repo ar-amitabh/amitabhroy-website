@@ -29,8 +29,19 @@ export const thesisFigureWidths = [640, 1024, 1536] as const;
 
 export const spatialFigures: ThesisFigure[] = [
   {
+    id: 'birds-eye-view',
+    figure: 'Figure 6.21',
+    title: "Bird's-eye view",
+    caption:
+      'The whole 8.59-acre scheme in one view: four shallow blocks around a shaded courtyard and retention pond, so no desk sits deep inside a sealed floor plate.',
+    alt: 'Aerial render of the Rangpur Hi-Tech Park campus: four white-roofed blocks around a central pond and planted courtyard, ringed by trees and roads.',
+    image: '/research/figures/birds-eye-view',
+    width: 615,
+    height: 345,
+  },
+  {
     id: 'proposed-masterplan',
-    figure: 'Figure 5-6',
+    figure: 'Figure 6.6',
     title: 'Proposed masterplan',
     caption:
       'Oriented on the east–west axis to lift the daylight factor above 2.5% while cutting direct solar glare — a direct response to the baseline light and ventilation rating of 2.93 / 5.',
@@ -40,8 +51,30 @@ export const spatialFigures: ThesisFigure[] = [
     height: 941,
   },
   {
+    id: 'longitudinal-section',
+    figure: 'Figure 6.16',
+    title: 'Longitudinal section',
+    caption:
+      'Cut through the blocks: deep overhangs, planted terraces and a shaded courtyard section pull daylight and cross-breezes through every floor — the section is where the 2.93 / 5 light and ventilation score gets answered.',
+    alt: 'Longitudinal section render of the Hi-Tech Park blocks showing open workspaces, social gathering spaces, exhibition gallery and auditorium under planted roofs, with the ground cut away below.',
+    image: '/research/figures/longitudinal-section',
+    width: 895,
+    height: 447,
+  },
+  {
+    id: 'ground-floor-plan',
+    figure: 'Figure 6.7',
+    title: 'Ground floor plan',
+    caption:
+      'The plan is the argument in drawn form: the courtyard at the centre, four blocks around it, and workstations kept shallow so daylight and views reach every desk.',
+    alt: 'Rendered ground floor plan of the Hi-Tech Park: four building blocks arranged around a central courtyard and teal retention pond, with roads and mature trees around the site.',
+    image: '/research/figures/ground-floor-plan',
+    width: 849,
+    height: 530,
+  },
+  {
     id: 'courtyard-gathering-space',
-    figure: 'Figure 5-26',
+    figure: 'Figure 6.26',
     title: 'Courtyard as common gathering space',
     caption:
       'The courtyard answers the 12.2% of selections that named breakout and rest space, acting as a thermal buffer and a social core for cross-firm interaction.',
@@ -51,8 +84,19 @@ export const spatialFigures: ThesisFigure[] = [
     height: 941,
   },
   {
+    id: 'entry-plaza',
+    figure: 'Figure 6.23',
+    title: 'Entry plaza',
+    caption:
+      'Arrival at human scale: a shaded pergola walkway, planting beds and water at the front door slow people down before they enter — the public face of a campus designed around gathering, not just floor area.',
+    alt: 'Entry plaza render with a shaded pergola walkway, planting beds and people arriving between glazed office wings.',
+    image: '/research/figures/entry-plaza',
+    width: 1672,
+    height: 941,
+  },
+  {
     id: 'biophilic-environment',
-    figure: 'Figure 5-30',
+    figure: 'Figure 6.30',
     title: 'Biophilic environment',
     caption:
       'Interior planting and daylight deliver the views of greenery that 26.7% named as their first priority, supporting the 76.7% who report work stress at least sometimes.',
@@ -63,7 +107,7 @@ export const spatialFigures: ThesisFigure[] = [
   },
   {
     id: 'natural-view-green-lens',
-    figure: 'Figure 5-32',
+    figure: 'Figure 6.32',
     title: 'Natural view as a green lens',
     caption:
       'Deep interior sightlines of 20 feet or more terminate in planting, making the 20-20-20 visual rest rule part of everyday desk work and easing the eye strain reported by 80% of respondents.',
