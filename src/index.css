@@ -103,6 +103,8 @@
 @layer base {
   html {
     font-family: 'Manrope', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
     scroll-behavior: smooth;
     background-color: var(--paper);
     color: var(--graphite);
@@ -118,9 +120,16 @@
     background-color: var(--paper);
     color: var(--graphite);
     font-size: 1rem;
+    font-weight: 450;
     line-height: 1.65;
     transition: background-color var(--dur-ui) var(--ease-out),
       color var(--dur-ui) var(--ease-out);
+  }
+
+  /* Brand selection: sage wash, ink text — keeps the paper feel when reading */
+  ::selection {
+    background-color: var(--sage);
+    color: var(--graphite);
   }
 
   /* Never faux-bold Instrument Serif (Section 3.1) */
@@ -147,6 +156,7 @@
     font-size: clamp(3.5rem, 9vw, 9rem);
     line-height: 0.95;
     letter-spacing: -0.02em;
+    text-wrap: balance;
   }
 
   .type-h1 {
@@ -155,6 +165,7 @@
     font-size: clamp(2.5rem, 6vw, 5rem);
     line-height: 1.02;
     letter-spacing: -0.015em;
+    text-wrap: balance;
   }
 
   .type-h2 {
@@ -163,6 +174,7 @@
     font-size: clamp(2rem, 4vw, 3.25rem);
     line-height: 1.1;
     letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
   .type-h3 {
@@ -171,21 +183,24 @@
     font-weight: 400;
     font-size: clamp(1.5rem, 2.5vw, 2rem);
     line-height: 1.2;
-    letter-spacing: 0;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
   }
 
   .type-body-lg {
     font-family: 'Manrope', system-ui, sans-serif;
-    font-weight: 400;
+    font-weight: 450;
     font-size: clamp(1.125rem, 1.4vw, 1.25rem);
     line-height: 1.6;
+    text-wrap: pretty;
   }
 
   .type-body {
     font-family: 'Manrope', system-ui, sans-serif;
-    font-weight: 400;
+    font-weight: 450;
     font-size: 1rem;
     line-height: 1.65;
+    text-wrap: pretty;
   }
 
   .type-ui {
