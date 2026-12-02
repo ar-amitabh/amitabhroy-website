@@ -44,11 +44,11 @@ export const spatialFigures: ThesisFigure[] = [
     figure: 'Figure 6.6',
     title: 'Proposed masterplan',
     caption:
-      'Oriented on the east–west axis to lift the daylight factor above 2.5% while cutting direct solar glare — a direct response to the baseline light and ventilation rating of 2.93 / 5.',
-    alt: 'Aerial render of the proposed Rangpur Hi-Tech Park masterplan, with courtyard buildings, planted roofs and terraces arranged around a central lake and landscaped gardens.',
+      'The drawn plan, not a render: four blocks around a central landscape and retention pond, with a numbered legend, location context and key design features — oriented on the east–west axis to lift the daylight factor above 2.5% while cutting direct solar glare, a direct response to the baseline light and ventilation rating of 2.93 / 5.',
+    alt: 'Watercolour masterplan of the Rangpur Hi-Tech Park: four white blocks around a central teal pond and green courtyard, ringed by roads and trees, with a numbered legend, location context map, scale bar and north arrow.',
     image: '/research/figures/proposed-masterplan',
-    width: 1672,
-    height: 941,
+    width: 1536,
+    height: 1024,
   },
   {
     id: 'longitudinal-section',

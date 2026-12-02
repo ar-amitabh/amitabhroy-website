@@ -47,7 +47,7 @@ ErrorDocument 404 /index.html
 
     # React single-page application routing + pre-rendered static route HTML
     RewriteRule (^|/)index\.html$ - [L]
-    RewriteRule ^(about|work|research|blogs|contact)/?$ /$1/index.html [L]
+    RewriteRule ^(about|work|research|blogs|contact|privacy|terms)/?$ /$1/index.html [L]
     RewriteCond %{DOCUMENT_ROOT}/blogs/$1/index.html -f
     RewriteRule ^blogs/([^/]+)/?$ /blogs/$1/index.html [L]
     RewriteRule ^blogs/.+$ /index.html [L]

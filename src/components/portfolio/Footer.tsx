@@ -110,7 +110,20 @@ export default function Footer() {
           <p className="font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD]">
             © {new Date().getFullYear()} Amitabh Chondro Roy · Bogra, Bangladesh
           </p>
-          <button
+          <div className="flex items-center gap-5">
+            <Link
+              to="/privacy"
+              className="font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
+            >
+              Privacy Policy
+            </Link>
+            <Link
+              to="/terms"
+              className="font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
+            >
+              Terms
+            </Link>
+            <button
             type="button"
             onClick={scrollToTop}
             className="inline-flex min-h-[44px] items-center gap-2 font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
@@ -120,6 +133,7 @@ export default function Footer() {
               <ArrowUp size={14} strokeWidth={1.5} />
             </span>
           </button>
+          </div>
         </div>
       </div>
     </footer>

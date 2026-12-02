@@ -12,6 +12,8 @@ import ResearchPage from './pages/ResearchPage';
 import ContactPage from './pages/ContactPage';
 import BlogsPage from './pages/BlogsPage';
 import BlogArticlePage from './pages/BlogArticlePage';
+import PrivacyPage from './pages/PrivacyPage';
+import TermsPage from './pages/TermsPage';
 
 const AdminStudioPage = lazy(() => import('./pages/AdminStudioPage'));
 
@@ -101,6 +103,8 @@ function Layout() {
             <Route path="/photography" element={<Navigate to="/work#photography" replace />} />
             <Route path="/cv" element={<Navigate to="/about#cv" replace />} />
             <Route path="/contact" element={<ContactPage />} />
+            <Route path="/privacy" element={<PrivacyPage />} />
+            <Route path="/terms" element={<TermsPage />} />
             <Route path="/blogs" element={<BlogsPage />} />
             <Route path="/blogs/:slug" element={<BlogArticlePage />} />
             <Route path="/admin" element={<AdminStudioPage />} />

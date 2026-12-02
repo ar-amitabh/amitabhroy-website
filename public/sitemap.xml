@@ -3,7 +3,7 @@
         xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
     <url>
         <loc>https://amitabhroy.bd/</loc>
-        <lastmod>2026-11-27</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <image:image>
             <image:loc>https://amitabhroy.bd/hero-courtyard-poster.jpg</image:loc>
             <image:title>Climate-responsive courtyard architecture by Amitabh Chondro Roy</image:title>
@@ -87,7 +87,7 @@
     </url>
     <url>
         <loc>https://amitabhroy.bd/research</loc>
-        <lastmod>2026-11-25</lastmod>
+        <lastmod>2026-12-02</lastmod>
         <image:image>
             <image:loc>https://amitabhroy.bd/research-rangpur-hitech-park-conceptual-visual.jpg</image:loc>
             <image:title>Conceptual visualization of a biophilic, climate-responsive technology campus</image:title>
@@ -168,5 +168,13 @@
     <url>
         <loc>https://amitabhroy.bd/contact</loc>
         <lastmod>2026-11-25</lastmod>
+    </url>
+    <url>
+        <loc>https://amitabhroy.bd/privacy</loc>
+        <lastmod>2026-12-02</lastmod>
+    </url>
+    <url>
+        <loc>https://amitabhroy.bd/terms</loc>
+        <lastmod>2026-12-02</lastmod>
     </url>
 </urlset>
