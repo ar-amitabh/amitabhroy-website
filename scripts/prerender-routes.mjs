@@ -536,6 +536,24 @@ const routes = [
     },
     noscriptHtml: `<h1>Contact Amitabh Chondro Roy</h1><p>Email: <a href="mailto:arc.mit07@gmail.com">arc.mit07@gmail.com</a></p>`,
   },
+  {
+    path: '/privacy',
+    outFile: 'privacy/index.html',
+    title: 'Privacy Policy',
+    description:
+      'Privacy Policy for amitabhroy.bd — what the contact form collects, what the site does not track, and how to ask for your message to be deleted.',
+    image: '/og-image.jpg',
+    noscriptHtml: `<h1>Privacy Policy — Amitabh Chondro Roy</h1><p>This site runs no analytics, no advertising trackers and no cookies of its own. Messages sent through the contact form are used only to reply, and are never shared or used for marketing.</p>`,
+  },
+  {
+    path: '/terms',
+    outFile: 'terms/index.html',
+    title: 'Terms of Use',
+    description:
+      'Terms of Use for amitabhroy.bd — who owns the work shown here, what you may share, and what needs permission.',
+    image: '/og-image.jpg',
+    noscriptHtml: `<h1>Terms of Use — Amitabh Chondro Roy</h1><p>All content on this site belongs to Amitabh Chondro Roy unless credited otherwise. You may share links and quote short excerpts with attribution for non-commercial purposes; commercial use needs written permission.</p>`,
+  },
 ];
 
 // 4. Add individual case study routes (/work/:slug)
