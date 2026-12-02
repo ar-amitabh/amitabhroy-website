@@ -4,6 +4,7 @@ subtitle: Grass cools a little. Big trees on main streets do the real work.
 description: Dhaka has lost almost half its tree cover since 1980. Research shows street trees can cut felt heat by up to 8.7 degrees, six times more than grass.
 category: Healthy Cities
 keywords: street trees Dhaka, urban cooling Bangladesh, urban heat island, tree canopy, healthy cities Bangladesh, climate responsive design, green infrastructure
+tags: street trees Dhaka, urban cooling Bangladesh, urban heat island, tree canopy, healthy cities Bangladesh, climate responsive design, green infrastructure
 date: 2026-12-02
 slug: street-trees-cooling-dhaka
 image: /journal/street-trees-shade-dhaka-optimized-1200.webp
