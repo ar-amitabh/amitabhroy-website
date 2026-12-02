@@ -1,21 +1,16 @@
 ---
 title: Can Street Trees Cool Dhaka by 8 Degrees?
 subtitle: Grass cools a little. Big trees on main streets do the real work.
-description: >-
-  Dhaka has lost almost half its tree cover since 1980. Research shows street
-  trees can cut felt heat by up to 8.7 degrees, six times more than grass.
+description: Dhaka has lost almost half its tree cover since 1980. Research shows street trees can cut felt heat by up to 8.7 degrees, six times more than grass.
 category: Healthy Cities
-keywords: >-
-  street trees Dhaka, urban cooling Bangladesh, urban heat island, tree canopy,
-  healthy cities Bangladesh, climate responsive design, green infrastructure
+keywords: street trees Dhaka, urban cooling Bangladesh, urban heat island, tree canopy, healthy cities Bangladesh, climate responsive design, green infrastructure
 date: 2026-12-02
 slug: street-trees-cooling-dhaka
 image: /journal/street-trees-shade-dhaka-optimized-1200.webp
-imageAlt: >-
-  A Dhaka street shaded by two rows of large trees, with people walking in the
-  cool shade
+imageAlt: A Dhaka street shaded by two rows of large trees, with people walking in the cool shade
 draft: false
 ---
+
 ## Can Street Trees Cool Dhaka by 8 Degrees?
 
 Walk down a Dhaka street at two in the afternoon in April. On the sunny side, the heat hits you from above and from the road below. Step under a big tree, and it feels like a different street. The air is the same. The shade is what changes everything.
