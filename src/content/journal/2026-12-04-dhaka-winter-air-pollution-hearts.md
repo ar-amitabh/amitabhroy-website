@@ -1,22 +1,17 @@
 ---
 title: Dhaka's Winter Air Is Harming Our Hearts
 subtitle: One in six heart deaths in Dhaka links to PM2.5. Winter is worst.
-description: >-
-  A 2025 Dhaka study links PM2.5 to 16% of heart deaths, nearly 29% in the cold
-  months. What the research says, where the pollution comes from, and what can
-  change it.
+description: A 2025 Dhaka study links PM2.5 to 16% of heart deaths, nearly 29% in the cold months. What the research says, where the pollution comes from, and what can change it.
 category: Healthy Cities
-keywords: >-
-  Dhaka air pollution, PM2.5 Bangladesh, winter smog Dhaka, cardiovascular
-  health, healthy cities Bangladesh, air quality, climate responsive design
+keywords: Dhaka air pollution, PM2.5 Bangladesh, winter smog Dhaka, cardiovascular health, healthy cities Bangladesh, air quality, climate responsive design
+tags: Dhaka air pollution, PM2.5 Bangladesh, winter smog Dhaka, cardiovascular health, healthy cities Bangladesh, air quality, climate responsive design
 date: 2026-12-04
 slug: dhaka-winter-air-pollution-hearts
 image: /journal/dhaka-winter-smog-optimized-1200.webp
-imageAlt: >-
-  A Dhaka street on a hazy winter morning, rickshaws moving through smog under
-  large trees
+imageAlt: A Dhaka street on a hazy winter morning, rickshaws moving through smog under large trees
 draft: false
 ---
+
 ## Dhaka's Winter Air Is Harming Our Hearts
 
 Step out in Dhaka on a December morning and the sun looks pale, like a lamp behind frosted glass. The air feels heavy in the throat. Most of us call it fog and carry on with the day.
