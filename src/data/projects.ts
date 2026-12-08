@@ -38,9 +38,9 @@ export const portfolioProjects: PortfolioProject[] = [
     location: 'Khalishakuri, Rangpur',
     role: 'B.Arch Thesis · Lead Designer & Researcher',
     status: 'Academic Proposal · Published on Zenodo',
-    image: '/hi-tech-park-rangpur-biophilic-architecture.jpg',
+    image: '/hi-tech-park-rangpur-aerial-masterplan.webp',
     imageAlt:
-      'Aerial architectural rendering of the proposed Rangpur Hi-Tech Park organized around a central planted courtyard and water retention pond',
+      'Aerial rendering of the proposed Rangpur Hi-Tech Park: building blocks linked by walkways beside a pond, with courtyards, perimeter roads and dense planting',
     aspectRatio: '16/9',
     overview:
       'An 8.59-acre technology campus proposal in northern Bangladesh that replaces the conventional deep-plan glass office tower with four narrower, climate-responsive building blocks arranged around a shaded central courtyard (uthan) and rainwater retention pond.',
