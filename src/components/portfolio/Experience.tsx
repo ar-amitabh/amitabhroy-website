@@ -28,6 +28,10 @@ export default function Experience() {
       year: '2026',
     },
     {
+      title: 'Sustainable Cities · edX',
+      year: '2026',
+    },
+    {
       title: 'Wellness and Sustainability in Architectural Design · LinkedIn Learning',
       year: '2025',
     },

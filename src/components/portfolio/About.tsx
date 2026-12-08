@@ -6,7 +6,7 @@ export default function About() {
     {
       category: 'Software & CAD / BIM',
       icon: Code,
-      items: ['AutoCAD', 'SketchUp', 'Lumion', 'Adobe Creative Suite', 'ArcGIS Pro'],
+      items: ['AutoCAD', 'ArchiCAD', 'SketchUp', 'Lumion', 'Adobe Creative Suite', 'ArcGIS Pro'],
     },
     {
       category: 'Research & Analysis',
