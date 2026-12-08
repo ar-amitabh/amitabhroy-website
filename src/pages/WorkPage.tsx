@@ -72,8 +72,8 @@ export default function WorkPage() {
     <div className="pt-20 bg-paper">
       {activeProject ? (
         <SEO
-          title={`${activeProject.title} — Case Study`}
-          description={activeProject.overview}
+          title={activeProject.seoTitle ?? `${activeProject.title} — Case Study`}
+          description={activeProject.seoDescription ?? activeProject.overview}
           path={`/work/${activeProject.slug}`}
           image={activeProject.image}
           imageAlt={activeProject.imageAlt}

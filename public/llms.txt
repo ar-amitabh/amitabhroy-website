@@ -21,7 +21,7 @@ academic CV, and architectural photography.
 
 ## Architectural & Urban Design Case Studies
 
-- [Human-Centered Hi-Tech Park, Rangpur](https://amitabhroy.bd/work/rangpur-hi-tech-park): 8.59-acre climate-responsive technology campus in Khalishakuri, Rangpur organized around four shallow-plan blocks, a shaded central courtyard (`uthon`), and a rainwater retention pond (B.Arch Thesis, 2021; rev. 2026).
+- [Human-Centered Hi-Tech Park, Rangpur](https://amitabhroy.bd/work/rangpur-hi-tech-park): 8.59-acre climate-responsive technology campus in Khalishakuri, Rangpur organized around four shallow-plan blocks, a shaded central courtyard (`uthon`), and a rainwater retention pond (B.Arch Thesis, 2021; rev. 2026). Includes site analysis, form generation, plans, sections, elevations and campus views. DOI 10.5281/zenodo.23915357.
 - [500 Bed Medical College & Hospital](https://amitabhroy.bd/work/500-bed-hospital-design): studio proposal in Manikganj organised around courtyards, with cross-ventilated, daylit wards and passive thermal design (2019).
 - [Sundar Bari: A Courtyard House for the Coast](https://amitabhroy.bd/work/sundar-bari-climate-housing): group competition entry organised as three yards, SEARCH International Student Design Competition (2020).
 - [Renewal of Public Realm, Old Dinajpur](https://amitabhroy.bd/work/renewal-of-public-realm-dinajpur): group studio proposal for the historic core with heritage-first zoning, pedestrian circulation and active streets and riverfront (2018).

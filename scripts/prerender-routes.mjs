@@ -293,6 +293,33 @@ const caseStudies = [
     image: '/hi-tech-park-rangpur-aerial-masterplan.jpg',
     imageAlt:
       'Aerial rendering of the proposed Rangpur Hi-Tech Park: building blocks linked by walkways beside a pond, with courtyards, perimeter roads and dense planting',
+    seoTitle: 'Rangpur Hi-Tech Park: Human-Centred Design Thesis',
+    seoDescription: 'B.Arch thesis for a human-centred Hi-Tech Park in Rangpur, Bangladesh: masterplan, sections and biophilic, daylit workspaces. DOI published.',
+    doi: '10.5281/zenodo.23915357',
+    paragraphs: [
+      'Located at Khalishakuri, Topodhan in Rangpur, the site holds mature jackfruit, mango, lemon and banana trees and meets pre-monsoon heat, monsoon rain and cool northern winter winds. A survey of 30 IT/ITES employees from 9 companies reported back or neck pain (86.7%), eye strain (80.0%) and stress (76.7%). Light, ventilation and greenery in existing offices rated lowest, 2.93 out of 5.',
+      'Interconnected blocks frame a shaded central courtyard and stormwater pond, linked by semi-outdoor verandahs, a skybridge and planted terraces, with quiet focus zones beside collaborative studios. Eighteen design attributes cover the physical, social and psychological needs of employees.',
+      'The thesis offers a reusable human-centred framework for workplace and Hi-Tech Park design in Bangladesh, paired with a post-occupancy evaluation protocol. Its limit: the survey is small and not representative, and ratings of the proposal measure expectation, not experience.',
+    ],
+    figures: [
+      ['/hi-tech-park/rangpur-site-sun-path-wind-diagram-1536.webp', 'Site analysis: sun path and prevailing north-west wind at Khalishakuri, Rangpur'],
+      ['/hi-tech-park/hi-tech-park-form-generation-1536.webp', 'Form generation: from three functions to one campus around water'],
+      ['/research/figures/proposed-masterplan-1536.webp', 'Proposed masterplan: building blocks around the central landscape and retention pond'],
+      ['/hi-tech-park/hi-tech-park-ground-floor-plan-1536.webp', 'Ground floor plan: courtyards at the centre and shallow plates for daylight'],
+      ['/research/figures/longitudinal-section-v2-1536.webp', 'Longitudinal section: daylight and cross-ventilation through every floor'],
+      ['/hi-tech-park/hi-tech-park-rentable-workspace-section-1536.webp', 'Rentable workspace section: gathering spaces, planted voids and offices'],
+      ['/hi-tech-park-north-elevation-1536.webp', 'North elevation'],
+      ['/hi-tech-park-south-elevation-1536.webp', 'South elevation'],
+      ['/hi-tech-park-east-elevation-1536.webp', 'East elevation'],
+      ['/hi-tech-park/hi-tech-park-entry-plaza-1536.webp', 'Entry plaza'],
+      ['/hi-tech-park/hi-tech-park-floating-deck-1536.webp', 'Floating deck beside the water'],
+      ['/research/figures/courtyard-gathering-space-1536.webp', 'Courtyard as a common gathering space'],
+      ['/hi-tech-park/hi-tech-park-daylight-ventilation-form-1536.webp', 'Form that promotes natural light and air ventilation'],
+      ['/hi-tech-park-administrative-block-view-1536.webp', 'View from the administrative block'],
+      ['/hi-tech-park-interconnected-spaces-1536.webp', 'Visually interconnected spaces'],
+      ['/research/figures/natural-view-green-lens-1536.webp', 'Natural view as a green lens for eye relaxation'],
+      ['/hi-tech-park/hi-tech-park-18-design-attributes-1536.webp', 'The 18 design attributes (physical, social and psychological) mapped to workspaces'],
+    ],
     overview:
       'An 8.59-acre technology campus proposal in northern Bangladesh that replaces the conventional deep-plan glass office tower with four narrower, climate-responsive building blocks arranged around a shaded central courtyard (uthan) and rainwater retention pond.',
   },
@@ -571,8 +598,8 @@ for (const project of caseStudies) {
   routes.push({
     path: projectPath,
     outFile: `work/${project.slug}/index.html`,
-    title: `${project.title} — Case Study`,
-    description: project.overview,
+    title: project.seoTitle ?? `${project.title} — Case Study`,
+    description: project.seoDescription ?? project.overview,
     keywords: `${project.title}, ${project.tags.join(', ')}, ${project.location}, Amitabh Chondro Roy`,
     image: project.image,
     imageAlt: project.imageAlt,
@@ -585,7 +612,16 @@ for (const project of caseStudies) {
       headline: project.title,
       description: project.overview,
       url: `${SITE_URL}${projectPath}`,
-      image: `${SITE_URL}${project.image}`,
+      image: [
+        `${SITE_URL}${project.image}`,
+        ...(project.figures ?? []).map(([src, caption]) => ({
+          '@type': 'ImageObject',
+          contentUrl: `${SITE_URL}${src}`,
+          caption,
+          creditText: SITE_NAME,
+        })),
+      ],
+      ...(project.doi ? { identifier: `https://doi.org/${project.doi}`, sameAs: `https://doi.org/${project.doi}` } : {}),
       dateCreated: project.year,
       spatialCoverage: {
         '@type': 'Place',
@@ -599,7 +635,7 @@ for (const project of caseStudies) {
         name: SITE_NAME,
       },
     },
-    noscriptHtml: `<article><h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(project.location)} · ${escapeHtml(project.year)}</p><p>${escapeHtml(project.overview)}</p><p><a href="/work">Back to all case studies</a></p></article>`,
+    noscriptHtml: `<article><h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(project.location)} · ${escapeHtml(project.year)}</p><p>${escapeHtml(project.overview)}</p>${(project.paragraphs ?? []).map((text) => `<p>${escapeHtml(text)}</p>`).join('')}${(project.figures ?? []).length ? `<h2>Drawings and views</h2><ul>${project.figures.map(([src, caption]) => `<li><a href="${src}">${escapeHtml(caption)}</a></li>`).join('')}</ul>` : ''}${project.doi ? `<p><a href="https://doi.org/${project.doi}">Read the thesis (DOI ${project.doi})</a></p>` : ''}<p><a href="/work">Back to all case studies</a></p></article>`,
   });
 }
 

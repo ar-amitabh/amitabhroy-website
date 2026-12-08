@@ -1,3 +1,4 @@
+import { Fragment } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -114,8 +115,12 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
           <section className="pt-16">
             <h2 className="type-h2 mb-8">Drawings and views</h2>
             <div className="space-y-14">
-              {project.galleryImages.map((img) => (
-                <figure key={img.src}>
+              {project.galleryImages.map((img, i, all) => (
+                <Fragment key={img.src}>
+                {img.group && img.group !== all[i - 1]?.group && (
+                  <h3 className="font-serif text-3xl">{img.group}</h3>
+                )}
+                <figure>
                   <Reveal className="bg-paper-raised">
                     <ZoomImage
                       src={img.src}
@@ -135,6 +140,7 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
                     {img.caption}
                   </figcaption>
                 </figure>
+                </Fragment>
               ))}
             </div>
           </section>
