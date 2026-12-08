@@ -214,10 +214,10 @@ export const portfolioProjects: PortfolioProject[] = [
     location: 'Dinajpur, Bangladesh',
     role: 'Academic Studio · Housing Design',
     status: 'Studio Proposal',
-    image: '/hstu-residential-complex-courtyard-living.jpg',
+    image: '/hstu-residential-complex-aerial.webp',
     imageAlt:
-      'Aerial view of the HSTU residential complex with apartment blocks, a playing field, planting and a mosque',
-    aspectRatio: '3/2',
+      'Aerial view of the HSTU residential complex: branching apartment clusters around a playing field, with planting, a pond and perimeter roads',
+    aspectRatio: '16/9',
     overview:
       'A multi-family university housing scheme at HSTU that balances household privacy with shared community life through staggered courtyard blocks, cross-ventilated apartments and car-free planted pedestrian greens.',
     keyFacts: [

@@ -342,9 +342,9 @@ const caseStudies = [
     location: 'Dinajpur, Bangladesh',
     categories: ['Architecture', 'Landscape'],
     tags: ['Housing', 'Courtyard Living', 'Passive Ventilation'],
-    image: '/hstu-residential-complex-courtyard-living.jpg',
+    image: '/hstu-residential-complex-aerial.jpg',
     imageAlt:
-      'Aerial view of the HSTU residential complex with apartment blocks, a playing field, planting and a mosque',
+      'Aerial view of the HSTU residential complex: branching apartment clusters around a playing field, with planting, a pond and perimeter roads',
     overview:
       'A multi-family university housing scheme at HSTU that balances household privacy with shared community life through staggered courtyard blocks, cross-ventilated apartments and car-free planted pedestrian greens.',
   },
