@@ -270,7 +270,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         src: '/hstu-ground-floor-plan.webp',
         caption: 'Ground floor plan of the residential complex',
-        alt: 'Ground floor plan of the HSTU residential complex: seven branching apartment clusters, shared green spaces, a pond, community buildings and a perimeter road',
+        alt: 'Ground floor plan of the HSTU residential complex: six branching apartment clusters, shared green spaces, a pond, community buildings and a perimeter road',
         width: 1394,
         height: 1024,
       },
