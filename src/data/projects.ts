@@ -138,6 +138,15 @@ export const portfolioProjects: PortfolioProject[] = [
     impact:
       'A studio scheme: the daylight and ventilation claims are uncalibrated, and no simulation was run.',
     tags: ['Healthcare', 'Healing Spaces', 'Passive Cooling'],
+    galleryImages: [
+      {
+        src: '/hospital-500-bed-north-elevation.webp',
+        caption: 'North elevation, Manikganj Medical College & Hospital',
+        alt: 'North elevation drawing of the 500 bed medical college and hospital in Manikganj: five-storey blocks with glazed stair towers, a tall central entrance opening and a lower two-storey building',
+        width: 2048,
+        height: 417,
+      },
+    ],
   },
   {
     slug: 'sundar-bari-climate-housing',
