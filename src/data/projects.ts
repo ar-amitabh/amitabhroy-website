@@ -105,6 +105,13 @@ export const portfolioProjects: PortfolioProject[] = [
         height: 397,
       },
       {
+        src: '/hi-tech-park-administrative-block-view-1536.webp',
+        caption: 'View from the administrative block',
+        alt: 'Rendered view from the administrative block: a concrete and glass office building with a deep roof, planted terraces, a bridge walkway and a courtyard with trees',
+        width: 1536,
+        height: 864,
+      },
+      {
         src: '/research/figures/courtyard-gathering-space-1536.webp',
         width: 1536,
         height: 864,
