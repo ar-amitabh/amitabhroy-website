@@ -266,6 +266,29 @@ export const portfolioProjects: PortfolioProject[] = [
     impact:
       'A studio proposal: the co-operative was never formed, and the costs are student estimates, not a developer’s quotation.',
     tags: ['Housing', 'Courtyard Living', 'Co-operative'],
+    galleryImages: [
+      {
+        src: '/hstu-typical-floor-1200-sqft.webp',
+        caption: 'Typical residential floor: units of about 1,200 sq ft',
+        alt: 'Typical floor plan of the HSTU residential complex with eight units of about 1,200 sq ft linked by walkways around a central court',
+        width: 1238,
+        height: 783,
+      },
+      {
+        src: '/hstu-typical-floor-1400-sqft.webp',
+        caption: 'Typical residential floor: units of about 1,400 sq ft',
+        alt: 'Typical floor plan of the HSTU residential complex with eight units of about 1,400 sq ft linked by walkways around a central court',
+        width: 1386,
+        height: 837,
+      },
+      {
+        src: '/hstu-typical-floor-2200-sqft.webp',
+        caption: 'Typical residential floor: units of about 2,200 sq ft',
+        alt: 'Typical floor plan of the HSTU residential complex with eight units of about 2,200 sq ft linked by walkways around a central court',
+        width: 1215,
+        height: 847,
+      },
+    ],
   },
   {
     slug: 'skf-commercial-office-visualization',
