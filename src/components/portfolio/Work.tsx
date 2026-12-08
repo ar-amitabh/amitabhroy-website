@@ -63,8 +63,9 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
           src={project.image}
           alt={project.imageAlt}
           priority
-          className={`max-h-[78svh] w-full ${
-            isBoard(project) ? 'object-contain p-4' : 'min-h-[16rem] object-cover'
+          /* Fixed height so the page does not jump while the image loads. */
+          className={`h-[min(56.25vw,78svh)] min-h-[16rem] w-full ${
+            isBoard(project) ? 'object-contain p-4' : 'object-cover'
           }`}
         />
       </div>
