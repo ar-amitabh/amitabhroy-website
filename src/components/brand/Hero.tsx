@@ -17,6 +17,7 @@ export default function Hero() {
     <section aria-label="Introduction" className="flex min-h-[100svh] flex-col bg-[#1E2021] pt-20 text-[#F6F4EF]">
       <div className="relative flex min-h-[30rem] flex-1 items-end overflow-hidden">
         <picture>
+          <source media="(max-width: 640px)" srcSet="/hero-courtyard-mobile.webp" type="image/webp" />
           <source srcSet="/hero-courtyard-poster.webp" type="image/webp" />
           <img
             src="/hero-courtyard-poster.jpg"
@@ -40,7 +41,7 @@ export default function Hero() {
               <span key={line} className="block overflow-hidden pb-[0.08em]">
                 <motion.span
                   className="block"
-                  initial={reduceMotion ? false : { y: '110%' }}
+                  initial={reduceMotion ? false : { y: '35%' }}
                   animate={{ y: 0 }}
                   transition={{ duration: 0.6, delay: 0.05 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 >
