@@ -203,6 +203,15 @@ export const portfolioProjects: PortfolioProject[] = [
     impact:
       'A studio proposal: the buildings were surveyed visually, not structurally, and nothing was built.',
     tags: ['Urban Design', 'Heritage Conservation', 'Public Realm'],
+    galleryImages: [
+      {
+        src: '/old-dinajpur-land-use-map.webp',
+        caption: 'Land use map of the historic core',
+        alt: 'Land use map of Old Dinajpur showing residence, mixed use, commercial, shop, amenity and heritage plots, the road network and the canal',
+        width: 1536,
+        height: 1024,
+      },
+    ],
   },
   {
     slug: 'hstu-residential-complex',
