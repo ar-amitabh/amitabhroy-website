@@ -69,16 +69,20 @@
             <image:title>Rentable workspace section: gathering spaces, planted voids and offices</image:title>
         </image:image>
         <image:image>
-            <image:loc>https://amitabhroy.bd/hi-tech-park-north-elevation-1536.webp</image:loc>
+            <image:loc>https://amitabhroy.bd/hi-tech-park/hi-tech-park-north-elevation-drawing-1536.webp</image:loc>
             <image:title>North elevation</image:title>
         </image:image>
         <image:image>
-            <image:loc>https://amitabhroy.bd/hi-tech-park-south-elevation-1536.webp</image:loc>
+            <image:loc>https://amitabhroy.bd/hi-tech-park/hi-tech-park-south-elevation-drawing-1536.webp</image:loc>
             <image:title>South elevation</image:title>
         </image:image>
         <image:image>
-            <image:loc>https://amitabhroy.bd/hi-tech-park-east-elevation-1536.webp</image:loc>
+            <image:loc>https://amitabhroy.bd/hi-tech-park/hi-tech-park-east-elevation-drawing-1536.webp</image:loc>
             <image:title>East elevation</image:title>
+        </image:image>
+        <image:image>
+            <image:loc>https://amitabhroy.bd/hi-tech-park/hi-tech-park-west-elevation-drawing-1536.webp</image:loc>
+            <image:title>West elevation</image:title>
         </image:image>
         <image:image>
             <image:loc>https://amitabhroy.bd/hi-tech-park/hi-tech-park-entry-plaza-1536.webp</image:loc>
