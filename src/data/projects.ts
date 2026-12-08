@@ -25,7 +25,7 @@ export interface PortfolioProject {
   finalDesign: string;
   impact: string;
   tags: string[];
-  galleryImages?: { src: string; caption: string; alt: string }[];
+  galleryImages?: { src: string; caption: string; alt: string; width: number; height: number }[];
 }
 
 export const portfolioProjects: PortfolioProject[] = [
@@ -64,31 +64,43 @@ export const portfolioProjects: PortfolioProject[] = [
     galleryImages: [
       {
         src: '/research/figures/proposed-masterplan-1536.webp',
+        width: 1536,
+        height: 1024,
         caption: 'Masterplan · Four blocks around central courtyard and retention pond',
         alt: 'Masterplan drawing showing four building blocks around a central planted courtyard at Rangpur Hi-Tech Park',
       },
       {
         src: '/research/figures/ground-floor-plan-1024.webp',
+        width: 849,
+        height: 530,
         caption: 'Ground floor plan · Courtyard at the centre, shallow plates to daylight',
         alt: 'Rendered ground floor plan of the Hi-Tech Park with four blocks around a central courtyard and pond',
       },
       {
         src: '/research/figures/longitudinal-section-1024.webp',
+        width: 895,
+        height: 447,
         caption: 'Longitudinal section · Daylight and cross-ventilation through every floor',
         alt: 'Longitudinal section render of the Hi-Tech Park blocks showing workspaces, gathering spaces and planted roofs',
       },
       {
         src: '/research/figures/courtyard-gathering-space-1536.webp',
+        width: 1536,
+        height: 864,
         caption: 'Courtyard section · Shared outdoor gathering and microclimate cooling',
         alt: 'Courtyard gathering space rendering with mature trees, water edge and shaded walkways',
       },
       {
         src: '/research/figures/biophilic-environment-1536.webp',
+        width: 1440,
+        height: 810,
         caption: 'Workstation environment · Daylight, planted terraces and visual relief',
         alt: 'Biophilic office interior and terrace with daylight and greenery views',
       },
       {
         src: '/research/figures/natural-view-green-lens-1536.webp',
+        width: 1536,
+        height: 1018,
         caption: 'Green lens · Framing existing site vegetation from interior circulation',
         alt: 'Architectural frame looking out onto mature trees and landscape',
       },

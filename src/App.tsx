@@ -67,14 +67,14 @@ function Layout() {
 
   return (
     <div className="min-h-screen bg-paper text-graphite transition-colors duration-300">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-forest focus:px-5 focus:py-2.5 focus:font-medium focus:text-paper"
+      >
+        Skip to content
+      </a>
       {!isAdminRoute && <Header />}
-      <main id="main-content">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-pill focus:bg-forest focus:px-5 focus:py-2.5 focus:font-medium focus:text-paper"
-        >
-          Skip to content
-        </a>
+      <main id="main-content" tabIndex={-1} className="outline-none">
         <Suspense
           fallback={
             <div className="min-h-screen bg-paper" aria-hidden="true" />

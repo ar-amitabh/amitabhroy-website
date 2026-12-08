@@ -62,6 +62,7 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
         <ZoomImage
           src={project.image}
           alt={project.imageAlt}
+          priority
           className={`max-h-[78svh] w-full ${
             isBoard(project) ? 'object-contain p-4' : 'min-h-[16rem] object-cover'
           }`}
@@ -115,7 +116,19 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
               {project.galleryImages.map((img) => (
                 <figure key={img.src}>
                   <Reveal className="bg-paper-raised">
-                    <ZoomImage src={img.src} alt={img.alt} className="w-full" />
+                    <ZoomImage
+                      src={img.src}
+                      alt={img.alt}
+                      width={img.width}
+                      height={img.height}
+                      srcSet={
+                        img.src.endsWith('-1536.webp') && img.width > 1024
+                          ? `${img.src.replace('-1536', '-1024')} 1024w, ${img.src} ${img.width}w`
+                          : undefined
+                      }
+                      sizes="(min-width: 1440px) 1312px, 100vw"
+                      className="h-auto w-full"
+                    />
                   </Reveal>
                   <figcaption className="mt-3 border-t border-graphite pt-3 text-sm text-graphite-soft">
                     {img.caption}

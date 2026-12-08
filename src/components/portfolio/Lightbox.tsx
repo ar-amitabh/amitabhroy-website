@@ -2,7 +2,19 @@ import { useEffect, useRef, useState } from 'react';
 import { Maximize2, X } from 'lucide-react';
 
 /** An image that opens full screen; click again to see drawings at actual size. */
-export default function ZoomImage({ src, alt, className }: { src: string; alt: string; className?: string }) {
+interface Props {
+  src: string;
+  alt: string;
+  className?: string;
+  width?: number;
+  height?: number;
+  srcSet?: string;
+  sizes?: string;
+  /** Set on the first image of a page so it is not lazy-loaded. */
+  priority?: boolean;
+}
+
+export default function ZoomImage({ src, alt, className, width, height, srcSet, sizes, priority }: Props) {
   const [open, setOpen] = useState(false);
   const [actualSize, setActualSize] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -41,7 +53,16 @@ export default function ZoomImage({ src, alt, className }: { src: string; alt: s
         aria-label={`Open full screen: ${alt}`}
         className="group relative block w-full cursor-zoom-in"
       >
-        <img src={src} alt={alt} loading="lazy" className={className} />
+        <img
+          src={src}
+          srcSet={srcSet}
+          sizes={sizes}
+          alt={alt}
+          width={width}
+          height={height}
+          loading={priority ? 'eager' : 'lazy'}
+          className={className}
+        />
         <span
           aria-hidden="true"
           className="absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-card bg-[#F6F4EF]/90 text-[#1E2021] transition-transform group-hover:scale-110"

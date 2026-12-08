@@ -71,12 +71,12 @@ export default function Footer() {
           {/* Sitemap links */}
           <div className="lg:col-span-3">
             <p className="type-label mb-4 text-[#A3B09C]">Sitemap</p>
-            <ul className="space-y-2.5">
+            <ul>
               {pageLinks.map((item) => (
                 <li key={item.to}>
                   <Link
                     to={item.to}
-                    className="font-sans text-sm text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
+                    className="inline-flex min-h-[44px] items-center font-sans text-sm text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
                   >
                     {item.label}
                   </Link>
@@ -88,14 +88,14 @@ export default function Footer() {
           {/* Academic & research profiles */}
           <div className="lg:col-span-3">
             <p className="type-label mb-4 text-[#A3B09C]">Research &amp; Identity</p>
-            <ul className="space-y-2.5">
+            <ul>
               {academicLinks.map((item) => (
                 <li key={item.href}>
                   <a
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 font-sans text-sm text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
+                    className="inline-flex min-h-[44px] items-center gap-1 font-sans text-sm text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
                   >
                     {item.label}
                     <ArrowUpRight size={14} strokeWidth={1.5} />
@@ -113,13 +113,13 @@ export default function Footer() {
           <div className="flex items-center gap-5">
             <Link
               to="/privacy"
-              className="font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
+              className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
             >
               Privacy Policy
             </Link>
             <Link
               to="/terms"
-              className="font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
+              className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
             >
               Terms
             </Link>

@@ -66,7 +66,7 @@ export default function BeforeAfterSlider({
         onPointerLeave={() => {
           draggingRef.current = false;
         }}
-        className="render-image-wrap relative aspect-[16/9] w-full select-none overflow-hidden border border-stone bg-paper-raised"
+        className="render-image-wrap relative aspect-[16/9] w-full touch-pan-y select-none overflow-hidden border border-stone bg-paper-raised"
       >
         {/* After (Full width base layer) */}
         <img

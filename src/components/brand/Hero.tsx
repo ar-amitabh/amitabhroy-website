@@ -42,7 +42,7 @@ export default function Hero() {
                   className="block"
                   initial={reduceMotion ? false : { y: '110%' }}
                   animate={{ y: 0 }}
-                  transition={{ duration: 0.9, delay: 0.15 + i * 0.12, ease: [0.16, 1, 0.3, 1] }}
+                  transition={{ duration: 0.6, delay: 0.05 + i * 0.08, ease: [0.16, 1, 0.3, 1] }}
                 >
                   {line}{' '}
                 </motion.span>
@@ -73,9 +73,9 @@ export default function Hero() {
         <a
           href="#selected-work"
           aria-label="Scroll to selected projects"
-          className="absolute bottom-6 right-6 hidden h-12 w-12 items-center justify-center rounded-full border border-[#F6F4EF]/60 md:inline-flex"
+          className="group absolute bottom-6 right-6 hidden h-12 w-12 items-center justify-center rounded-full border border-[#F6F4EF]/60 md:inline-flex"
         >
-          <ChevronDown size={20} strokeWidth={1.5} aria-hidden="true" className="motion-safe:animate-bounce" />
+          <ChevronDown size={20} strokeWidth={1.5} aria-hidden="true" className="transition-transform group-hover:translate-y-1" />
         </a>
       </div>
 

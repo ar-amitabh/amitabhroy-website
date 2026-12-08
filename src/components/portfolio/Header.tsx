@@ -57,7 +57,8 @@ export default function Header() {
   ];
 
   const isActive = (href: string) =>
-    location.pathname === href || (href === '/blogs' && location.pathname.startsWith('/blogs/'));
+    location.pathname === href ||
+    ((href === '/blogs' || href === '/work') && location.pathname.startsWith(`${href}/`));
 
   const isHeroTransparent = location.pathname === '/' && !isScrolled && !isMobileMenuOpen;
 
@@ -75,7 +76,7 @@ export default function Header() {
             {/* Section 5: Wordmark + Monogram */}
             <Link
               to="/"
-              className={`group inline-flex items-center gap-3 transition-colors ${
+              className={`group inline-flex min-h-[44px] items-center gap-3 transition-colors ${
                 isHeroTransparent ? 'text-[#F6F4EF]' : 'text-graphite'
               }`}
             >
@@ -107,6 +108,7 @@ export default function Header() {
                     <Link
                       key={link.href}
                       to={link.href}
+                      aria-current={active ? 'page' : undefined}
                       className={`relative py-1 font-sans text-[15px] font-medium transition-colors ${
                         isHeroTransparent
                           ? active
@@ -206,6 +208,7 @@ export default function Header() {
                     <Link
                       to={link.href}
                       onClick={() => setIsMobileMenuOpen(false)}
+                      aria-current={active ? 'page' : undefined}
                       className={`inline-block font-serif text-4xl leading-tight ${
                         active ? 'border-b border-forest text-graphite' : 'text-graphite-soft hover:text-graphite'
                       }`}

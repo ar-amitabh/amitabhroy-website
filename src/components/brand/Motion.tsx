@@ -18,7 +18,7 @@ export function Reveal({ children, className }: { children: ReactNode; className
       <motion.div
         initial={reduce ? false : { clipPath: 'inset(0 100% 0 0)' }}
         animate={inView || reduce ? { clipPath: 'inset(0 0% 0 0)' } : undefined}
-        transition={{ duration: 1, ease: EASE }}
+        transition={{ duration: 0.6, ease: EASE }}
       >
         {children}
       </motion.div>
@@ -38,7 +38,7 @@ export function DrawLine({ className = '' }: { className?: string }) {
         className="h-full w-full origin-left bg-graphite"
         initial={reduce ? false : { scaleX: 0 }}
         animate={inView || reduce ? { scaleX: 1 } : undefined}
-        transition={{ duration: 0.9, ease: EASE }}
+        transition={{ duration: 0.5, ease: EASE }}
       />
     </div>
   );

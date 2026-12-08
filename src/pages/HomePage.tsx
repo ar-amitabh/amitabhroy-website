@@ -43,7 +43,7 @@ export default function HomePage() {
 
       <Hero />
 
-      <section id="selected-work" className="brand-section">
+      <section id="selected-work" className="brand-section scroll-mt-20">
         <div className="brand-container">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <h2 className="type-h2 text-graphite">Selected projects</h2>
