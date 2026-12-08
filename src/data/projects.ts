@@ -141,68 +141,67 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: 'sundar-bari-climate-housing',
-    title: 'Sundar Bari: Climate-Resilient Rural Homestead',
+    title: 'Sundar Bari: A Courtyard House for the Coast',
     category: 'Competitions',
     categories: ['Competitions', 'Architecture', 'Landscape'],
     year: '2020',
-    location: 'Coastal & Floodplain Bangladesh',
-    role: 'Architectural Competition Entry',
-    status: 'Competition Proposal',
+    location: 'Coastal Bangladesh',
+    role: 'Concept, spatial zoning',
+    status: 'Group Competition Entry · 2020',
     image: '/sundar-bari-climate-housing-competition.jpg',
     imageAlt:
       'View from a bamboo-framed space over the Sundar Bari homestead, with cattle shelter, pond and planting',
     aspectRatio: '3/2',
     overview:
-      'A competition entry reimagining the rural Bangladeshi homestead for flood-prone and monsoon-intensive regions. The scheme combines an elevated, erosion-resistant plinth with breathable walls, deep verandahs and a productive domestic courtyard.',
+      'A competition entry for a courtyard house on the coast of the Bay of Bengal, organised as three yards: a planted front, a shaded central courtyard and a permeable back.',
     keyFacts: [
-      { label: 'Typology', value: 'Climate-Resilient Housing' },
-      { label: 'Format', value: 'Design Competition' },
-      { label: 'Materials', value: 'Stabilized Earth, Brick & Bamboo' },
-      { label: 'Year', value: '2020' },
+      { label: 'Competition', value: 'SEARCH International Student Design Competition 2020' },
+      { label: 'Typology', value: 'Coastal courtyard house' },
+      { label: 'Strategy', value: 'Three yards' },
     ],
     context:
-      'Rural families across Bangladesh face seasonal flooding, cyclone winds and rising heat while needing affordable, locally buildable housing that respects the traditional uthan (courtyard) lifestyle.',
+      'How can a house live with water, both a blessing and a curse, on the coast?',
     concept:
-      'Pairs a durable masonry plinth and rainwater harvesting core with lightweight, cross-ventilated upper enclosures and deep overhanging roofs.',
+      'Village layouts blended with Vastu Shastra, with layered public, semi-public and private spaces.',
     process:
-      'Analyzed vernacular homestead zoning—inner courtyard, verandah, granary and kitchen garden—to ensure cultural continuity alongside structural resilience.',
+      'A group entry to the SEARCH International Student Design Competition 2020. My part was concept and spatial zoning.',
     finalDesign:
-      'Modular construction allows incremental expansion by local craftspeople while keeping indoor spaces naturally ventilated and protected from driving monsoon rain.',
+      'Three yards: a vegetated front, a shaded central courtyard open to the sky for daily activities, and a permeable back linking house, farmland and pond.',
     impact:
-      'Demonstrates a low-carbon, culturally grounded housing prototype adaptable to changing climatic conditions.',
-    tags: ['Competition', 'Climate Housing', 'Vernacular Intelligence'],
+      'Received a mention for participation; no place was awarded.',
+    tags: ['Competition', 'Courtyard House', 'Coastal Housing'],
   },
   {
     slug: 'renewal-of-public-realm-dinajpur',
-    title: 'Renewal of the Historic Public Realm, Dinajpur',
+    title: 'Renewal of Public Realm, Old Dinajpur',
     category: 'Urban Planning',
     categories: ['Urban Planning', 'Landscape'],
     year: '2018',
     location: 'Dinajpur, Bangladesh',
-    role: 'Urban Design Studio',
-    status: 'Urban Regeneration Proposal',
+    role: 'Site study, urban zoning, streetscape',
+    status: 'Group Studio Proposal · Level 4, Semester I',
     image: '/dinajpur-public-realm-urban-design.jpg',
     imageAlt:
       'Dinajpur urban study board: land-use map, land-use charts and proposed interventions plan',
     aspectRatio: '16/9',
     overview:
-      'An urban regeneration proposal in Dinajpur that reclaims encroached civic edges for pedestrians, linking historic landmarks through shaded walkways, permeable paving, street trees and inclusive public gathering spaces.',
+      'A studio proposal for the historic core of Dinajpur: heritage-first zoning, pedestrian circulation and active streets, plazas and riverfront.',
     keyFacts: [
-      { label: 'Scale', value: 'Urban Corridor & Civic Plaza' },
-      { label: 'Focus', value: 'Pedestrian Mobility & Heritage' },
-      { label: 'Location', value: 'Dinajpur, Bangladesh' },
-      { label: 'Year', value: '2018' },
+      { label: 'Heritage buildings surveyed', value: '17' },
+      { label: 'Old buildings', value: 'About 100 on the CS map, 38 in 2017' },
+      { label: 'Strategy', value: 'Heritage-first zoning' },
+      { label: 'Tools', value: 'ArcGIS Pro · AutoCAD · SketchUp' },
     ],
     context:
-      'Rapid vehicular growth and informal encroachment in Dinajpur had fragmented historic civic spaces, leaving pedestrians with unshaded, discontinuous footpaths and degraded water edges.',
+      'About 100 old buildings appear on the CS map; only 38 survived in 2017. Streets were congested with vehicles and vendors, and no heritage law was enforced.',
     concept:
-      'Re-stitches the urban fabric through a continuous shaded pedestrian spine, pocket parks and reorganized street-vending zones that honour historic sightlines.',
+      'How can a historic core support daily public life while protecting cultural heritage? Through heritage-first zoning, pedestrian circulation, waterfronts, shaded seating, markets and festivals.',
     process:
-      'Conducted land-use mapping, pedestrian movement counts and heritage edge assessments to balance everyday commerce with civic openness.',
+      'Group studio work: 17 heritage buildings were surveyed and the core was studied before designing, using ArcGIS Pro, AutoCAD and SketchUp.',
     finalDesign:
-      'Introduces bioswales for monsoon runoff, native canopy trees for thermal comfort, barrier-free crossings and stepped seating along public plazas.',
+      'Streets, plazas and riverfront become active places, with a tourist loop, a canal-side market and a redeveloped Chawk Bazar.',
     impact:
-      'Creates a walkable, climate-adaptive public realm that supports local livelihoods and civic life.',
+      'A studio proposal: the buildings were surveyed visually, not structurally, and nothing was built.',
     tags: ['Urban Design', 'Heritage Conservation', 'Public Realm'],
   },
   {
@@ -210,33 +209,33 @@ export const portfolioProjects: PortfolioProject[] = [
     title: 'Residential Complex for HSTU Employee',
     category: 'Architecture',
     categories: ['Architecture', 'Landscape'],
-    year: '2019',
+    year: '2018',
     location: 'Dinajpur, Bangladesh',
-    role: 'Academic Studio · Housing Design',
-    status: 'Studio Proposal',
+    role: 'Massing, unit layouts, models',
+    status: 'Group Studio Proposal · Level 4, Semester II',
     image: '/hstu-residential-complex-aerial.webp',
     imageAlt:
       'Aerial view of the HSTU residential complex: branching apartment clusters around a playing field, with planting, a pond and perimeter roads',
     aspectRatio: '16/9',
     overview:
-      'A multi-family university housing scheme at HSTU that balances household privacy with shared community life through staggered courtyard blocks, cross-ventilated apartments and car-free planted pedestrian greens.',
+      'A courtyard housing proposal for the employees of HSTU, Dinajpur: four home types of 1,200 to 2,200 sq ft, each arranged around a double-height courtyard.',
     keyFacts: [
-      { label: 'Typology', value: 'Campus Residential Housing' },
-      { label: 'Site', value: 'HSTU, Dinajpur' },
-      { label: 'Strategy', value: 'Courtyard Cluster Blocks' },
-      { label: 'Year', value: '2019' },
+      { label: 'Employees', value: '787' },
+      { label: 'Families needing a home', value: '350' },
+      { label: 'Home types', value: 'Four, 1,200 to 2,200 sq ft' },
+      { label: 'Model', value: 'Member-funded co-operative' },
     ],
     context:
-      'University residential quarters require both quiet study environments at home and safe, shaded outdoor commons for families and children.',
+      'A survey of HSTU employees found that 60% live outside the campus and that quarters take 40% of salary. Of 787 employees, 350 families need a home. Demand is highest for the 1,700 sq ft home (32%), then the 1,400 sq ft home (28%).',
     concept:
-      'Clusters apartments around dual-aspect stair cores so every unit receives prevailing southern breezes and overlooks shared green courts.',
+      'How can the traditional Bangladeshi courtyard be reinvented for a multi-storey block? The courtyard is stacked vertically, so daylight and air reach each home while privacy and connection are kept.',
     process:
-      'Tested block spacing and solar angles to prevent mutual overshadowing in winter while shading pedestrian paths during hot pre-monsoon months.',
+      'Group studio work moving from campus research to four homes. My part was massing, unit layouts and models, using AutoCAD, SketchUp and Lumion.',
     finalDesign:
-      'Perforated brick jali screens filter harsh western sun along balconies and utility verandas, lending tactile warmth to the facades.',
+      'Four home types around double-height courtyards, with shared terraces and green edges. A space shared and owned in common gives the smallest home the same social life as the largest.',
     impact:
-      'Fosters neighborly interaction and passive indoor comfort within a compact campus footprint.',
-    tags: ['Housing', 'Courtyard Living', 'Passive Ventilation'],
+      'A studio proposal: the co-operative was never formed, and the costs are student estimates, not a developer’s quotation.',
+    tags: ['Housing', 'Courtyard Living', 'Co-operative'],
   },
   {
     slug: 'skf-commercial-office-visualization',

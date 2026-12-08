@@ -311,20 +311,20 @@ const caseStudies = [
   },
   {
     slug: 'sundar-bari-climate-housing',
-    title: 'Sundar Bari: Climate-Resilient Rural Homestead',
+    title: 'Sundar Bari: A Courtyard House for the Coast',
     year: '2020',
-    location: 'Coastal & Floodplain Bangladesh',
+    location: 'Coastal Bangladesh',
     categories: ['Competitions', 'Architecture', 'Landscape'],
-    tags: ['Competition', 'Climate Housing', 'Vernacular Intelligence'],
+    tags: ['Competition', 'Courtyard House', 'Coastal Housing'],
     image: '/sundar-bari-climate-housing-competition.jpg',
     imageAlt:
       'View from a bamboo-framed space over the Sundar Bari homestead, with cattle shelter, pond and planting',
     overview:
-      'A competition entry reimagining the rural Bangladeshi homestead for flood-prone and monsoon-intensive regions. The scheme combines an elevated, erosion-resistant plinth with breathable walls, deep verandahs and a productive domestic courtyard (uthan).',
+      'A competition entry for a courtyard house on the coast of the Bay of Bengal, organised as three yards: a planted front, a shaded central courtyard and a permeable back.',
   },
   {
     slug: 'renewal-of-public-realm-dinajpur',
-    title: 'Renewal of the Historic Public Realm, Dinajpur',
+    title: 'Renewal of Public Realm, Old Dinajpur',
     year: '2018',
     location: 'Dinajpur, Bangladesh',
     categories: ['Urban Planning', 'Landscape'],
@@ -333,20 +333,20 @@ const caseStudies = [
     imageAlt:
       'Dinajpur urban study board: land-use map, land-use charts and proposed interventions plan',
     overview:
-      'An urban regeneration proposal in Dinajpur that reclaims encroached civic edges for pedestrians, linking historic landmarks through shaded walkways, permeable paving, street trees and inclusive public gathering spaces.',
+      'A studio proposal for the historic core of Dinajpur: heritage-first zoning, pedestrian circulation and active streets, plazas and riverfront.',
   },
   {
     slug: 'hstu-residential-complex',
     title: 'Residential Complex for HSTU Employee',
-    year: '2019',
+    year: '2018',
     location: 'Dinajpur, Bangladesh',
     categories: ['Architecture', 'Landscape'],
-    tags: ['Housing', 'Courtyard Living', 'Passive Ventilation'],
+    tags: ['Housing', 'Courtyard Living', 'Co-operative'],
     image: '/hstu-residential-complex-aerial.jpg',
     imageAlt:
       'Aerial view of the HSTU residential complex: branching apartment clusters around a playing field, with planting, a pond and perimeter roads',
     overview:
-      'A multi-family university housing scheme at HSTU that balances household privacy with shared community life through staggered courtyard blocks, cross-ventilated apartments and car-free planted pedestrian greens.',
+      'A courtyard housing proposal for the employees of HSTU, Dinajpur: four home types of 1,200 to 2,200 sq ft, each arranged around a double-height courtyard.',
   },
   {
     slug: 'skf-commercial-office-visualization',
