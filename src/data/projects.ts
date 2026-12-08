@@ -108,35 +108,35 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: '500-bed-hospital-design',
-    title: '500-Bed Tertiary Teaching Hospital',
+    title: '500 Bed Medical College & Hospital',
     category: 'Architecture',
     categories: ['Architecture', 'Landscape'],
-    year: '2020',
-    location: 'Northern Bangladesh',
-    role: 'Academic Studio · Architectural Design',
-    status: 'Design Studio Proposal',
-    image: '/hospital-design-500-bed-healing-spaces.jpg',
+    year: '2019',
+    location: 'Manikganj, Bangladesh',
+    role: 'Zoning, courtyard design, sections',
+    status: 'Studio Proposal · Level 5, Semester I',
+    image: '/hospital-500-bed-manikganj-aerial.webp',
     imageAlt:
-      'Front view of the 500-bed hospital proposal with brick and cream blocks linked by open walkways',
-    aspectRatio: '3/2',
+      'Aerial view of the 500-bed medical college and hospital proposal: brick and concrete blocks around a circular water court crossed by a bridge',
+    aspectRatio: '16/9',
     overview:
-      'A 500-bed healthcare facility designed around patient recovery, clear clinical circulation and climate-responsive ward orientation. Daylit inpatient wings look onto quiet healing gardens while separating emergency, outpatient and diagnostic flows.',
+      'A 500-bed medical college and hospital proposal in Manikganj, organised around courtyards instead of corridors, with cross-ventilated wards, daylight-oriented rooms and passive thermal design.',
     keyFacts: [
       { label: 'Capacity', value: '500 Beds' },
-      { label: 'Typology', value: 'Healthcare Architecture' },
-      { label: 'Core strategy', value: 'Daylit Healing Courts' },
-      { label: 'Year', value: '2020' },
+      { label: 'Core strategy', value: 'Courtyards, not corridors' },
+      { label: 'Climate', value: 'Cross ventilation and daylight' },
+      { label: 'Tools', value: 'AutoCAD · ArchiCAD · Lumion' },
     ],
     context:
-      'Large hospitals in Bangladesh often suffer from congested corridors, disorienting wayfinding and mechanically sealed wards with minimal daylight or views of nature.',
+      'The project starts from one question: if patients can see nature, do they recover better? Ulrich (Science, 1984) found that surgery patients with a view of trees stayed 7.96 days, against 8.70 days for matched patients facing a brick wall.',
     concept:
-      'Organizes clinical departments in a low-rise podium while lifting inpatient wards into narrow, north-south oriented bars interspersed with planted sky courts.',
+      'Courtyards, not corridors: every ward is arranged around a green outlook, organised on one site plan.',
     process:
-      'Mapped clean, soiled, visitor, outpatient and emergency circulation loops to eliminate cross-contamination while maximizing perimeter window access for patient beds.',
+      'Zoning, courtyard design and section studies, drawn in AutoCAD and ArchiCAD and visualised in Lumion.',
     finalDesign:
-      'Deep recessed balconies and external sun-breakers shield patient rooms from low-angle glare while admitting soft daylight and views of vegetated courtyards.',
+      'Cross-ventilated wards, daylight-oriented rooms and passive thermal design. Courtyards carry airflow and give filtered daylight to rooms and corridors, and local materials reduce cost and energy.',
     impact:
-      'Establishes a calm, legible healing environment that reduces thermal loads and supports staff and patient wellbeing.',
+      'A studio scheme: the daylight and ventilation claims are uncalibrated, and no simulation was run.',
     tags: ['Healthcare', 'Healing Spaces', 'Passive Cooling'],
   },
   {

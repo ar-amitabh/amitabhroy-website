@@ -53,7 +53,7 @@ export default function HomePage() {
           </div>
           <div className="space-y-14">
             <ProjectSheet project={portfolioProjects[0]} index={0} ratio="aspect-[4/3] md:aspect-[16/8]" />
-            <ProjectSheet project={portfolioProjects[1]} index={1} ratio="aspect-[16/9] md:aspect-[3/1]" />
+            <ProjectSheet project={portfolioProjects[1]} index={1} ratio="aspect-[16/9] md:aspect-[16/8]" />
             <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
               <ProjectSheet project={portfolioProjects[2]} index={2} />
               <ProjectSheet project={portfolioProjects[3]} index={3} />

@@ -298,16 +298,16 @@ const caseStudies = [
   },
   {
     slug: '500-bed-hospital-design',
-    title: '500-Bed Tertiary Teaching Hospital',
-    year: '2020',
-    location: 'Northern Bangladesh',
+    title: '500 Bed Medical College & Hospital',
+    year: '2019',
+    location: 'Manikganj, Bangladesh',
     categories: ['Architecture', 'Landscape'],
     tags: ['Healthcare', 'Healing Spaces', 'Passive Cooling'],
-    image: '/hospital-design-500-bed-healing-spaces.jpg',
+    image: '/hospital-500-bed-manikganj-aerial.jpg',
     imageAlt:
-      'Front view of the 500-bed hospital proposal with brick and cream blocks linked by open walkways',
+      'Aerial view of the 500-bed medical college and hospital proposal: brick and concrete blocks around a circular water court crossed by a bridge',
     overview:
-      'A 500-bed healthcare facility designed around patient recovery, clear clinical circulation and climate-responsive ward orientation. Daylit inpatient wings look onto quiet healing gardens while separating emergency, outpatient and diagnostic flows.',
+      'A 500-bed medical college and hospital proposal in Manikganj, organised around courtyards instead of corridors, with cross-ventilated wards, daylight-oriented rooms and passive thermal design.',
   },
   {
     slug: 'sundar-bari-climate-housing',
