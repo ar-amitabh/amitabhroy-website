@@ -288,6 +288,13 @@ export const portfolioProjects: PortfolioProject[] = [
         width: 1215,
         height: 847,
       },
+      {
+        src: '/hstu-block-cross-section.webp',
+        caption: 'Cross section through a residential block, with shared walkways and stairs around the central court',
+        alt: 'Cross section drawing of an eight-storey residential block with apartments on both sides, open walkways and stairs around a central court, and landscaped ground',
+        width: 2048,
+        height: 592,
+      },
     ],
   },
   {
