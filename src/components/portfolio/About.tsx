@@ -65,9 +65,7 @@ export default function About() {
               <p className="text-graphite-soft">
                 I hold a Bachelor of Architecture from Hajee Mohammad Danesh Science and Technology
                 University (HSTU) and received the 2026 Diploma of High Achievement in Urbanism in
-                the Open Doors Master’s Track Programme. I was admitted to the MSc in Urban and
-                Regional Planning at Politecnico di Torino for 2026/27, though I could not enroll
-                following a visa refusal. I remain actively engaged in architectural practice and
+                the Open Doors Master’s Track Programme. I remain actively engaged in architectural practice and
                 urban research, and welcome collaborations.
               </p>
             </div>

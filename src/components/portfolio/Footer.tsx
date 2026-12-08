@@ -20,7 +20,7 @@ export default function Footer() {
     { label: 'Work', to: '/work' },
     { label: 'Research', to: '/research' },
     { label: 'About & CV', to: '/about' },
-    { label: 'Journal', to: '/blogs' },
+    { label: 'Journal', to: '/blogs' }, { label: 'Graphic design', to: '/design' },
     { label: 'Contact', to: '/contact' },
   ];
 

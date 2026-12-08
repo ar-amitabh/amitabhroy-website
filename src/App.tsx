@@ -1,10 +1,8 @@
 import { BrowserRouter as Router, Routes, Route, Navigate, Link, useLocation } from 'react-router-dom';
 import { useEffect, lazy, Suspense } from 'react';
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion';
-import BootCurtain from './components/brand/BootCurtain';
 import Header from './components/portfolio/Header';
 import Footer from './components/portfolio/Footer';
-import CustomCursor from './components/brand/CustomCursor';
 import HomePage from './pages/HomePage';
 import AboutPage from './pages/AboutPage';
 import WorkPage from './pages/WorkPage';
@@ -14,6 +12,7 @@ import BlogsPage from './pages/BlogsPage';
 import BlogArticlePage from './pages/BlogArticlePage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
+import DesignPage from './pages/DesignPage';
 
 const AdminStudioPage = lazy(() => import('./pages/AdminStudioPage'));
 
@@ -68,8 +67,6 @@ function Layout() {
 
   return (
     <div className="min-h-screen bg-paper text-graphite transition-colors duration-300">
-      <BootCurtain />
-      {!isAdminRoute && <CustomCursor />}
       {!isAdminRoute && <Header />}
       <main id="main-content">
         <a
@@ -102,6 +99,7 @@ function Layout() {
             {/* Retired standalone pages: keep old links working. */}
             <Route path="/photography" element={<Navigate to="/work#photography" replace />} />
             <Route path="/cv" element={<Navigate to="/about#cv" replace />} />
+            <Route path="/design" element={<DesignPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />
             <Route path="/terms" element={<TermsPage />} />

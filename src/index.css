@@ -214,10 +214,9 @@
   .type-label {
     font-family: 'DM Mono', ui-monospace, monospace;
     font-weight: 500;
-    font-size: 0.75rem;
+    font-size: 0.8125rem;
     line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
     color: var(--graphite-soft);
   }
 
@@ -237,8 +236,8 @@
     gap: 0.5rem;
     height: 48px;
     padding: 0 24px;
-    border-radius: 999px;
-    background-color: var(--forest);
+    border-radius: 2px;
+    background-color: var(--graphite);
     color: var(--paper);
     font-family: 'Manrope', system-ui, sans-serif;
     font-weight: 600;
@@ -250,6 +249,7 @@
 
   .btn-primary:hover {
     background-color: var(--forest-deep);
+    color: var(--paper);
   }
 
   .btn-primary:active {
@@ -271,7 +271,7 @@
     gap: 0.5rem;
     height: 48px;
     padding: 0 24px;
-    border-radius: 999px;
+    border-radius: 2px;
     border: 1px solid var(--graphite);
     background-color: transparent;
     color: var(--graphite);
@@ -299,15 +299,14 @@
     align-items: center;
     gap: 0.375rem;
     padding: 0.375rem 0.875rem;
-    border-radius: 999px;
-    background-color: var(--blush);
+    border-radius: 2px;
+    border: 1px solid var(--stone);
     color: var(--graphite);
     font-family: 'DM Mono', ui-monospace, monospace;
     font-weight: 500;
     font-size: 0.75rem;
     line-height: 1.4;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
+    letter-spacing: 0;
   }
 
   /* Section 10.3 #12: Animated Link Underline (draws left-to-right, retracts right) */
@@ -377,11 +376,10 @@
   }
 }
 
-/* Signature accent: one italic word in a heading in Terracotta Deep */
+/* Headings are set in one voice: no accented words. */
 .accent-italic {
-  font-family: 'Instrument Serif', 'Times New Roman', Georgia, serif;
-  font-style: italic;
-  color: var(--terracotta-deep);
+  font-style: normal;
+  color: inherit;
 }
 
 /* Section 10.3 #9: Marquee animation */

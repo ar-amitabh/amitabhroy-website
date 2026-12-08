@@ -93,7 +93,7 @@ export default function CVSection() {
               MSc Urban &amp; Regional Planning
             </h3>
             <p className="mt-2 text-sm text-graphite-soft">
-              Admitted to Politecnico di Torino; unable to enroll following visa refusal.
+              Admitted to Politecnico di Torino (not enrolled).
             </p>
           </div>
         </div>

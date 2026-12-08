@@ -1,6 +1,5 @@
 import About from '../components/portfolio/About';
 import Experience from '../components/portfolio/Experience';
-import FiverrReviews from '../components/portfolio/FiverrReviews';
 import CVSection from '../components/portfolio/CVSection';
 import SEO from '../components/SEO';
 
@@ -15,7 +14,6 @@ export default function AboutPage() {
       <About />
       <CVSection />
       <Experience />
-      <FiverrReviews />
     </div>
   );
 }

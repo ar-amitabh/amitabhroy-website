@@ -2,7 +2,6 @@ import { useEffect } from 'react';
 import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import Work from '../components/portfolio/Work';
 import SEO from '../components/SEO';
-import SectionLinework from '../components/brand/SectionLinework';
 import PhotographySection from '../components/portfolio/PhotographySection';
 import { portfolioProjects } from '../data/projects';
 
@@ -32,7 +31,7 @@ export default function WorkPage() {
     name: 'Architecture & Urban Design Case Studies | Amitabh Chondro Roy',
     url: 'https://amitabhroy.bd/work',
     description:
-      'Selected architectural, urban planning, and climate-responsive design case studies, visual identity systems, and architectural photography in Bangladesh.',
+      'Selected architectural, urban planning, and climate-responsive design case studies and architectural photography in Bangladesh.',
     mainEntity: {
       '@type': 'ItemList',
       itemListElement: portfolioProjects.map((project, index) => ({
@@ -90,7 +89,6 @@ export default function WorkPage() {
           jsonLd={workCollectionSchema}
         />
       )}
-      {!activeProject && <SectionLinework className="border-b border-stone bg-paper py-10" />}
       <Work activeProject={activeProject} />
       {!activeProject && <PhotographySection />}
     </div>

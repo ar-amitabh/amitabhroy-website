@@ -105,7 +105,7 @@ export const portfolioProjects: PortfolioProject[] = [
     status: 'Design Studio Proposal',
     image: '/hospital-design-500-bed-healing-spaces.jpg',
     imageAlt:
-      'Architectural rendering of the 500-bed hospital showing stepped healing gardens, shaded ward facades and clear emergency access',
+      'Front view of the 500-bed hospital proposal with brick and cream blocks linked by open walkways',
     aspectRatio: '3/2',
     overview:
       'A 500-bed healthcare facility designed around patient recovery, clear clinical circulation and climate-responsive ward orientation. Daylit inpatient wings look onto quiet healing gardens while separating emergency, outpatient and diagnostic flows.',
@@ -138,7 +138,7 @@ export const portfolioProjects: PortfolioProject[] = [
     status: 'Competition Proposal',
     image: '/sundar-bari-climate-housing-competition.jpg',
     imageAlt:
-      'Perspective of the Sundar Bari climate-resilient housing design featuring raised plinth, deep verandahs and local bamboo-brick construction',
+      'View from a bamboo-framed space over the Sundar Bari homestead, with cattle shelter, pond and planting',
     aspectRatio: '3/2',
     overview:
       'A competition entry reimagining the rural Bangladeshi homestead for flood-prone and monsoon-intensive regions. The scheme combines an elevated, erosion-resistant plinth with breathable walls, deep verandahs and a productive domestic courtyard.',
@@ -171,7 +171,7 @@ export const portfolioProjects: PortfolioProject[] = [
     status: 'Urban Regeneration Proposal',
     image: '/dinajpur-public-realm-urban-design.jpg',
     imageAlt:
-      'Urban design perspective of Dinajpur public realm showing shaded pedestrian promenade, heritage edge and civic gathering plaza',
+      'Dinajpur urban study board: land-use map, land-use charts and proposed interventions plan',
     aspectRatio: '16/9',
     overview:
       'An urban regeneration proposal in Dinajpur that reclaims encroached civic edges for pedestrians, linking historic landmarks through shaded walkways, permeable paving, street trees and inclusive public gathering spaces.',
@@ -204,7 +204,7 @@ export const portfolioProjects: PortfolioProject[] = [
     status: 'Studio Proposal',
     image: '/hstu-residential-complex-courtyard-living.jpg',
     imageAlt:
-      'Architectural rendering of the HSTU residential complex organized around shaded community courtyards and pedestrian greenways',
+      'Aerial view of the HSTU residential complex with apartment blocks, a playing field, planting and a mosque',
     aspectRatio: '3/2',
     overview:
       'A multi-family university housing scheme at HSTU that balances household privacy with shared community life through staggered courtyard blocks, cross-ventilated apartments and car-free planted pedestrian greens.',

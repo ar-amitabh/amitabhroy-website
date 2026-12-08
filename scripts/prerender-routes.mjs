@@ -305,7 +305,7 @@ const caseStudies = [
     tags: ['Healthcare', 'Healing Spaces', 'Passive Cooling'],
     image: '/hospital-design-500-bed-healing-spaces.jpg',
     imageAlt:
-      'Architectural rendering of the 500-bed hospital showing stepped healing gardens, shaded ward facades and clear emergency access',
+      'Front view of the 500-bed hospital proposal with brick and cream blocks linked by open walkways',
     overview:
       'A 500-bed healthcare facility designed around patient recovery, clear clinical circulation and climate-responsive ward orientation. Daylit inpatient wings look onto quiet healing gardens while separating emergency, outpatient and diagnostic flows.',
   },
@@ -318,7 +318,7 @@ const caseStudies = [
     tags: ['Competition', 'Climate Housing', 'Vernacular Intelligence'],
     image: '/sundar-bari-climate-housing-competition.jpg',
     imageAlt:
-      'Perspective of the Sundar Bari climate-resilient housing design featuring raised plinth, deep verandahs and local bamboo-brick construction',
+      'View from a bamboo-framed space over the Sundar Bari homestead, with cattle shelter, pond and planting',
     overview:
       'A competition entry reimagining the rural Bangladeshi homestead for flood-prone and monsoon-intensive regions. The scheme combines an elevated, erosion-resistant plinth with breathable walls, deep verandahs and a productive domestic courtyard (uthan).',
   },
@@ -331,7 +331,7 @@ const caseStudies = [
     tags: ['Urban Design', 'Heritage Conservation', 'Public Realm'],
     image: '/dinajpur-public-realm-urban-design.jpg',
     imageAlt:
-      'Urban design perspective of Dinajpur public realm showing shaded pedestrian promenade, heritage edge and civic gathering plaza',
+      'Dinajpur urban study board: land-use map, land-use charts and proposed interventions plan',
     overview:
       'An urban regeneration proposal in Dinajpur that reclaims encroached civic edges for pedestrians, linking historic landmarks through shaded walkways, permeable paving, street trees and inclusive public gathering spaces.',
   },
@@ -344,7 +344,7 @@ const caseStudies = [
     tags: ['Housing', 'Courtyard Living', 'Passive Ventilation'],
     image: '/hstu-residential-complex-courtyard-living.jpg',
     imageAlt:
-      'Architectural rendering of the HSTU residential complex organized around shaded community courtyards and pedestrian greenways',
+      'Aerial view of the HSTU residential complex with apartment blocks, a playing field, planting and a mosque',
     overview:
       'A multi-family university housing scheme at HSTU that balances household privacy with shared community life through staggered courtyard blocks, cross-ventilated apartments and car-free planted pedestrian greens.',
   },
@@ -406,7 +406,7 @@ const routes = [
       name: 'Architecture & Urban Design Case Studies | Amitabh Chondro Roy',
       url: `${SITE_URL}/work`,
       description:
-        'Selected architectural, urban planning, and climate-responsive design case studies, visual identity systems, and architectural photography in Bangladesh.',
+        'Selected architectural, urban planning, and climate-responsive design case studies and architectural photography in Bangladesh.',
       mainEntity: {
         '@type': 'ItemList',
         itemListElement: caseStudies.map((p, i) => ({
@@ -535,6 +535,15 @@ const routes = [
       },
     },
     noscriptHtml: `<h1>Contact Amitabh Chondro Roy</h1><p>Email: <a href="mailto:arc.mit07@gmail.com">arc.mit07@gmail.com</a></p>`,
+  },
+  {
+    path: '/design',
+    outFile: 'design/index.html',
+    title: 'Graphic & Brand Identity Design',
+    description:
+      'Logo and brand identity work by Amitabh Chondro Roy for international clients.',
+    image: '/og-image.jpg',
+    noscriptHtml: `<h1>Graphic design by Amitabh Chondro Roy</h1>`,
   },
   {
     path: '/privacy',

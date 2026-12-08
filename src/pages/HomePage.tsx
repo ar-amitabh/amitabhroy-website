@@ -1,64 +1,35 @@
 import { Link } from 'react-router-dom';
-import type { ReactNode } from 'react';
-import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowRight, ArrowUpRight, Compass, Download, Heart, Mail, Wind } from 'lucide-react';
+import { ArrowRight, ArrowUpRight, Download, Mail, Search, Users, Wind } from 'lucide-react';
+import { DrawLine } from '../components/brand/Motion';
 import SEO from '../components/SEO';
-import HeroVideoSection from '../components/brand/HeroVideoSection';
-import SectionLinework from '../components/brand/SectionLinework';
+import Hero from '../components/brand/Hero';
+import ProjectSheet from '../components/portfolio/ProjectSheet';
+import ProjectIndex from '../components/portfolio/ProjectIndex';
 import { portfolioProjects } from '../data/projects';
 import { getJournalPosts } from '../data/journal';
 
-/**
- * Fast header reveal: 16px rise, 0.45s, ends fully opaque. Reduced motion
- * renders the final state immediately — content never sits washed-out.
- */
-function SectionHeaderReveal({ children }: { children: ReactNode }) {
-  const reduceMotion = useReducedMotion();
-  return (
-    <motion.div
-      initial={reduceMotion ? false : { opacity: 0, y: 16 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true, amount: 0.2 }}
-      transition={{ duration: 0.45, ease: 'easeOut' }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-const credentials = [
-  { label: 'Degree', value: 'B.Arch · HSTU' },
-  { label: 'Registered', value: 'IAB Associate Member · AR-260' },
-  { label: 'Recognition', value: 'Open Doors 2026 · Diploma of High Achievement' },
-  { label: 'Published', value: 'Thesis on Zenodo · Open Access' },
-];
-
 const principles = [
   {
-    icon: Heart,
-    label: '01 · Human-Centred',
-    title: 'Designed around everyday human experience',
+    icon: Users,
+    title: 'Designed around everyday experience',
     description:
-      'Workplaces, hospitals and neighbourhoods begin with the people who use them: visual relief, ergonomic comfort, acoustic calm and social connection.',
+      'Workplaces, hospitals and neighbourhoods begin with the people who use them: visual relief, comfort, acoustic calm and social connection.',
   },
   {
     icon: Wind,
-    label: '02 · Climate-Responsive',
     title: 'Shaped by sun, wind and monsoon rain',
     description:
       'Orientation, shallow floor plates, solar shading, verandahs and planted courtyards work with Bangladesh’s climate before mechanical cooling takes over.',
   },
   {
-    icon: Compass,
-    label: '03 · Research-Informed',
-    title: 'Grounded in field evidence and site analysis',
+    icon: Search,
+    title: 'Grounded in evidence and site analysis',
     description:
-      'Decisions are tested against occupant surveys, microclimate studies and post-occupancy frameworks, so design claims stay honest.',
+      'Occupant surveys, microclimate studies and post-occupancy frameworks keep design claims honest.',
   },
 ];
 
 export default function HomePage() {
-  const featuredProjects = portfolioProjects.slice(0, 3);
   const recentPosts = getJournalPosts().slice(0, 5);
 
   return (
@@ -70,118 +41,40 @@ export default function HomePage() {
         profilePage
       />
 
-      {/* 1. HERO: the courtyard render, name, title, two actions */}
-      <HeroVideoSection />
+      <Hero />
 
-      {/* 2. CREDENTIAL STRIP: instant trust for committees and employers */}
-      <section aria-label="Credentials" className="border-b border-stone bg-paper-raised">
-        <dl className="brand-container grid grid-cols-2 gap-x-6 gap-y-5 py-7 lg:grid-cols-4">
-          {credentials.map((item) => (
-            <div key={item.label} className="border-l border-stone pl-4">
-              <dt className="type-label text-graphite-soft">{item.label}</dt>
-              <dd className="mt-1 text-sm font-medium leading-snug text-graphite">{item.value}</dd>
-            </div>
-          ))}
-        </dl>
-      </section>
-
-      {/* 3. SELECTED WORK: three signature projects */}
-      <section id="selected-work" className="brand-section border-b border-stone">
+      <section id="selected-work" className="brand-section">
         <div className="brand-container">
-          <SectionHeaderReveal>
-            <div className="mb-14 flex flex-col justify-between gap-6 border-b border-stone pb-8 lg:flex-row lg:items-end">
-              <div>
-                <p className="type-label mb-3 text-forest-deep">Selected Work</p>
-                <h2 className="type-h1 text-graphite">
-                  Designing for <span className="accent-italic">place</span> and people.
-                </h2>
-              </div>
-              <Link to="/work" className="link-underline text-base">
-                All projects &amp; case studies
-                <ArrowUpRight size={17} strokeWidth={1.5} />
-              </Link>
+          <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
+            <h2 className="type-h2 text-graphite">Selected projects</h2>
+            <Link to="/work" className="link-underline min-h-[44px] text-sm">
+              All projects
+            </Link>
+          </div>
+          <div className="space-y-14">
+            <ProjectSheet project={portfolioProjects[0]} index={0} ratio="aspect-[4/3] md:aspect-[16/8]" />
+            <ProjectSheet project={portfolioProjects[1]} index={1} ratio="aspect-[16/9] md:aspect-[3/1]" />
+            <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
+              <ProjectSheet project={portfolioProjects[2]} index={2} />
+              <ProjectSheet project={portfolioProjects[3]} index={3} />
             </div>
-          </SectionHeaderReveal>
-
-          <div className="space-y-16 lg:space-y-24">
-            {featuredProjects.map((project, index) => {
-              const isEven = index % 2 === 0;
-              const imageCols = isEven ? 'lg:col-span-7' : 'lg:col-span-7 lg:order-2';
-              const textCols = isEven ? 'lg:col-span-5' : 'lg:col-span-5 lg:order-1';
-              return (
-                <article
-                  key={project.slug}
-                  className="group grid grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12"
-                >
-                  <div className={imageCols}>
-                    <Link
-                      to={`/work/${encodeURIComponent(project.slug)}`}
-                      data-cursor="view"
-                      className="render-image-wrap block overflow-hidden border border-stone bg-paper-raised"
-                    >
-                      <img
-                        src={project.image}
-                        alt={project.imageAlt}
-                        width={1200}
-                        height={800}
-                        loading="lazy"
-                        className="aspect-[3/2] w-full object-cover transition-transform duration-[600ms] ease-[cubic-bezier(0.16,1,0.3,1)] group-hover:scale-[1.04]"
-                      />
-                    </Link>
-                  </div>
-
-                  <div className={textCols}>
-                    <p className="type-label text-graphite-soft">
-                      0{index + 1} · {project.category} · {project.year}
-                    </p>
-                    <h3 className="mt-4 font-serif text-3xl leading-[1.1] text-graphite sm:text-4xl">
-                      <Link to={`/work/${encodeURIComponent(project.slug)}`}>{project.title}</Link>
-                    </h3>
-                    <div className="mt-3 h-px w-12 bg-terracotta transition-all duration-[600ms] group-hover:w-32" />
-                    <p className="mt-5 max-w-[56ch] text-base leading-[1.65] text-graphite-soft">
-                      {project.overview}
-                    </p>
-                    <Link
-                      to={`/work/${encodeURIComponent(project.slug)}`}
-                      className="link-underline mt-7 text-sm"
-                    >
-                      View case study
-                      <ArrowRight size={15} strokeWidth={1.5} />
-                    </Link>
-                  </div>
-                </article>
-              );
-            })}
+          </div>
+          <div className="mt-20">
+            <h2 className="mb-6 font-serif text-3xl text-graphite">Project index</h2>
+            <ProjectIndex />
           </div>
         </div>
       </section>
 
-      <SectionLinework className="border-b border-stone bg-paper py-10" />
-
-      {/* 4. APPROACH: three principles */}
-      <section id="approach" className="brand-section border-b border-stone bg-paper-raised">
+      <section id="approach" className="brand-section border-y border-stone bg-paper-raised">
         <div className="brand-container">
-          <SectionHeaderReveal>
-            <div className="max-w-3xl">
-              <p className="type-label mb-3 text-forest-deep">Approach</p>
-              <h2 className="type-h1 text-graphite">
-                Warm materials, clear <span className="accent-italic">evidence</span>, quiet form.
-              </h2>
-            </div>
-          </SectionHeaderReveal>
-          <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-3">
+          <h2 className="type-h2 max-w-3xl text-graphite">How I design</h2>
+          <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
             {principles.map((item) => (
-              <div
-                key={item.label}
-                className="rounded-card border border-stone bg-paper p-8"
-              >
-                <div className="flex items-center justify-between">
-                  <span className="type-label text-graphite-soft">{item.label}</span>
-                  <span className="flex h-11 w-11 items-center justify-center rounded-full border border-stone text-terracotta">
-                    <item.icon size={20} strokeWidth={1.5} aria-hidden="true" />
-                  </span>
-                </div>
-                <h3 className="mt-6 font-serif text-3xl leading-tight text-graphite">{item.title}</h3>
+              <div key={item.title}>
+                <DrawLine />
+                <item.icon size={36} strokeWidth={1} aria-hidden="true" className="mb-4 mt-6 text-terracotta" />
+                <h3 className="font-serif text-3xl leading-tight text-graphite">{item.title}</h3>
                 <p className="mt-4 text-base leading-[1.65] text-graphite-soft">{item.description}</p>
               </div>
             ))}
@@ -192,14 +85,13 @@ export default function HomePage() {
       {/* 5. RESEARCH & WRITING: thesis + latest essays */}
       <section id="research-teaser" className="brand-section border-b border-stone">
         <div className="brand-container">
-          <SectionHeaderReveal>
+          <div>
             <div className="mb-12 max-w-3xl">
-              <p className="type-label mb-3 text-forest-deep">Research &amp; Writing</p>
               <h2 className="type-h1 text-graphite">
-                Evidence from the <span className="accent-italic">field</span>.
+                Research and writing
               </h2>
             </div>
-          </SectionHeaderReveal>
+          </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
             <div className="flex flex-col rounded-card border border-stone bg-paper-raised p-8 lg:col-span-7">
@@ -278,8 +170,6 @@ export default function HomePage() {
         </div>
       </section>
 
-      <SectionLinework className="border-b border-stone bg-paper py-10" />
-
       {/* 6. ABOUT */}
       <section id="about-teaser" className="brand-section border-b border-stone bg-paper-raised">
         <div className="brand-container">
@@ -297,12 +187,11 @@ export default function HomePage() {
               </div>
             </div>
             <div className="lg:col-span-8">
-              <SectionHeaderReveal>
-                <p className="type-label mb-3 text-forest-deep">About</p>
+              <div>
                 <h2 className="type-h1 text-graphite">
-                  Grounded in <span className="accent-italic">climate</span>, guided by people.
+                  About
                 </h2>
-              </SectionHeaderReveal>
+              </div>
               <p className="type-body-lg mt-6 max-w-[62ch] text-graphite">
                 I am an architect and urban-planning researcher in Bangladesh exploring how daylight,
                 natural ventilation, courtyards and biophilic design improve human wellbeing. A B.Arch
@@ -337,7 +226,7 @@ export default function HomePage() {
               Collaborations · Academic Research · Commissions
             </p>
             <h2 className="type-display-xl max-w-4xl text-graphite">
-              Let’s talk about your next <span className="accent-italic">project</span>.
+              Let’s talk about your next project.
             </h2>
             <div className="mt-10 flex flex-wrap items-center gap-5">
               <Link to="/contact" className="btn-primary">
