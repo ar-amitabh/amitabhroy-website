@@ -112,6 +112,13 @@ export const portfolioProjects: PortfolioProject[] = [
         height: 864,
       },
       {
+        src: '/hi-tech-park-interconnected-spaces-1536.webp',
+        caption: 'Visually interconnected spaces',
+        alt: 'Rendered view of stacked office floors opening onto planted terraces, with people working and meeting in spaces visible to one another',
+        width: 1536,
+        height: 865,
+      },
+      {
         src: '/research/figures/courtyard-gathering-space-1536.webp',
         width: 1536,
         height: 864,
