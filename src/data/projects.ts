@@ -146,6 +146,13 @@ export const portfolioProjects: PortfolioProject[] = [
         width: 2048,
         height: 417,
       },
+      {
+        src: '/hospital-500-bed-west-elevation.webp',
+        caption: 'West elevation, Manikganj Medical College & Hospital',
+        alt: 'West elevation drawing of the 500 bed medical college and hospital in Manikganj: blocks joined by open corridors above a drive-through, with brick towers and planted balconies',
+        width: 2048,
+        height: 421,
+      },
     ],
   },
   {
