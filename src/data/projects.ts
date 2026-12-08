@@ -199,7 +199,7 @@ export const portfolioProjects: PortfolioProject[] = [
     process:
       'Group studio work: 17 heritage buildings were surveyed and the core was studied before designing, using ArcGIS Pro, AutoCAD and SketchUp.',
     finalDesign:
-      'Streets, plazas and riverfront become active places, with a tourist loop, a canal-side market and a redeveloped Chawk Bazar. Old buildings are preserved and heavy vehicles are restricted in the old core.',
+      'Streets, plazas and riverfront become active places, with a tourist loop, a canal-side market and a redeveloped Chawk Bazar. Old buildings are preserved and heavy vehicles are restricted in the old core. The bazar is developed with local materials, permanent space and facilities.',
     impact:
       'A studio proposal: the buildings were surveyed visually, not structurally, and nothing was built.',
     tags: ['Urban Design', 'Heritage Conservation', 'Public Realm'],
@@ -222,6 +222,13 @@ export const portfolioProjects: PortfolioProject[] = [
         src: '/old-dinajpur-street-proposal.webp',
         caption: 'Proposal for the old core: old buildings preserved and heavy vehicles restricted',
         alt: 'Street view of the proposal for Old Dinajpur: restored brick and arcaded buildings, shaded footpaths and people walking on a street free of heavy vehicles',
+        width: 1600,
+        height: 900,
+      },
+      {
+        src: '/old-dinajpur-chawk-bazar.webp',
+        caption: 'Chawk Bazar proposal: local materials and permanent space with facilities',
+        alt: 'Proposed Chawk Bazar: brick and concrete market stalls with timber ceilings and perforated brick screens along a paved, tree-shaded walkway',
         width: 1600,
         height: 900,
       },
