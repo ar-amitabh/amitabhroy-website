@@ -268,6 +268,13 @@ export const portfolioProjects: PortfolioProject[] = [
     tags: ['Housing', 'Courtyard Living', 'Co-operative'],
     galleryImages: [
       {
+        src: '/hstu-ground-floor-plan.webp',
+        caption: 'Ground floor plan of the residential complex',
+        alt: 'Ground floor plan of the HSTU residential complex: seven branching apartment clusters, shared green spaces, a pond, community buildings and a perimeter road',
+        width: 1394,
+        height: 1024,
+      },
+      {
         src: '/hstu-typical-floor-1200-sqft.webp',
         caption: 'Typical residential floor: units of about 1,200 sq ft',
         alt: 'Typical floor plan of the HSTU residential complex with eight units of about 1,200 sq ft linked by walkways around a central court',
