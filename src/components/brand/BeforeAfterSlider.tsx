@@ -96,10 +96,10 @@ export default function BeforeAfterSlider({
         </div>
 
         {/* Labels */}
-        <span className="type-label pointer-events-none absolute left-4 top-4 rounded-pill border border-stone bg-paper/90 px-3 py-1 text-graphite">
+        <span className="type-label pointer-events-none absolute left-4 top-4 rounded-pill border border-stone bg-paper px-3 py-1 text-graphite">
           {beforeLabel}
         </span>
-        <span className="type-label pointer-events-none absolute right-4 top-4 rounded-pill border border-stone bg-paper/90 px-3 py-1 text-graphite">
+        <span className="type-label pointer-events-none absolute bottom-4 right-4 rounded-pill sm:bottom-auto sm:top-4 border border-stone bg-paper px-3 py-1 text-graphite">
           {afterLabel}
         </span>
 
