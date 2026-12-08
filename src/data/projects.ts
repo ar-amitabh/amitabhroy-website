@@ -77,9 +77,9 @@ export const portfolioProjects: PortfolioProject[] = [
         alt: 'Rendered ground floor plan of the Hi-Tech Park with four blocks around a central courtyard and pond',
       },
       {
-        src: '/research/figures/longitudinal-section-1024.webp',
-        width: 895,
-        height: 447,
+        src: '/research/figures/longitudinal-section-v2-1536.webp',
+        width: 1536,
+        height: 768,
         caption: 'Longitudinal section · Daylight and cross-ventilation through every floor',
         alt: 'Longitudinal section render of the Hi-Tech Park blocks showing workspaces, gathering spaces and planted roofs',
       },

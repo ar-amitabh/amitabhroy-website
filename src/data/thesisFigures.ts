@@ -57,9 +57,9 @@ export const spatialFigures: ThesisFigure[] = [
     caption:
       'Cut through the blocks: deep overhangs, planted terraces and a shaded courtyard section pull daylight and cross-breezes through every floor — the section is where the 2.93 / 5 light and ventilation score gets answered.',
     alt: 'Longitudinal section render of the Hi-Tech Park blocks showing open workspaces, social gathering spaces, exhibition gallery and auditorium under planted roofs, with the ground cut away below.',
-    image: '/research/figures/longitudinal-section',
-    width: 895,
-    height: 447,
+    image: '/research/figures/longitudinal-section-v2',
+    width: 1536,
+    height: 768,
   },
   {
     id: 'ground-floor-plan',
