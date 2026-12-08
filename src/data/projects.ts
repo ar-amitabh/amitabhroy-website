@@ -211,6 +211,13 @@ export const portfolioProjects: PortfolioProject[] = [
         width: 1536,
         height: 1024,
       },
+      {
+        src: '/old-dinajpur-problem-tree.webp',
+        caption: 'Problem tree: why the historic core no longer works as a public place',
+        alt: 'Problem tree for Old Dinajpur. Roots: no enforced heritage rules, rising land value, heavy vehicles and low awareness. Branches: lost old buildings, congested streets, fragmented fabric and neglected canal side',
+        width: 1674,
+        height: 512,
+      },
     ],
   },
   {
