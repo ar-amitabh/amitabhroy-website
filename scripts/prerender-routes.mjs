@@ -337,7 +337,7 @@ const caseStudies = [
   },
   {
     slug: 'hstu-residential-complex',
-    title: 'HSTU Campus Residential Complex',
+    title: 'Residential Complex for HSTU Employee',
     year: '2019',
     location: 'Dinajpur, Bangladesh',
     categories: ['Architecture', 'Landscape'],

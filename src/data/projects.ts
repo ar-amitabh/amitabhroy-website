@@ -207,7 +207,7 @@ export const portfolioProjects: PortfolioProject[] = [
   },
   {
     slug: 'hstu-residential-complex',
-    title: 'HSTU Campus Residential Complex',
+    title: 'Residential Complex for HSTU Employee',
     category: 'Architecture',
     categories: ['Architecture', 'Landscape'],
     year: '2019',
