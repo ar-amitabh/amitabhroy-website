@@ -12,9 +12,11 @@ interface Props {
   sizes?: string;
   /** Set on the first image of a page so it is not lazy-loaded. */
   priority?: boolean;
+  /** Corner icon; turn off where it would cover a small image. */
+  badge?: boolean;
 }
 
-export default function ZoomImage({ src, alt, className, width, height, srcSet, sizes, priority }: Props) {
+export default function ZoomImage({ src, alt, className, width, height, srcSet, sizes, priority, badge = true }: Props) {
   const [open, setOpen] = useState(false);
   const [actualSize, setActualSize] = useState(false);
   const closeRef = useRef<HTMLButtonElement>(null);
@@ -63,12 +65,14 @@ export default function ZoomImage({ src, alt, className, width, height, srcSet, 
           loading={priority ? 'eager' : 'lazy'}
           className={className}
         />
-        <span
-          aria-hidden="true"
-          className="absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-card bg-[#F6F4EF]/90 text-[#1E2021] transition-transform group-hover:scale-110"
-        >
-          <Maximize2 size={18} strokeWidth={1.5} />
-        </span>
+        {badge && (
+          <span
+            aria-hidden="true"
+            className="absolute bottom-3 right-3 inline-flex h-11 w-11 items-center justify-center rounded-card bg-[#F6F4EF]/90 text-[#1E2021] transition-transform group-hover:scale-110"
+          >
+            <Maximize2 size={18} strokeWidth={1.5} />
+          </span>
+        )}
       </button>
       {open && (
         <div role="dialog" aria-modal="true" aria-label={alt} className="fixed inset-0 z-[90] bg-[#1E2021]/95">

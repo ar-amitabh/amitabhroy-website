@@ -34,6 +34,7 @@ export default function DesignPage() {
                   src={`/brand-logo-design-${i + 1}.jpg`}
                   alt={`Brand identity design for ${client}`}
                   className="aspect-square w-full object-cover"
+                  badge={false}
                 />
                 <figcaption className="mt-2 text-sm text-graphite-soft">{client}</figcaption>
               </figure>

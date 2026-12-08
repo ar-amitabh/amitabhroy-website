@@ -246,6 +246,7 @@ export default function BlogArticlePage() {
                   href={`https://www.linkedin.com/sharing/share-offsite/?url=${encodeURIComponent(canonicalUrl)}`}
                   target="_blank"
                   rel="noopener noreferrer"
+                  aria-label="Share on LinkedIn"
                   className="inline-flex min-h-[36px] items-center gap-1 rounded-pill border border-stone bg-paper px-3.5 py-1.5 font-sans text-xs font-medium text-graphite transition-colors hover:border-forest"
                 >
                   LinkedIn

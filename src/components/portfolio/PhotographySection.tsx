@@ -69,7 +69,7 @@ export default function PhotographySection() {
               Architecture, urban life, landscape and monsoon light across Bangladesh.
             </p>
           </div>
-          <div className="flex flex-wrap gap-2" aria-label="Filter photographs">
+          <div className="flex flex-wrap gap-2" role="group" aria-label="Filter photographs">
             {photoCategories.map((category) => (
               <button
                 key={category}

@@ -48,7 +48,7 @@ export default function FiverrReviews() {
                   fills the card instead of leaving a large blank gap
                   between the text and the footer. */}
               <div className="flex flex-1 flex-col justify-center">
-                <div className="mb-4 flex items-center gap-1" aria-label={`${review.rating} out of 5 stars`}>
+                <div className="mb-4 flex items-center gap-1" role="img" aria-label={`${review.rating} out of 5 stars`}>
                   {[...Array(5)].map((_, index) => (
                     <Star
                       key={index}
