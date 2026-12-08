@@ -84,6 +84,27 @@ export const portfolioProjects: PortfolioProject[] = [
         alt: 'Longitudinal section render of the Hi-Tech Park blocks showing workspaces, gathering spaces and planted roofs',
       },
       {
+        src: '/hi-tech-park-north-elevation-1536.webp',
+        caption: 'North elevation',
+        alt: 'Campus buildings seen from the north: brick blocks, a white seven-storey block with planted terraces and a glazed pavilion',
+        width: 1536,
+        height: 330,
+      },
+      {
+        src: '/hi-tech-park-south-elevation-1536.webp',
+        caption: 'South elevation',
+        alt: 'Campus buildings seen from the south: a white block with deep planted terraces between two lower brick-coloured blocks',
+        width: 1536,
+        height: 302,
+      },
+      {
+        src: '/hi-tech-park-east-elevation-1536.webp',
+        caption: 'East elevation',
+        alt: 'Campus buildings seen from the east: brick blocks with balconies and louvres, planted terraces and street trees',
+        width: 1536,
+        height: 397,
+      },
+      {
         src: '/research/figures/courtyard-gathering-space-1536.webp',
         width: 1536,
         height: 864,
