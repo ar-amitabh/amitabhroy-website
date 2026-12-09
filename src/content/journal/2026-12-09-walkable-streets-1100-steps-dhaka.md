@@ -1,22 +1,17 @@
 ---
 title: Can a Walkable Street Add 1,100 Steps to Your Day?
 subtitle: A 2025 Nature study found walkable cities add 1,100 steps a day.
-description: >-
-  Moving to a more walkable city added 1,100 daily steps in a 2025 Nature study
-  of 2.1 million people. Dhaka already walks more than any other mode, but 44%
-  of its roads have no footpath. What walkability means for Bangladesh.
+description: Moving to a more walkable city added 1,100 daily steps in a 2025 Nature study of 2.1 million people. Dhaka already walks more than any other mode, but 44% of its roads have no footpath. What walkability means for Bangladesh.
 category: Healthy Cities
-keywords: >-
-  walkable streets Dhaka, walkability health, pedestrian safety Bangladesh,
-  healthy cities, urban planning Dhaka, walking steps study, Nature 2025
+keywords: walkable streets Dhaka, walkability health, pedestrian safety Bangladesh, healthy cities, urban planning Dhaka, walking steps study, Nature 2025
+tags: walkable streets Dhaka, walkability health, pedestrian safety Bangladesh, healthy cities, urban planning Dhaka, walking steps study, Nature 2025
 date: 2026-12-09
 slug: walkable-streets-1100-steps-dhaka
 image: /journal/walkable-street-dhaka-optimized-1200.webp
-imageAlt: >-
-  People walking on a wide shaded footpath in Dhaka, rickshaws passing on the
-  road beside them
+imageAlt: People walking on a wide shaded footpath in Dhaka, rickshaws passing on the road beside them
 draft: false
 ---
+
 ## Can a Walkable Street Add 1,100 Steps to Your Day?
 
 On a December morning in Dhaka, the footpath outside a school fills up before the first bell. Children walk in small groups, a mother holds her son's hand, an old man walks slowly with a shopping bag. The road beside them is full of rickshaws and buses. The footpath is narrow, and in places it simply ends.
