@@ -15,7 +15,7 @@ slug: rooftop-garden-cooling-dhaka-home
 image: /journal/rooftop-garden-dhaka-optimized-1200.webp
 imageAlt: >-
   A lush rooftop garden with potted trees and vegetables on a Dhaka apartment
-  building, dense city rooftops behind it
+  building
 draft: false
 ---
 ## Can a Rooftop Garden Cool Your Dhaka Home by 2.4 Degrees?
