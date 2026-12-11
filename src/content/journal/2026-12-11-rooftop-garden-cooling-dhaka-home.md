@@ -1,19 +1,14 @@
 ---
 title: Can a Rooftop Garden Cool Your Dhaka Home by 2.4 Degrees?
 subtitle: Green roofs cut indoor heat by 2.4 degrees in a 2025 review.
-description: >-
-  A 2025 BMJ Public Health review of 141 studies found green roofs cut indoor
-  temperatures by 2.4 degrees Celsius. Dhaka has about 4,500 hectares of roofs
-  and only a small share carry gardens. What rooftop greening can and cannot do
-  for Bangladesh.
+description: A 2025 BMJ Public Health review of 141 studies found green roofs cut indoor temperatures by 2.4 degrees Celsius. Dhaka has about 4,500 hectares of roofs and only a small share carry gardens. What rooftop greening can and cannot do for Bangladesh.
 category: Healthy Cities
-keywords: >-
-  rooftop garden Dhaka, green roof cooling, urban heat Bangladesh, healthy
-  cities, urban planning Dhaka, climate adaptation Dhaka, BMJ Public Health 2025
+keywords: rooftop garden Dhaka, green roof cooling, urban heat Bangladesh, healthy cities, urban planning Dhaka, climate adaptation Dhaka, BMJ Public Health 2025
+tags: rooftop garden Dhaka, green roof cooling, urban heat Bangladesh, healthy cities, urban planning Dhaka, climate adaptation Dhaka, BMJ Public Health 2025
 date: 2026-12-11
 slug: rooftop-garden-cooling-dhaka-home
 image: /journal/rooftop-garden-dhaka-optimized-1200.webp
-imageAlt: A lush rooftop garden on a Dhaka apartment building
+imageAlt: A lush rooftop garden with potted trees and vegetables on a Dhaka apartment building, dense city rooftops behind it
 draft: false
 ---
 ## Can a Rooftop Garden Cool Your Dhaka Home by 2.4 Degrees?
