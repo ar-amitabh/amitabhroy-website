@@ -74,7 +74,7 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
       <div className="brand-container">
         <header className="grid gap-10 py-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <Link to="/work" className="link-underline min-h-[44px] text-sm">
+            <Link to="/work/" className="link-underline min-h-[44px] text-sm">
               <ArrowLeft size={16} strokeWidth={1.5} aria-hidden="true" />
               All projects
             </Link>

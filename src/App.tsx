@@ -13,6 +13,7 @@ import BlogArticlePage from './pages/BlogArticlePage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import DesignPage from './pages/DesignPage';
+import SEO from './components/SEO';
 
 const AdminStudioPage = lazy(() => import('./pages/AdminStudioPage'));
 
@@ -44,8 +45,15 @@ function ScrollToTop() {
 }
 
 function NotFoundPage() {
+  const { pathname } = useLocation();
   return (
     <div className="brand-container brand-section text-center">
+      <SEO
+        title="Page not found"
+        description="This page could not be found."
+        path={pathname}
+        noindex
+      />
       <p className="type-label text-forest-deep">404 · Page not found</p>
       <h1 className="type-h1 mt-4 text-graphite">
         This page doesn't <span className="accent-italic">exist</span>.
@@ -97,8 +105,8 @@ function Layout() {
             <Route path="/work/:slug" element={<WorkPage />} />
             <Route path="/research" element={<ResearchPage />} />
             {/* Retired standalone pages: keep old links working. */}
-            <Route path="/photography" element={<Navigate to="/work#photography" replace />} />
-            <Route path="/cv" element={<Navigate to="/about#cv" replace />} />
+            <Route path="/photography" element={<Navigate to="/work/#photography" replace />} />
+            <Route path="/cv" element={<Navigate to="/about/#cv" replace />} />
             <Route path="/design" element={<DesignPage />} />
             <Route path="/contact" element={<ContactPage />} />
             <Route path="/privacy" element={<PrivacyPage />} />

@@ -10,7 +10,7 @@ export default function ProjectIndex() {
       {portfolioProjects.map((project, index) => (
         <li key={project.slug} className="border-b border-stone">
           <Link
-            to={`/work/${project.slug}`}
+            to={`/work/${project.slug}/`}
             className="group grid min-h-[72px] grid-cols-[4.5rem_1fr_1.5rem] items-center gap-x-4 py-3 hover:bg-paper-raised md:grid-cols-[4.5rem_1fr_6rem_12rem_4rem_1.5rem]"
           >
             <span className="font-mono text-sm text-graphite-soft">{sheetNumber(index)}</span>

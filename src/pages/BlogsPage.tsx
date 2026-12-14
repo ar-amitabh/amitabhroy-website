@@ -19,11 +19,11 @@ export default function BlogsPage() {
   const blogCollectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'Blog',
-    '@id': 'https://amitabhroy.bd/blogs#blog',
+    '@id': 'https://amitabhroy.bd/blogs/#blog',
     name: 'Architecture, Climate & Urban Design Journal | Amitabh Chondro Roy',
     description:
       'Long-form essays and field notes on human-centered architecture, passive cooling strategies, courtyard systems, and workplace wellbeing in Bangladesh.',
-    url: 'https://amitabhroy.bd/blogs',
+    url: 'https://amitabhroy.bd/blogs/',
     inLanguage: 'en-US',
     author: {
       '@type': 'Person',
@@ -33,7 +33,7 @@ export default function BlogsPage() {
     blogPost: blogs.map((post) => ({
       '@type': 'BlogPosting',
       headline: post.title,
-      url: `https://amitabhroy.bd/blogs/${encodeURIComponent(post.slug)}`,
+      url: `https://amitabhroy.bd/blogs/${encodeURIComponent(post.slug)}/`,
       datePublished: post.date,
       description: post.description || post.subtitle,
     })),
@@ -79,7 +79,7 @@ export default function BlogsPage() {
                   <h2 className="type-h1 text-graphite">
                     <Link
                       className="transition-colors duration-200 hover:text-forest-deep"
-                      to={`/blogs/${encodeURIComponent(featured.slug)}`}
+                      to={`/blogs/${encodeURIComponent(featured.slug)}/`}
                     >
                       {featured.title}
                     </Link>
@@ -96,7 +96,7 @@ export default function BlogsPage() {
                       {featured.readingMinutes} min read
                     </span>
                     <Link
-                      to={`/blogs/${encodeURIComponent(featured.slug)}`}
+                      to={`/blogs/${encodeURIComponent(featured.slug)}/`}
                       className="link-underline inline-flex items-center gap-1 font-sans text-sm font-medium text-forest-deep normal-case tracking-normal"
                     >
                       Read essay <ArrowUpRight size={15} />
@@ -114,7 +114,7 @@ export default function BlogsPage() {
                 </div>
 
                 <Link
-                  to={`/blogs/${encodeURIComponent(featured.slug)}`}
+                  to={`/blogs/${encodeURIComponent(featured.slug)}/`}
                   aria-label={`Read ${featured.title}`}
                   data-cursor="read"
                   className="group order-1 overflow-hidden border border-stone bg-stone/25 lg:order-2 lg:col-span-6"
@@ -156,7 +156,7 @@ export default function BlogsPage() {
                       </p>
                       <h2 className="type-h3 text-graphite">
                         <Link
-                          to={`/blogs/${encodeURIComponent(blog.slug)}`}
+                          to={`/blogs/${encodeURIComponent(blog.slug)}/`}
                           className="transition-colors duration-200 group-hover:text-forest-deep"
                         >
                           {blog.title}
@@ -186,7 +186,7 @@ export default function BlogsPage() {
                       )}
                     </div>
                     <Link
-                      to={`/blogs/${encodeURIComponent(blog.slug)}`}
+                      to={`/blogs/${encodeURIComponent(blog.slug)}/`}
                       aria-label={`Read ${blog.title}`}
                       data-cursor="read"
                       className="overflow-hidden border border-stone bg-stone/25"

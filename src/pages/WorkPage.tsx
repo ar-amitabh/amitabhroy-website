@@ -16,7 +16,7 @@ export default function WorkPage() {
     if (!slug && queryProject) {
       const matched = portfolioProjects.find((p) => p.slug === queryProject);
       if (matched) {
-        navigate(`/work/${matched.slug}`, { replace: true });
+        navigate(`/work/${matched.slug}/`, { replace: true });
       }
     }
   }, [slug, queryProject, navigate]);
@@ -27,9 +27,9 @@ export default function WorkPage() {
   const workCollectionSchema = {
     '@context': 'https://schema.org',
     '@type': 'CollectionPage',
-    '@id': 'https://amitabhroy.bd/work#collection',
+    '@id': 'https://amitabhroy.bd/work/#collection',
     name: 'Architecture & Urban Design Case Studies | Amitabh Chondro Roy',
-    url: 'https://amitabhroy.bd/work',
+    url: 'https://amitabhroy.bd/work/',
     description:
       'Selected architectural, urban planning, and climate-responsive design case studies and architectural photography in Bangladesh.',
     mainEntity: {
@@ -37,7 +37,7 @@ export default function WorkPage() {
       itemListElement: portfolioProjects.map((project, index) => ({
         '@type': 'ListItem',
         position: index + 1,
-        url: `https://amitabhroy.bd/work/${project.slug}`,
+        url: `https://amitabhroy.bd/work/${project.slug}/`,
         name: project.title,
       })),
     },
@@ -47,11 +47,11 @@ export default function WorkPage() {
     ? {
         '@context': 'https://schema.org',
         '@type': 'CreativeWork',
-        '@id': `https://amitabhroy.bd/work/${activeProject.slug}#project`,
+        '@id': `https://amitabhroy.bd/work/${activeProject.slug}/#project`,
         name: activeProject.title,
         headline: activeProject.title,
         description: activeProject.overview,
-        url: `https://amitabhroy.bd/work/${activeProject.slug}`,
+        url: `https://amitabhroy.bd/work/${activeProject.slug}/`,
         image: `https://amitabhroy.bd${activeProject.image}`,
         dateCreated: activeProject.year.slice(0, 4),
         spatialCoverage: {
@@ -74,7 +74,7 @@ export default function WorkPage() {
         <SEO
           title={activeProject.seoTitle ?? `${activeProject.title} — Case Study`}
           description={activeProject.seoDescription ?? activeProject.overview}
-          path={`/work/${activeProject.slug}`}
+          path={`/work/${activeProject.slug}/`}
           image={activeProject.image}
           imageAlt={activeProject.imageAlt}
           type="article"

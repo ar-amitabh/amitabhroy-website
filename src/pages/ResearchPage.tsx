@@ -71,7 +71,7 @@ export default function ResearchPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'ScholarlyArticle',
-      '@id': 'https://amitabhroy.bd/research#thesis',
+      '@id': 'https://amitabhroy.bd/research/#thesis',
       headline:
         'Designing a Human-Centred Work Environment for the Employee of Rangpur Hi-Tech Park',
       name: 'Designing a Human-Centred Work Environment for the Employee of Rangpur Hi-Tech Park',
@@ -80,7 +80,7 @@ export default function ResearchPage() {
       datePublished: '2021-12-01',
       dateModified: '2026-11-06',
       inLanguage: 'en-US',
-      url: 'https://amitabhroy.bd/research',
+      url: 'https://amitabhroy.bd/research/',
       sameAs: 'https://doi.org/10.5281/zenodo.23915357',
       identifier: {
         '@type': 'PropertyValue',
@@ -108,11 +108,11 @@ export default function ResearchPage() {
     {
       '@context': 'https://schema.org',
       '@type': 'Dataset',
-      '@id': 'https://amitabhroy.bd/research#dataset',
+      '@id': 'https://amitabhroy.bd/research/#dataset',
       name: 'Rangpur Hi-Tech Park Employee Workplace Wellbeing & IEQ Survey Dataset (n = 30)',
       description:
         'Structured questionnaire dataset of 30 IT/ITES professionals across 9 firms in Bangladesh measuring 6 workplace environmental dimensions (baseline mean IEQ 3.12/5.00 vs. proposed 4.07/5.00, +30.4% improvement).',
-      url: 'https://amitabhroy.bd/research#field-evidence',
+      url: 'https://amitabhroy.bd/research/#field-evidence',
       sameAs: 'https://doi.org/10.5281/zenodo.23915357',
       license: 'https://creativecommons.org/licenses/by/4.0/',
       isAccessibleForFree: true,
@@ -342,7 +342,7 @@ export default function ResearchPage() {
                       ))}
                     </div>
                     <Link
-                      to="/work/rangpur-hi-tech-park"
+                      to="/work/rangpur-hi-tech-park/"
                       className="link-underline font-medium text-sm text-forest-deep"
                     >
                       View architectural case study →
@@ -398,7 +398,7 @@ export default function ResearchPage() {
                 I welcome research partnerships, graduate supervision inquiries, and opportunities to contribute to projects exploring climate-responsive and evidence-based spatial design.
               </p>
             </div>
-            <Link to="/contact" className="btn-primary shrink-0">
+            <Link to="/contact/" className="btn-primary shrink-0">
               Get in touch
             </Link>
           </section>

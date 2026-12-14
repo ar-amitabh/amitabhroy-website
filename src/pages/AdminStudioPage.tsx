@@ -190,7 +190,7 @@ export default function AdminStudioPage() {
               <ExternalLink size={16} />
             </a>
             <Link
-              to="/blogs"
+              to="/blogs/"
               className="inline-flex items-center gap-2 rounded-lg border border-gray-700 px-4 py-2.5 text-sm font-medium text-[#F9FAFB] hover:border-[#22C55E]"
             >
               <ArrowLeft size={16} />
@@ -208,7 +208,7 @@ export default function AdminStudioPage() {
       <header className="border-b border-gray-800 bg-[#0B1120] px-6 py-4">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <Link to="/blogs" className="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#22C55E]">
+            <Link to="/blogs/" className="inline-flex items-center gap-2 text-sm text-[#9CA3AF] hover:text-[#22C55E]">
               <ArrowLeft size={16} />
               Back to `/blogs`
             </Link>

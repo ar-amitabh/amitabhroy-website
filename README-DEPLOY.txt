@@ -21,9 +21,15 @@ UPLOAD
 FileZilla with "Force showing hidden files". It carries HTTPS, the www ->
 non-www redirect, caching, compression and SPA routing.
 
-The canonical host is https://amitabhroy.bd (no www). If you ever switch to
-www, change it in three places together: the `www` rule in `.htaccess`,
-`siteUrl` in `src/components/SEO.tsx`, and `public/sitemap.xml`.
+Every page has one address: https://amitabhroy.bd/<path>/ (https, no www,
+ending in a slash, e.g. https://amitabhroy.bd/about/). `.htaccess`
+301-redirects every other spelling (http://, www., another host name, /about,
+/about/index.html) there in one hop, so Google sees one URL per page. Internal
+links, canonical tags, JSON-LD and sitemap.xml all use the slash form; keep new
+links and sitemap entries the same. If you ever switch to www, change it in
+four places together: the host rules in `.htaccess`, `siteUrl` in
+`src/components/SEO.tsx`, `SITE_URL` in `scripts/prerender-routes.mjs`, and
+`public/sitemap.xml`.
 
 
 WHAT THIS BUILD FIXES

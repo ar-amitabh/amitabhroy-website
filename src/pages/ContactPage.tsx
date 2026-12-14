@@ -4,9 +4,9 @@ import SEO from '../components/SEO';
 const contactPageSchema = {
   '@context': 'https://schema.org',
   '@type': 'ContactPage',
-  '@id': 'https://amitabhroy.bd/contact#contact',
+  '@id': 'https://amitabhroy.bd/contact/#contact',
   name: 'Contact Amitabh Chondro Roy — Architecture & Research Collaborations',
-  url: 'https://amitabhroy.bd/contact',
+  url: 'https://amitabhroy.bd/contact/',
   description:
     'Contact Amitabh Chondro Roy for architectural consultations, graduate research collaborations, studio roles, or sustainable design projects in Bangladesh.',
   mainEntity: {

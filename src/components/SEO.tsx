@@ -41,7 +41,10 @@ export default function SEO({
         ? title
         : `${title} | ${siteName}`;
   const siteUrl = 'https://amitabhroy.bd';
-  const fullUrl = `${siteUrl}${path}`;
+  // Every page's one address ends in a slash (https://amitabhroy.bd/about/),
+  // matching the folder it is served from, sitemap.xml and .htaccess.
+  const canonicalPath = path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
+  const fullUrl = `${siteUrl}${canonicalPath}`;
   const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
   const resolvedImageAlt =
     imageAlt || 'Amitabh Chondro Roy — Architect and Urban Planning Professional';
@@ -90,7 +93,7 @@ export default function SEO({
       }
     : null;
 
-  const segments = path.split('/').filter(Boolean);
+  const segments = canonicalPath.split('/').filter(Boolean);
   const breadcrumbStructuredData =
     !noindex && segments.length > 0
       ? {
@@ -105,7 +108,7 @@ export default function SEO({
             },
             ...segments.map((seg, idx) => {
               const isLast = idx === segments.length - 1;
-              const itemPath = `/${segments.slice(0, idx + 1).join('/')}`;
+              const itemPath = `/${segments.slice(0, idx + 1).join('/')}/`;
               const label = isLast
                 ? title.replace(/\s*\|\s*Amitabh Chondro Roy.*$/i, '')
                 : SECTION_LABELS[seg] || seg;
