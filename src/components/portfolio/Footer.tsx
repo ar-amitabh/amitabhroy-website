@@ -17,11 +17,11 @@ export default function Footer() {
 
   const pageLinks = [
     { label: 'Home', to: '/' },
-    { label: 'Work', to: '/work' },
-    { label: 'Research', to: '/research' },
-    { label: 'About & CV', to: '/about' },
-    { label: 'Journal', to: '/blogs' }, { label: 'Graphic design', to: '/design' },
-    { label: 'Contact', to: '/contact' },
+    { label: 'Work', to: '/work/' },
+    { label: 'Research', to: '/research/' },
+    { label: 'About & CV', to: '/about/' },
+    { label: 'Journal', to: '/blogs/' }, { label: 'Graphic design', to: '/design/' },
+    { label: 'Contact', to: '/contact/' },
   ];
 
   return (
@@ -112,13 +112,13 @@ export default function Footer() {
           </p>
           <div className="flex items-center gap-5">
             <Link
-              to="/privacy"
+              to="/privacy/"
               className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
             >
               Privacy Policy
             </Link>
             <Link
-              to="/terms"
+              to="/terms/"
               className="inline-flex min-h-[44px] items-center font-mono text-xs uppercase tracking-[0.08em] text-[#C7C4BD] transition-colors hover:text-[#F6F4EF]"
             >
               Terms

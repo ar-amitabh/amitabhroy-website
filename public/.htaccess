@@ -15,24 +15,40 @@ ErrorDocument 404 /index.html
     ErrorDocument 404 default
 </If>
 
-# --- Canonical host: https://amitabhroy.bd (non-www) -------------------
-# This matches <link rel="canonical">, sitemap.xml and the JSON-LD @id.
+# --- One address per page: https://amitabhroy.bd/<path>/ ----------------
+# Each page is a folder on disk (about/index.html), so its one address ends
+# in a slash: https://amitabhroy.bd/about/. That is what <link
+# rel="canonical">, sitemap.xml and the JSON-LD use. Every other spelling
+# (http://, www., another host name, /about, /about/index.html) 301s there in
+# one hop. Before this, /about answered with Apache's own redirect to /about/
+# while the canonical tag and sitemap said /about, so Search Console reported
+# "Duplicate, Google chose different canonical than user".
+# Adding the slash goes the same way as Apache's own folder redirect, so the
+# two can never loop.
 <IfModule mod_rewrite.c>
     RewriteEngine On
     RewriteBase /
 
-    # Force HTTPS
-    RewriteCond %{HTTPS} !=on
-    RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
-
-    # Force non-www
-    RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
-    RewriteRule ^ https://%1%{REQUEST_URI} [L,R=301]
-
     # Retired standalone pages, kept alive for bookmarks and search results.
     # The CV now lives inside About; photography now lives inside Work.
-    RewriteRule ^cv/?$ /about#cv [NE,R=301,L]
-    RewriteRule ^photography/?$ /work#photography [NE,R=301,L]
+    RewriteRule ^cv/?$ https://amitabhroy.bd/about/#cv [NE,R=301,L]
+    RewriteRule ^photography/?$ https://amitabhroy.bd/work/#photography [NE,R=301,L]
+
+    # /index.html -> /   and   /about/index.html -> /about/
+    # (THE_REQUEST is what the browser asked for, so the internal rewrites
+    # to */index.html further down never trigger this.)
+    RewriteCond %{THE_REQUEST} \s/+((?:[^?\s]*?/)?)index\.html[?\s] [NC]
+    RewriteRule ^ https://amitabhroy.bd/%1 [L,R=301,NE]
+
+    # /about -> /about/ for every page that has a pre-rendered folder
+    RewriteCond %{DOCUMENT_ROOT}/$1/index.html -f
+    RewriteRule ^(.*[^/])$ https://amitabhroy.bd/$1/ [L,R=301,NE]
+
+    # http://, www. and any other host name (e.g. a temporary hosting
+    # address) -> https://amitabhroy.bd, path kept
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} !^amitabhroy\.bd$ [NC]
+    RewriteRule ^ https://amitabhroy.bd%{REQUEST_URI} [L,R=301,NE]
 
     # Missing files under /assets/ must 404, not fall back to the SPA shell
     RewriteCond %{REQUEST_URI} ^/assets/

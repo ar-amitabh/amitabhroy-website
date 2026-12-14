@@ -55,7 +55,7 @@ export default function Hero() {
           </p>
           <div className="mt-8 flex flex-wrap gap-3">
             <Link
-              to="/work"
+              to="/work/"
               className="group inline-flex min-h-[48px] items-center gap-2 rounded-card bg-[#F6F4EF] px-7 text-sm font-semibold text-[#1E2021] hover:bg-[#DCC7BC]"
             >
               View projects

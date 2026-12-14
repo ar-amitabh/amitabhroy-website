@@ -79,7 +79,7 @@ export default function About() {
                 <Download size={16} strokeWidth={1.5} />
                 Download CV (PDF)
               </a>
-              <Link to="/contact" className="btn-secondary">
+              <Link to="/contact/" className="btn-secondary">
                 Get in touch
                 <ArrowRight size={16} strokeWidth={1.5} />
               </Link>

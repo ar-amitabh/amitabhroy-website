@@ -219,7 +219,7 @@ export default function HeroVideoSection() {
               className="mt-7 flex flex-wrap items-center gap-4"
             >
               <Link
-                to="/work"
+                to="/work/"
                 className="inline-flex min-h-[48px] items-center gap-2.5 rounded-pill bg-[#627363] px-7 py-3 font-sans text-[15px] font-medium text-[#F6F4EF] transition-colors hover:bg-[#4F5E50]"
               >
                 View work

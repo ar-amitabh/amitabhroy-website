@@ -197,7 +197,7 @@ export default function CVSection() {
               <p className="mt-2 text-sm leading-relaxed text-graphite-soft">
                 Need high-resolution architectural drawings or full studio sheets?
               </p>
-              <Link to="/contact" className="link-underline mt-3 text-xs">
+              <Link to="/contact/" className="link-underline mt-3 text-xs">
                 Request full portfolio PDF
               </Link>
             </div>

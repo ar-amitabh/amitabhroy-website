@@ -47,7 +47,7 @@ export default function HomePage() {
         <div className="brand-container">
           <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
             <h2 className="type-h2 text-graphite">Selected projects</h2>
-            <Link to="/work" className="link-underline min-h-[44px] text-sm">
+            <Link to="/work/" className="link-underline min-h-[44px] text-sm">
               All projects
             </Link>
           </div>
@@ -109,7 +109,7 @@ export default function HomePage() {
                 environmental quality.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-stone pt-5">
-                <Link to="/research" className="link-underline text-sm">
+                <Link to="/research/" className="link-underline text-sm">
                   Survey dashboard &amp; data
                   <ArrowRight size={15} strokeWidth={1.5} />
                 </Link>
@@ -142,7 +142,7 @@ export default function HomePage() {
             <div className="lg:col-span-5">
               <div className="mb-3 flex items-center justify-between">
                 <span className="type-label text-graphite-soft">Latest essays</span>
-                <Link to="/blogs" className="link-underline text-xs">
+                <Link to="/blogs/" className="link-underline text-xs">
                   All essays <ArrowRight size={13} strokeWidth={1.5} />
                 </Link>
               </div>
@@ -150,7 +150,7 @@ export default function HomePage() {
                 {recentPosts.map((post) => (
                   <Link
                     key={post.slug}
-                    to={`/blogs/${encodeURIComponent(post.slug)}`}
+                    to={`/blogs/${encodeURIComponent(post.slug)}/`}
                     className="group flex items-baseline justify-between gap-4 py-5"
                   >
                     <div>
@@ -200,7 +200,7 @@ export default function HomePage() {
                 evidence-based urban research.
               </p>
               <div className="mt-8 flex flex-wrap items-center gap-4">
-                <Link to="/about" className="btn-primary">
+                <Link to="/about/" className="btn-primary">
                   Biography &amp; CV
                   <ArrowRight size={16} strokeWidth={1.5} className="btn-arrow" />
                 </Link>
@@ -229,7 +229,7 @@ export default function HomePage() {
               Let’s talk about your next project.
             </h2>
             <div className="mt-10 flex flex-wrap items-center gap-5">
-              <Link to="/contact" className="btn-primary">
+              <Link to="/contact/" className="btn-primary">
                 Get in touch
                 <ArrowRight size={16} strokeWidth={1.5} className="btn-arrow" />
               </Link>

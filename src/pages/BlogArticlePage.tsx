@@ -41,12 +41,12 @@ export default function BlogArticlePage() {
   if (!blog) {
     return (
       <div className="min-h-screen bg-paper px-5 pb-20 pt-32 text-graphite">
-        <SEO title="Story not found" description="This journal story could not be found." path={`/blogs/${encodeURIComponent(slug)}`} />
+        <SEO title="Story not found" description="This journal story could not be found." path={`/blogs/${encodeURIComponent(slug)}/`} noindex />
         <div className="mx-auto max-w-3xl">
           <p className="mb-3 type-meta text-forest-deep">Journal</p>
           <h1 className="type-h1 text-graphite">This story isn’t available.</h1>
           <p className="mt-4 type-body text-graphite-soft">It may have been unpublished or the address may have changed.</p>
-          <Link to="/blogs" className="mt-8 inline-flex items-center gap-2 font-medium text-forest-deep link-underline">
+          <Link to="/blogs/" className="mt-8 inline-flex items-center gap-2 font-medium text-forest-deep link-underline">
             <ArrowLeft size={16} /> Back to the journal
           </Link>
         </div>
@@ -58,7 +58,7 @@ export default function BlogArticlePage() {
   const plainText = markdownToPlainText(blog.content);
   const wordCount = plainText.split(/\s+/).filter(Boolean).length;
   const description = blog.description || blog.subtitle || plainText.slice(0, 155);
-  const canonicalUrl = `https://amitabhroy.bd/blogs/${encodeURIComponent(blog.slug)}`;
+  const canonicalUrl = `https://amitabhroy.bd/blogs/${encodeURIComponent(blog.slug)}/`;
   const faqItems = extractFaqItems(blog.content);
   const relatedPosts = getRelatedPosts(blog.slug, 3);
 
@@ -122,7 +122,7 @@ export default function BlogArticlePage() {
       <SEO
         title={blog.seoTitle || blog.title}
         description={description}
-        path={`/blogs/${encodeURIComponent(blog.slug)}`}
+        path={`/blogs/${encodeURIComponent(blog.slug)}/`}
         image={coverImage || undefined}
         imageAlt={blog.imageAlt || blog.title}
         type="article"
@@ -141,7 +141,7 @@ export default function BlogArticlePage() {
         <header className="pb-9 pt-10 sm:pt-14">
           <div>
             <Link
-              to="/blogs"
+              to="/blogs/"
               className="mb-10 inline-flex items-center gap-2 type-meta text-graphite-soft transition-colors hover:text-forest-deep"
             >
               <ArrowLeft size={15} /> Back to Journal
@@ -290,7 +290,7 @@ export default function BlogArticlePage() {
                 <h2 id="related-posts-heading" className="type-h3 text-graphite">
                   Related essays
                 </h2>
-                <Link to="/blogs" className="link-underline text-xs font-medium text-forest-deep">
+                <Link to="/blogs/" className="link-underline text-xs font-medium text-forest-deep">
                   All essays
                 </Link>
               </div>
@@ -298,7 +298,7 @@ export default function BlogArticlePage() {
                 {relatedPosts.map((related) => (
                   <Link
                     key={related.slug}
-                    to={`/blogs/${encodeURIComponent(related.slug)}`}
+                    to={`/blogs/${encodeURIComponent(related.slug)}/`}
                     className="group flex flex-col justify-between rounded-card border border-stone bg-paper-raised p-5 transition-colors hover:border-forest"
                   >
                     <div>
@@ -318,19 +318,19 @@ export default function BlogArticlePage() {
 
           <footer className="mt-12 border-t border-stone pt-8 flex flex-wrap items-center justify-between gap-4">
             <Link
-              to="/blogs"
+              to="/blogs/"
               className="link-underline inline-flex items-center gap-2 font-medium text-forest-deep"
             >
               <ArrowLeft size={16} /> More essays in the journal
             </Link>
             <Link
-              to="/research"
+              to="/research/"
               className="link-underline inline-flex items-center gap-2 font-medium text-graphite-soft hover:text-graphite"
             >
               Explore Rangpur thesis research →
             </Link>
             <Link
-              to="/about"
+              to="/about/"
               className="link-underline inline-flex items-center gap-2 font-medium text-graphite-soft hover:text-graphite"
             >
               About Amitabh Chondro Roy →

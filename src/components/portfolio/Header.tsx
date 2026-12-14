@@ -49,16 +49,19 @@ export default function Header() {
 
   const navLinks = [
     { name: 'Home', href: '/' },
-    { name: 'Work', href: '/work' },
-    { name: 'Research', href: '/research' },
-    { name: 'About', href: '/about' },
-    { name: 'Journal', href: '/blogs' },
-    { name: 'Contact', href: '/contact' },
+    { name: 'Work', href: '/work/' },
+    { name: 'Research', href: '/research/' },
+    { name: 'About', href: '/about/' },
+    { name: 'Journal', href: '/blogs/' },
+    { name: 'Contact', href: '/contact/' },
   ];
 
+  // Page URLs end in a slash (/work/); compare with it either way so a
+  // hand-typed /work still lights up the right item.
+  const currentPath = location.pathname.endsWith('/') ? location.pathname : `${location.pathname}/`;
   const isActive = (href: string) =>
-    location.pathname === href ||
-    ((href === '/blogs' || href === '/work') && location.pathname.startsWith(`${href}/`));
+    currentPath === href ||
+    ((href === '/blogs/' || href === '/work/') && currentPath.startsWith(href));
 
   const isHeroTransparent = location.pathname === '/' && !isScrolled && !isMobileMenuOpen;
 

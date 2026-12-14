@@ -128,6 +128,10 @@ const SECTION_LABELS = {
   contact: 'Contact',
 };
 
+function canonicalPath(routePath) {
+  return routePath === '/' ? '/' : `${routePath.replace(/\/+$/, '')}/`;
+}
+
 function buildBreadcrumbSchema(routePath, routeTitle) {
   const segments = routePath.split('/').filter(Boolean);
   if (segments.length === 0) return null;
@@ -143,7 +147,7 @@ function buildBreadcrumbSchema(routePath, routeTitle) {
       },
       ...segments.map((seg, idx) => {
         const isLast = idx === segments.length - 1;
-        const itemPath = `/${segments.slice(0, idx + 1).join('/')}`;
+        const itemPath = `/${segments.slice(0, idx + 1).join('/')}/`;
         const label = isLast
           ? routeTitle.replace(/\s*\|\s*Amitabh Chondro Roy.*$/i, '')
           : SECTION_LABELS[seg] || seg;
@@ -165,7 +169,9 @@ function buildRouteHtml(template, route) {
       : route.title.includes(SITE_NAME)
         ? route.title
         : `${route.title} | ${SITE_NAME}`;
-  const fullUrl = `${SITE_URL}${route.path}`;
+  // Every page's one address ends in a slash (https://amitabhroy.bd/about/),
+  // matching the folder it is served from, sitemap.xml and .htaccess.
+  const fullUrl = `${SITE_URL}${canonicalPath(route.path)}`;
   const imageUrl = route.image?.startsWith('http')
     ? route.image
     : `${SITE_URL}${route.image || '/og-image.jpg'}`;
@@ -430,9 +436,9 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CollectionPage',
-      '@id': `${SITE_URL}/work#collection`,
+      '@id': `${SITE_URL}/work/#collection`,
       name: 'Architecture & Urban Design Case Studies | Amitabh Chondro Roy',
-      url: `${SITE_URL}/work`,
+      url: `${SITE_URL}/work/`,
       description:
         'Selected architectural, urban planning, and climate-responsive design case studies and architectural photography in Bangladesh.',
       mainEntity: {
@@ -440,7 +446,7 @@ const routes = [
         itemListElement: caseStudies.map((p, i) => ({
           '@type': 'ListItem',
           position: i + 1,
-          url: `${SITE_URL}/work/${p.slug}`,
+          url: `${SITE_URL}/work/${p.slug}/`,
           name: p.title,
         })),
       },
@@ -448,7 +454,7 @@ const routes = [
     noscriptHtml: `<h1>Architecture &amp; Urban Design Case Studies — Amitabh Chondro Roy</h1><ul>${caseStudies
       .map(
         (p) =>
-          `<li><a href="/work/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a> — ${escapeHtml(p.overview)}</li>`,
+          `<li><a href="/work/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a> — ${escapeHtml(p.overview)}</li>`,
       )
       .join('')}</ul>`,
   },
@@ -463,7 +469,7 @@ const routes = [
       {
         '@context': 'https://schema.org',
         '@type': 'ScholarlyArticle',
-        '@id': `${SITE_URL}/research#thesis`,
+        '@id': `${SITE_URL}/research/#thesis`,
         headline:
           'Designing a Human-Centred Work Environment for the Employee of Rangpur Hi-Tech Park',
         name: 'Designing a Human-Centred Work Environment for the Employee of Rangpur Hi-Tech Park',
@@ -472,7 +478,7 @@ const routes = [
         datePublished: '2021-12-01',
         dateModified: '2026-11-06',
         inLanguage: 'en-US',
-        url: `${SITE_URL}/research`,
+        url: `${SITE_URL}/research/`,
         sameAs: 'https://doi.org/10.5281/zenodo.23915357',
         identifier: {
           '@type': 'PropertyValue',
@@ -494,11 +500,11 @@ const routes = [
       {
         '@context': 'https://schema.org',
         '@type': 'Dataset',
-        '@id': `${SITE_URL}/research#dataset`,
+        '@id': `${SITE_URL}/research/#dataset`,
         name: 'Rangpur Hi-Tech Park Employee Workplace Wellbeing & IEQ Survey Dataset (n = 30)',
         description:
           'Structured questionnaire dataset of 30 IT/ITES professionals across 9 firms in Bangladesh measuring 6 workplace environmental dimensions (baseline mean IEQ 3.12/5.00 vs. proposed 4.07/5.00, +30.4% improvement).',
-        url: `${SITE_URL}/research#field-evidence`,
+        url: `${SITE_URL}/research/#field-evidence`,
         sameAs: 'https://doi.org/10.5281/zenodo.23915357',
         license: 'https://creativecommons.org/licenses/by/4.0/',
         isAccessibleForFree: true,
@@ -521,9 +527,9 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'Blog',
-      '@id': `${SITE_URL}/blogs#blog`,
+      '@id': `${SITE_URL}/blogs/#blog`,
       name: 'Architecture, Climate & Urban Design Journal | Amitabh Chondro Roy',
-      url: `${SITE_URL}/blogs`,
+      url: `${SITE_URL}/blogs/`,
       inLanguage: 'en-US',
       author: {
         '@type': 'Person',
@@ -533,7 +539,7 @@ const routes = [
       blogPost: journalPosts.map((post) => ({
         '@type': 'BlogPosting',
         headline: post.title,
-        url: `${SITE_URL}/blogs/${post.slug}`,
+        url: `${SITE_URL}/blogs/${post.slug}/`,
         datePublished: post.date,
         description: post.description,
       })),
@@ -541,7 +547,7 @@ const routes = [
     noscriptHtml: `<h1>Architecture, Climate &amp; Urban Design Journal — Ideas shaped by place</h1><ul>${journalPosts
       .map(
         (p) =>
-          `<li><a href="/blogs/${escapeHtml(p.slug)}">${escapeHtml(p.title)}</a> — ${escapeHtml(p.description)}</li>`,
+          `<li><a href="/blogs/${escapeHtml(p.slug)}/">${escapeHtml(p.title)}</a> — ${escapeHtml(p.description)}</li>`,
       )
       .join('')}</ul>`,
   },
@@ -555,9 +561,9 @@ const routes = [
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'ContactPage',
-      '@id': `${SITE_URL}/contact#contact`,
+      '@id': `${SITE_URL}/contact/#contact`,
       name: 'Contact Amitabh Chondro Roy — Architecture & Research Collaborations',
-      url: `${SITE_URL}/contact`,
+      url: `${SITE_URL}/contact/`,
       mainEntity: {
         '@id': `${SITE_URL}/#person`,
       },
@@ -608,11 +614,11 @@ for (const project of caseStudies) {
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'CreativeWork',
-      '@id': `${SITE_URL}${projectPath}#project`,
+      '@id': `${SITE_URL}${projectPath}/#project`,
       name: project.title,
       headline: project.title,
       description: project.overview,
-      url: `${SITE_URL}${projectPath}`,
+      url: `${SITE_URL}${projectPath}/`,
       image: [
         `${SITE_URL}${project.image}`,
         ...(project.figures ?? []).map(([src, caption]) => ({
@@ -620,6 +626,16 @@ for (const project of caseStudies) {
           contentUrl: `${SITE_URL}${src}`,
           caption,
           creditText: SITE_NAME,
+          creator: {
+            '@type': 'Person',
+            '@id': `${SITE_URL}/#person`,
+            name: SITE_NAME,
+          },
+          copyrightNotice: `© ${SITE_NAME}`,
+          // The Terms of Use page states who owns the work, what may be
+          // reused and how to ask for permission (Google image metadata).
+          license: `${SITE_URL}/terms/`,
+          acquireLicensePage: `${SITE_URL}/terms/`,
         })),
       ],
       ...(project.doi ? { identifier: `https://doi.org/${project.doi}`, sameAs: `https://doi.org/${project.doi}` } : {}),
@@ -636,7 +652,7 @@ for (const project of caseStudies) {
         name: SITE_NAME,
       },
     },
-    noscriptHtml: `<article><h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(project.location)} · ${escapeHtml(project.year)}</p><p>${escapeHtml(project.overview)}</p>${(project.paragraphs ?? []).map((text) => `<p>${escapeHtml(text)}</p>`).join('')}${(project.figures ?? []).length ? `<h2>Drawings and views</h2><ul>${project.figures.map(([src, caption]) => `<li><a href="${src}">${escapeHtml(caption)}</a></li>`).join('')}</ul>` : ''}${project.doi ? `<p><a href="https://doi.org/${project.doi}">Read the thesis (DOI ${project.doi})</a></p>` : ''}<p><a href="/work">Back to all case studies</a></p></article>`,
+    noscriptHtml: `<article><h1>${escapeHtml(project.title)}</h1><p>${escapeHtml(project.location)} · ${escapeHtml(project.year)}</p><p>${escapeHtml(project.overview)}</p>${(project.paragraphs ?? []).map((text) => `<p>${escapeHtml(text)}</p>`).join('')}${(project.figures ?? []).length ? `<h2>Drawings and views</h2><ul>${project.figures.map(([src, caption]) => `<li><a href="${src}">${escapeHtml(caption)}</a></li>`).join('')}</ul>` : ''}${project.doi ? `<p><a href="https://doi.org/${project.doi}">Read the thesis (DOI ${project.doi})</a></p>` : ''}<p><a href="/work/">Back to all case studies</a></p></article>`,
   });
 }
 
@@ -656,7 +672,7 @@ for (const post of journalPosts) {
     wordCount: post.wordCount,
     articleSection: post.category,
     image: coverUrl,
-    mainEntityOfPage: `${SITE_URL}${postPath}`,
+    mainEntityOfPage: `${SITE_URL}${postPath}/`,
     author: {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,

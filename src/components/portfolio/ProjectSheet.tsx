@@ -19,7 +19,7 @@ export default function ProjectSheet({ project, index, ratio = 'aspect-[3/2]', h
   const Heading = headingLevel;
   return (
     <article className="group">
-      <Link to={`/work/${project.slug}`} className="block">
+      <Link to={`/work/${project.slug}/`} className="block">
         <Reveal>
         <div className={`overflow-hidden ${isBoard(project) ? 'bg-white' : 'bg-paper-raised'}`}>
           <img
