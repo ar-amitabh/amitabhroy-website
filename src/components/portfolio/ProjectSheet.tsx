@@ -29,7 +29,7 @@ export default function ProjectSheet({ project, index, ratio = 'aspect-[3/2]', h
             className={`w-full ${ratio} ${
               isBoard(project)
                 ? 'object-contain p-3'
-                : 'object-cover transition-transform duration-700 group-hover:scale-[1.02]'
+                : 'fx-drift object-cover transition-transform duration-700 group-hover:scale-[1.02]'
             }`}
           />
         </div>

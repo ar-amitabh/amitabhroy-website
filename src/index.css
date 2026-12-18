@@ -440,3 +440,38 @@
     transform: none;
   }
 }
+
+/* Scroll and hover effects (progressive enhancement).
+   They run on the compositor only (opacity, translate, scale), never move
+   layout, and are skipped when the visitor asks for reduced motion or the
+   browser lacks scroll-driven animations. Content is fully visible without them. */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    @keyframes fx-rise {
+      from { opacity: 0; translate: 0 28px; }
+      to { opacity: 1; translate: 0 0; }
+    }
+    @keyframes fx-drift {
+      from { scale: 1.08; }
+      to { scale: 1; }
+    }
+    .fx-rise {
+      animation: fx-rise linear both;
+      animation-timeline: view();
+      animation-range: entry 5% entry 45%;
+    }
+    .fx-rise-2 { animation-range: entry 12% entry 52%; }
+    .fx-rise-3 { animation-range: entry 19% entry 59%; }
+    .fx-drift {
+      animation: fx-drift linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 55%;
+    }
+  }
+}
+
+.fx-row-title { transition: translate 350ms var(--ease-out); }
+a:hover .fx-row-title,
+a:focus-visible .fx-row-title { translate: 10px 0; }
+.fx-icon { transition: translate 350ms var(--ease-out), color 350ms; }
+.group:hover .fx-icon { translate: 0 -4px; }

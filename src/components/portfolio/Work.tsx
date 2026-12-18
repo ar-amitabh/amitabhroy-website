@@ -120,7 +120,7 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
                 {img.group && img.group !== all[i - 1]?.group && (
                   <h3 className="font-serif text-3xl">{img.group}</h3>
                 )}
-                <figure>
+                <figure className="fx-rise">
                   <Reveal className="bg-paper-raised">
                     <ZoomImage
                       src={img.src}

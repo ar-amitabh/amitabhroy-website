@@ -70,10 +70,10 @@ export default function HomePage() {
         <div className="brand-container">
           <h2 className="type-h2 max-w-3xl text-graphite">How I design</h2>
           <div className="mt-10 grid grid-cols-1 gap-8 md:grid-cols-3">
-            {principles.map((item) => (
-              <div key={item.title}>
+            {principles.map((item, i) => (
+              <div key={item.title} className={`group fx-rise ${i === 1 ? 'fx-rise-2' : i === 2 ? 'fx-rise-3' : ''}`}>
                 <DrawLine />
-                <item.icon size={36} strokeWidth={1} aria-hidden="true" className="mb-4 mt-6 text-terracotta" />
+                <item.icon size={36} strokeWidth={1} aria-hidden="true" className="fx-icon mb-4 mt-6 text-terracotta" />
                 <h3 className="font-serif text-3xl leading-tight text-graphite">{item.title}</h3>
                 <p className="mt-4 text-base leading-[1.65] text-graphite-soft">{item.description}</p>
               </div>
@@ -94,7 +94,7 @@ export default function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12">
-            <div className="flex flex-col rounded-card border border-stone bg-paper-raised p-8 lg:col-span-7">
+            <div className="fx-rise flex flex-col rounded-card border border-stone bg-paper-raised p-8 lg:col-span-7">
               <div className="flex flex-wrap items-center gap-2">
                 <span className="tag-pill">B.Arch Thesis · 2021 / Rev. 2026</span>
                 <span className="type-label text-graphite-soft">DOI 10.5281/zenodo.23915357</span>
@@ -175,7 +175,7 @@ export default function HomePage() {
         <div className="brand-container">
           <div className="grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
             <div className="lg:col-span-4">
-              <div className="mx-auto max-w-sm overflow-hidden border border-stone bg-paper lg:mx-0">
+              <div className="fx-rise mx-auto max-w-sm overflow-hidden border border-stone bg-paper lg:mx-0">
                 <img
                   src="/amitabh-chondro-roy-architect-portrait.jpg"
                   alt="Portrait of Amitabh Chondro Roy, architect and urban planning researcher"
@@ -221,7 +221,7 @@ export default function HomePage() {
       {/* 7. CONTACT */}
       <section id="contact-band" className="brand-section">
         <div className="brand-container">
-          <div className="rounded-card border border-stone bg-paper-raised p-8 sm:p-14 lg:p-20">
+          <div className="fx-rise rounded-card border border-stone bg-paper-raised p-8 sm:p-14 lg:p-20">
             <p className="type-label mb-4 text-forest-deep">
               Collaborations · Academic Research · Commissions
             </p>

@@ -14,7 +14,7 @@ export default function ProjectIndex() {
             className="group grid min-h-[72px] grid-cols-[4.5rem_1fr_1.5rem] items-center gap-x-4 py-3 hover:bg-paper-raised md:grid-cols-[4.5rem_1fr_6rem_12rem_4rem_1.5rem]"
           >
             <span className="font-mono text-sm text-graphite-soft">{sheetNumber(index)}</span>
-            <span className="font-serif text-2xl leading-tight text-graphite">{project.title}</span>
+            <span className="fx-row-title font-serif text-2xl leading-tight text-graphite">{project.title}</span>
             {/* Thumbnail appears on hover or keyboard focus. */}
             <img
               src={project.image}
