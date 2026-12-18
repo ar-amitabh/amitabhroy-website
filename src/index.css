@@ -475,3 +475,19 @@ a:hover .fx-row-title,
 a:focus-visible .fx-row-title { translate: 10px 0; }
 .fx-icon { transition: translate 350ms var(--ease-out), color 350ms; }
 .group:hover .fx-icon { translate: 0 -4px; }
+
+/* Scroll reveal for every page (see src/lib/useScrollReveal.ts). */
+@media (prefers-reduced-motion: no-preference) {
+  .sr-hide {
+    opacity: 0;
+    translate: 0 36px;
+    transition: opacity 800ms var(--ease-out) var(--sr-delay, 0ms),
+      translate 800ms var(--ease-out) var(--sr-delay, 0ms);
+  }
+  .sr-hide.is-shown {
+    opacity: 1;
+    translate: 0 0;
+  }
+  .btn-primary:hover, .btn-secondary:hover { translate: 0 -2px; }
+  .btn-primary, .btn-secondary { transition-property: translate, background-color, color, border-color, box-shadow; }
+}

@@ -13,6 +13,7 @@ import BlogArticlePage from './pages/BlogArticlePage';
 import PrivacyPage from './pages/PrivacyPage';
 import TermsPage from './pages/TermsPage';
 import DesignPage from './pages/DesignPage';
+import { useScrollReveal } from './lib/useScrollReveal';
 import SEO from './components/SEO';
 
 const AdminStudioPage = lazy(() => import('./pages/AdminStudioPage'));
@@ -72,6 +73,7 @@ function Layout() {
   const location = useLocation();
   const isAdminRoute = location.pathname.startsWith('/admin');
   const reduceMotion = useReducedMotion();
+  useScrollReveal();
 
   return (
     <div className="min-h-screen bg-paper text-graphite transition-colors duration-300">
