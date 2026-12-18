@@ -1,22 +1,17 @@
 ---
-title: "Dhaka Floods Without More Rain: Blame the Drains"
+title: Dhaka Floods Without More Rain: Blame the Drains
 subtitle: Rain is not rising. Dhaka drainage capacity is falling.
-description: >-
-  Dhaka monsoon rainfall shows no rising trend since 1981, yet waterlogging
-  worsens. New research points to thin drains, filled wetlands and starved
-  maintenance.
+description: Dhaka monsoon rainfall shows no rising trend since 1981, yet waterlogging worsens. New research points to thin drains, filled wetlands and starved maintenance.
 category: Healthy Cities
-keywords: >-
-  Dhaka waterlogging, Dhaka drainage, Dhaka canals khals, monsoon flooding
-  Dhaka, RAJUK DAP, urban flooding Bangladesh, healthy cities
+keywords: Dhaka waterlogging, Dhaka drainage, Dhaka canals khals, monsoon flooding Dhaka, RAJUK DAP, urban flooding Bangladesh, healthy cities
+tags: Dhaka waterlogging, Dhaka drainage, Dhaka canals khals, monsoon flooding Dhaka, RAJUK DAP, urban flooding Bangladesh, healthy cities
 date: 2026-12-18
 slug: dhaka-waterlogging-drains-not-rain
 image: /journal/dhaka-waterlogging-drains-optimized-1200.webp
-imageAlt: >-
-  A rickshaw pulling through knee-deep monsoon water on a Dhaka street beside a
-  clogged roadside drain and a narrow waste-choked canal, dense buildings behind
+imageAlt: A rickshaw pulling through knee-deep monsoon water on a Dhaka street beside a clogged roadside drain and a narrow waste-choked canal, dense buildings behind
 draft: false
 ---
+
 ## Dhaka Floods Without More Rain: Blame the Drains
 
 Every monsoon, Dhaka tells the same story. Rain falls for a few hours, roads go under water, traffic stops, shops close early, and by evening everyone says the same thing: the rain was unusual this year.
