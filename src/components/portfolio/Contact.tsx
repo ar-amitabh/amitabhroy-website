@@ -12,10 +12,10 @@ export default function Contact() {
     email: '',
     purpose: 'Admissions or academic' as (typeof PURPOSE_OPTIONS)[number],
     message: '',
-    website: '', // Honeypot field
+    website: '', // Honeypot field (rendered as a hidden, non-autofillable input)
     captchaAnswer: '',
   });
-  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error' | 'ratelimit' | 'mailto'>('idle');
+  const [status, setStatus] = useState<'idle' | 'sending' | 'success' | 'error' | 'ratelimit' | 'toofast' | 'mailto'>('idle');
   const [validationErrors, setValidationErrors] = useState<Record<string, string>>({});
 
   // When the form first rendered. A human cannot read the form and type a
@@ -35,10 +35,12 @@ export default function Contact() {
       return;
     }
 
-    // Minimum-time check: silently succeed if the form was submitted
-    // impossibly fast. Like the honeypot, bots get no signal they were caught.
+    // Minimum-time check (user experience only, not security). A real person
+    // who submits very fast (browser autofill) is asked to try again instead
+    // of being told the message was sent when it was not.
     if (Date.now() - formOpenedAt.current < MIN_SUBMIT_MS) {
-      setStatus('success');
+      setStatus('toofast');
+      setTimeout(() => setStatus('idle'), 4000);
       return;
     }
 
@@ -217,15 +219,18 @@ export default function Contact() {
             <form onSubmit={handleSubmit} noValidate className="space-y-6">
               {/* Honeypot spam protection field */}
               <div className="sr-only" aria-hidden="true">
-                <label htmlFor="website">Website</label>
+                <label htmlFor="contact_extra">Leave this field empty</label>
                 <input
                   type="text"
-                  id="website"
+                  id="contact_extra"
                   name="website"
                   value={formData.website}
                   onChange={handleChange}
                   tabIndex={-1}
                   autoComplete="off"
+                  data-lpignore="true"
+                  data-1p-ignore="true"
+                  data-form-type="other"
                 />
               </div>
 
@@ -375,6 +380,13 @@ export default function Contact() {
                       .
                     </p>
                   </div>
+                </div>
+              )}
+
+              {status === 'toofast' && (
+                <div role="alert" className="p-4 bg-blush/35 border border-terracotta-deep rounded-card flex items-start gap-2.5 text-sm text-terracotta-deep">
+                  <AlertCircle size={18} className="shrink-0 mt-0.5" aria-hidden="true" />
+                  <span>That was quick. Please check your details and press Send again.</span>
                 </div>
               )}
 

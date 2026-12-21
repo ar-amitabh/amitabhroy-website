@@ -35,13 +35,35 @@ jobs:
           npm run build
           rm -f dist/assets/*.map
 
+      - name: Check the Hostinger FTP certificate
+        if: env.FTP_PASSWORD != ''
+        run: |
+          # Ask the FTP server for its TLS certificate and check that it chains to
+          # a public certificate authority. The server is addressed by IP, so the
+          # host name on the certificate is not compared (ssl:check-hostname no).
+          # If the check passes, the upload below verifies the certificate. If it
+          # fails, the upload still runs, as before, but a warning is raised so
+          # the problem is visible in the Actions log.
+          if echo | openssl s_client -starttls ftp -connect 82.25.102.204:21 -verify_return_error \
+               -CAfile /etc/ssl/certs/ca-certificates.crt > cert-check.log 2>&1 \
+             && grep -q "Verification: OK" cert-check.log; then
+            echo "FTP_VERIFY=yes" >> "$GITHUB_ENV"
+            echo "FTP certificate chain verified."
+          else
+            echo "FTP_VERIFY=no" >> "$GITHUB_ENV"
+            echo "::warning title=FTP certificate not verified::The Hostinger FTP certificate did not verify against public CAs. Deploying without verification. See cert-check output below."
+            grep -E "subject|issuer|Verif|error" cert-check.log | head -10 || true
+          fi
+
       - name: Deploy dist/ to Hostinger via lftp mirror
         if: env.FTP_PASSWORD != ''
         run: |
           sudo apt-get update -y && sudo apt-get install -y lftp
-          lftp -u "u777250759.amitabhroy.bd,$FTP_PASSWORD" 82.25.102.204 << 'EOF'
+          lftp -u "u777250759.amitabhroy.bd,$FTP_PASSWORD" 82.25.102.204 << EOF
           set ftp:ssl-allow yes
-          set ssl:verify-certificate no
+          set ftp:ssl-protect-data yes
+          set ssl:verify-certificate $FTP_VERIFY
+          set ssl:check-hostname no
           set net:max-retries 5
           set net:reconnect-interval-base 3
           mirror --reverse --only-newer --parallel=2 ./dist/ ./

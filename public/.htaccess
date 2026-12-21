@@ -99,6 +99,12 @@ Options -Indexes -MultiViews
 </IfModule>
 
 # security.txt must be served as plain text, never as the app shell
+<Files "theme-init.js">
+    <IfModule mod_headers.c>
+        Header set Cache-Control "public, max-age=86400"
+    </IfModule>
+</Files>
+
 <Files "security.txt">
     ForceType text/plain
     <IfModule mod_headers.c>
@@ -116,19 +122,11 @@ Options -Indexes -MultiViews
     Header always set Strict-Transport-Security "max-age=31536000; includeSubDomains"
 
     # Content Security Policy.
-    # - script-src: no 'unsafe-inline'. The one inline script (the theme
-    #   bootstrap in index.html, identical on every pre-rendered page) is
-    #   allowed by its SHA-256 hash. JSON-LD blocks are data, not scripts.
-    #   If that script is ever edited, the hash below must change with it:
-    #   `npm run build` checks it (scripts/check-csp-hash.mjs) and fails
-    #   the deploy rather than shipping a site whose theme script is blocked.
-    # - style-src keeps 'unsafe-inline' for the inline <style> in <noscript>
-    #   and inline style attributes; there is no script risk in that.
-    # - object-src 'none', base-uri 'self': no plugins, no <base> hijacking.
-    # - form-action: the contact form posts through fetch (see connect-src);
-    #   this also limits any plain HTML form to this site and Web3Forms.
-    # Fonts are served from this origin, so fonts.googleapis.com is not needed.
-    Header always set Content-Security-Policy "default-src 'self'; script-src 'self' 'sha256-tXCVMDhkT1HN2GpyQR0E5V+IqB522VXShPWuw6WnmRM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'self';"
+    # - script-src: 'self' only. No inline scripts and no hashes: the theme
+    #   bootstrap lives in /theme-init.js. JSON-LD blocks are data, not
+    #   scripts. `npm run build` runs scripts/check-csp-hash.mjs and fails
+    #   if any page ever gets an inline executable script again.
+    Header always set Content-Security-Policy "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https:; font-src 'self' data:; connect-src 'self' https://api.web3forms.com; object-src 'none'; base-uri 'self'; form-action 'self' https://api.web3forms.com; frame-ancestors 'self';"
 </IfModule>
 
 # --- Compression -------------------------------------------------------
