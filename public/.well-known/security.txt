@@ -1,0 +1,5 @@
+# Security contact for amitabhroy.bd (RFC 9116)
+Contact: mailto:arc.mit07@gmail.com
+Expires: 2027-12-01T00:00:00.000Z
+Preferred-Languages: en, bn
+Canonical: https://amitabhroy.bd/.well-known/security.txt
