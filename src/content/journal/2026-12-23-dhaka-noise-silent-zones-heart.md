@@ -1,22 +1,17 @@
 ---
 title: Dhaka's Silent Zones Are 140 Times Too Loud
 subtitle: Hospitals and schools sit in noise far above the legal limit.
-description: >-
-  Silent zones around hospitals and schools in Bangladeshi cities average 71.46
-  dBA against a 50 dBA limit, about 140 times the permitted acoustic energy. New
-  research links the noise to heart risk.
+description: Silent zones around hospitals and schools in Bangladeshi cities average 71.46 dBA against a 50 dBA limit, about 140 times the permitted acoustic energy. New research links the noise to heart risk.
 category: Healthy Cities
-keywords: >-
-  Dhaka noise pollution, silent zone Dhaka, traffic noise Bangladesh, hydraulic
-  horn, noise and hypertension, healthy cities Bangladesh, urban health
+keywords: Dhaka noise pollution, silent zone Dhaka, traffic noise Bangladesh, hydraulic horn, noise and hypertension, healthy cities Bangladesh, urban health
+tags: Dhaka noise pollution, silent zone Dhaka, traffic noise Bangladesh, hydraulic horn, noise and hypertension, healthy cities Bangladesh, urban health
 date: 2026-12-23
 slug: dhaka-noise-silent-zones-heart
 image: /journal/dhaka-noise-silent-zones-optimized-1200.webp
-imageAlt: >-
-  Buses, trucks and rickshaws crowd a Dhaka street in front of a hospital and
-  school silent zone sign while children walk on the footpath
+imageAlt: Buses, trucks and rickshaws crowd a Dhaka street in front of a hospital and school silent zone sign while children walk on the footpath
 draft: false
 ---
+
 ## Dhaka's Silent Zones Are 140 Times Too Loud
 
 Stand near a big hospital gate in Dhaka and read the sign. Silent zone. No honking.
