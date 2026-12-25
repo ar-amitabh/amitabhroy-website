@@ -1,23 +1,17 @@
 ---
 title: Dhaka Women Pay a Safety Tax to Travel
 subtitle: Safety costs women about Tk 63 extra on a one-way trip.
-description: >-
-  New December 2026 research puts a price on safety for women travelling in
-  Dhaka, about Tk 63 extra per one-way trip, while DTCA surveys show the metro
-  mainly serves better-off women and the bus still carries most women to work.
+description: New December 2026 research puts a price on safety for women travelling in Dhaka, about Tk 63 extra per one-way trip, while DTCA surveys show the metro mainly serves better-off women and the bus still carries most women to work.
 category: Healthy Cities
-keywords: >-
-  women transport Dhaka, safety premium Dhaka, Dhaka metro women, gender and
-  transport Bangladesh, safe public transport, healthy cities Bangladesh, urban
-  mobility
+keywords: women transport Dhaka, safety premium Dhaka, Dhaka metro women, gender and transport Bangladesh, safe public transport, healthy cities Bangladesh, urban mobility
+tags: women transport Dhaka, safety premium Dhaka, Dhaka metro women, gender and transport Bangladesh, safe public transport, healthy cities Bangladesh, urban mobility
 date: 2026-12-25
 slug: dhaka-women-safety-tax-travel
 image: /journal/dhaka-women-safety-tax-optimized-1200.webp
-imageAlt: >-
-  A woman in a teal sari waits at a well-lit Dhaka bus stop as a city bus
-  approaches and an elevated metro train passes behind her
+imageAlt: A woman in a teal sari waits at a well-lit Dhaka bus stop as a city bus approaches and an elevated metro train passes behind her
 draft: false
 ---
+
 ## Dhaka Women Pay a Safety Tax to Travel
 
 Two people leave the same neighbourhood in Dhaka for the same destination. One takes the cheapest bus. The other pays more for a ride that feels safer. The distance is identical. The price is not.
