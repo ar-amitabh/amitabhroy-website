@@ -3,6 +3,7 @@ import { useParams, useSearchParams, useNavigate } from 'react-router-dom';
 import Work from '../components/portfolio/Work';
 import SEO from '../components/SEO';
 import PhotographySection from '../components/portfolio/PhotographySection';
+import OtherWorks from '../components/portfolio/OtherWorks';
 import { portfolioProjects } from '../data/projects';
 
 export default function WorkPage() {
@@ -91,6 +92,7 @@ export default function WorkPage() {
       )}
       <Work activeProject={activeProject} />
       {!activeProject && <PhotographySection />}
+      {!activeProject && <OtherWorks />}
     </div>
   );
 }
