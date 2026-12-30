@@ -1,20 +1,14 @@
 ---
 title: A Window Can Help Fight TB in Dhaka Homes
 subtitle: Poor indoor air raises TB risk. Design can change that.
-description: >-
-  Research links poor ventilation in Dhaka slum and kutcha homes to higher
-  tuberculosis risk, while a 2025 Mirpur simulation shows low-cost design
-  changes can cut indoor heat and improve air.
+description: Research links poor ventilation in Dhaka slum and kutcha homes to higher tuberculosis risk, while a 2025 Mirpur simulation shows low-cost design changes can cut indoor heat and improve air.
 category: Healthy Cities
-keywords: >-
-  tuberculosis Bangladesh, ventilation Dhaka homes, healthy housing Bangladesh,
-  indoor air quality, informal housing Dhaka, passive cooling, healthy cities
+keywords: tuberculosis Bangladesh, ventilation Dhaka homes, healthy housing Bangladesh, indoor air quality, informal housing Dhaka, passive cooling, healthy cities
+tags: tuberculosis Bangladesh, ventilation Dhaka homes, healthy housing Bangladesh, indoor air quality, informal housing Dhaka, passive cooling, healthy cities
 date: 2026-12-30
 slug: window-ventilation-tb-dhaka-homes
 image: /journal/window-ventilation-tb-dhaka-optimized-1200.webp
-imageAlt: >-
-  Morning sunlight streams through a large open window into a modest Dhaka home
-  as fresh air moves a light curtain
+imageAlt: Morning sunlight streams through a large open window into a modest Dhaka home as fresh air moves a light curtain
 draft: false
 ---
 ## A Window Can Help Fight TB in Dhaka Homes
