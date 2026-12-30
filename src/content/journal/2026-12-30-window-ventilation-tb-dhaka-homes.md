@@ -12,7 +12,9 @@ keywords: >-
 date: 2026-12-30
 slug: window-ventilation-tb-dhaka-homes
 image: /journal/window-ventilation-tb-dhaka-optimized-1200.webp
-imageAlt: Morning sunlight through an open window in a Dhaka home
+imageAlt: >-
+  Morning sunlight streams through a large open window into a modest Dhaka home
+  as fresh air moves a light curtain
 draft: false
 ---
 ## A Window Can Help Fight TB in Dhaka Homes
