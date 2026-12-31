@@ -52,6 +52,10 @@ content:
         label: Publish Date
         type: date
         required: true
+      - name: updated
+        label: Updated Date (Optional)
+        type: date
+        description: Fill in only when the article's content really changed after it was published.
       - name: slug
         label: URL Slug
         type: string

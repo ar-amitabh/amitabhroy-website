@@ -7,6 +7,7 @@ category: "Climate-Responsive Architecture"
 tags: "Passive Design, Climate-Responsive Architecture, Natural Ventilation, Solar Shading, Courtyard Design"
 keywords: "passive design strategies in Bangladesh, climate-responsive architecture Bangladesh, passive cooling in Bangladesh, natural ventilation office design, solar shading, biophilic workplace design, Bangladesh Architecture, Workplace Design, Passive Design, Rangpur Hi-Tech Park, Amitabh Chondro Roy, Amitabh Roy"
 date: 2026-11-07
+updated: 2026-11-25
 order: 2
 slug: passive-design-strategies-bangladesh
 image: "/journal/passive-design-strategies-bangladesh.jpg"

@@ -26,6 +26,8 @@ draft: false
 ```
 
 - `title` and `date` are required.
+- `updated` is optional. Set it only when the content really changed after
+  publication; the page, the structured data and the sitemap then show it.
 - `slug` is optional; it defaults to the file name.
 - `image` is optional. Put the file in `public/journal/` and reference it from
   the site root, for example `/journal/a-title-1536.webp`.
@@ -36,3 +38,9 @@ draft: false
 Standard Markdown works: headings, paragraphs, **bold**, *italic*, links,
 images, lists, blockquotes, horizontal rules and fenced code blocks. Raw HTML
 is escaped rather than rendered, so paste text, not markup.
+
+## Sitemap
+
+Nothing to do. `npm run build` adds every post with `draft: false` to
+`sitemap.xml` (see `scripts/build-sitemap.mjs`). `public/sitemap.xml` holds only
+the main pages.

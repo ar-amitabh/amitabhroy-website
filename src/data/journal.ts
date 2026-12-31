@@ -11,6 +11,8 @@ export interface JournalPost {
   category: string;
   tags: string[];
   date: string;
+  /** Set only when the content really changed after publication. */
+  updated: string;
   image: string;
   imageAlt: string;
   content: string;
@@ -78,6 +80,7 @@ function toPost(path: string, raw: string): (JournalPost & { order: number }) | 
     category: data.category?.trim() ?? '',
     tags: rawTags,
     date,
+    updated: data.updated && data.updated.trim() > date ? data.updated.trim() : '',
     image: data.image?.trim() ?? '',
     imageAlt: data.imagealt?.trim() || title,
     content: body.trim(),

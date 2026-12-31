@@ -1,10 +1,10 @@
-import { mkdir, readdir, readFile, writeFile } from 'node:fs/promises';
+import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
+import { loadJournalPosts } from './lib/journal.mjs';
 
 const SITE_URL = 'https://amitabhroy.bd';
 const SITE_NAME = 'Amitabh Chondro Roy';
 const DIST_DIR = path.resolve('dist');
-const JOURNAL_DIR = path.resolve('src/content/journal');
 
 function escapeHtml(value = '') {
   return String(value)
@@ -13,35 +13,6 @@ function escapeHtml(value = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
-}
-
-function parseFrontmatter(raw) {
-  const normalized = raw.replace(/\r\n?/g, '\n');
-  if (!normalized.startsWith('---\n')) return { data: {}, body: normalized };
-  const end = normalized.indexOf('\n---\n', 4);
-  if (end === -1) return { data: {}, body: normalized };
-
-  const block = normalized.slice(4, end);
-  const body = normalized.slice(end + 5);
-  const data = {};
-
-  for (const line of block.split('\n')) {
-    const trimmed = line.trim();
-    if (!trimmed || trimmed.startsWith('#')) continue;
-    const colon = trimmed.indexOf(':');
-    if (colon === -1) continue;
-    const key = trimmed.slice(0, colon).trim().toLowerCase();
-    let value = trimmed.slice(colon + 1).trim();
-    if (
-      (value.startsWith('"') && value.endsWith('"')) ||
-      (value.startsWith("'") && value.endsWith("'"))
-    ) {
-      value = value.slice(1, -1);
-    }
-    data[key] = value;
-  }
-
-  return { data, body };
 }
 
 function markdownToSimpleHtml(markdown) {
@@ -262,30 +233,7 @@ function buildRouteHtml(template, route) {
 const baseTemplate = await readFile(path.join(DIST_DIR, 'index.html'), 'utf8');
 
 // 1. Load all journal posts
-const mdFiles = (await readdir(JOURNAL_DIR)).filter((f) => f.endsWith('.md'));
-const journalPosts = [];
-
-for (const file of mdFiles) {
-  const raw = await readFile(path.join(JOURNAL_DIR, file), 'utf8');
-  const { data, body } = parseFrontmatter(raw);
-  if (data.draft === 'true' || data.published === 'false') continue;
-  const slug = data.slug || file.replace(/\.md$/i, '');
-  const wordCount = body.split(/\s+/).filter(Boolean).length;
-  journalPosts.push({
-    slug,
-    title: data.title || slug,
-    seoTitle: data.seotitle || data.title || slug,
-    subtitle: data.subtitle || '',
-    description: data.description || data.subtitle || '',
-    keywords: data.keywords || '',
-    category: data.category || 'Architecture & Urban Planning',
-    date: data.date || '2026-11-07',
-    image: data.image || '/og-image.jpg',
-    imageAlt: data.imagealt || data.title || '',
-    wordCount,
-    body,
-  });
-}
+const journalPosts = await loadJournalPosts();
 
 // 2. Define portfolio case studies for pre-rendering
 const caseStudies = [
@@ -667,7 +615,7 @@ for (const post of journalPosts) {
     headline: post.title,
     description: post.description,
     datePublished: post.date,
-    dateModified: post.date,
+    dateModified: post.updated || post.date,
     inLanguage: 'en-US',
     wordCount: post.wordCount,
     articleSection: post.category,

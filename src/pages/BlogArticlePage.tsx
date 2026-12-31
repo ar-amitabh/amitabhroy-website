@@ -78,7 +78,7 @@ export default function BlogArticlePage() {
     headline: blog.title,
     description,
     datePublished: blog.date,
-    dateModified: blog.date,
+    dateModified: blog.updated || blog.date,
     inLanguage: 'en-US',
     wordCount,
     articleSection: blog.category || 'Architecture & Urban Planning',
@@ -156,6 +156,12 @@ export default function BlogArticlePage() {
               </>
             )}
             {publishedDate(blog.date)}
+            {blog.updated && (
+              <>
+                <span className="px-2">·</span>
+                Updated {publishedDate(blog.updated)}
+              </>
+            )}
           </p>
 
           <h1 className="type-h1 text-graphite">
