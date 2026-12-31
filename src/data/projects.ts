@@ -50,6 +50,7 @@ export const portfolioProjects: PortfolioProject[] = [
       { label: 'Site area', value: '8.59 Acres' },
       { label: 'Survey sample', value: 'n = 30 IT/ITES' },
       { label: 'Spatial strategy', value: '4 Blocks + Courtyard' },
+      { label: 'Programme', value: '28,147 m² · 200 employees' },
       { label: 'DOI', value: '10.5281/zenodo.23915357' },
     ],
     context:
@@ -71,7 +72,7 @@ export const portfolioProjects: PortfolioProject[] = [
         src: '/hi-tech-park/rangpur-site-sun-path-wind-diagram-1536.webp',
         width: 1536,
         height: 955,
-        caption: 'Site analysis: sun path and prevailing north-west wind at Khalishakuri, Rangpur',
+        caption: 'Site analysis: sun path and south-west summer wind at Khalishakuri, Rangpur',
         alt: 'Sun path and wind flow diagram of the proposed Hi-Tech Park site in Rangpur with roads, water bodies and existing vegetation',
       },
       {
@@ -309,21 +310,21 @@ export const portfolioProjects: PortfolioProject[] = [
     overview:
       'A studio proposal for the historic core of Dinajpur: heritage-first zoning, pedestrian circulation and active streets, plazas and riverfront.',
     keyFacts: [
-      { label: 'Heritage buildings surveyed', value: '17' },
-      { label: 'Old buildings', value: 'About 100 on the CS map, 38 in 2017' },
-      { label: 'Strategy', value: 'Heritage-first zoning' },
-      { label: 'Tools', value: 'ArcGIS Pro · AutoCAD · SketchUp' },
+      { label: 'Old building units identified', value: 'About 67 (17 documented)' },
+      { label: 'Strategy', value: '13 design moves' },
+      { label: 'Unused land', value: '32.4% existing, 24.6% proposed' },
+      { label: 'Tools', value: 'Google Earth · AutoCAD · SketchUp' },
     ],
     context:
-      'About 100 old buildings appear on the CS map; only 38 survived in 2017. Streets were congested with vehicles and vendors, and no heritage law was enforced.',
+      'The Rajbari anchors the historic core to the north-east. A studio survey identified about 67 old building units and documented 17 of them one by one. Vehicles and vendors compete for street space, historic buildings are being altered, and neglected land often becomes a dumping ground.',
     concept:
-      'How can a historic core support daily public life while protecting cultural heritage? Through heritage-first zoning, pedestrian circulation, waterfronts, shaded seating, markets and festivals.',
+      'How can the historic core remain a living neighbourhood while accommodating growth? By connecting heritage, shaded streets, local commerce, play spaces and the canal as one public-space network.',
     process:
-      'Group studio work: 17 heritage buildings were surveyed and the core was studied before designing, using ArcGIS Pro, AutoCAD and SketchUp.',
+      'Group studio work: visual survey, land-use mapping and a problem tree, then site study, urban zoning and streetscape design using Google Earth, AutoCAD and SketchUp.',
     finalDesign:
-      'Streets, plazas and riverfront become active places, with a tourist loop, a canal-side market and a redeveloped Chawk Bazar. Old buildings are preserved and heavy vehicles are restricted in the old core. The bazar is developed with local materials, permanent space and facilities.',
+      'Thirteen moves form one network: low-income housing, community playgrounds, a redeveloped Chawk Bazar, parking, a tourist loop, support for street vendors, canal-side development, heritage restoration, revival of the old fabric, a bridge connection, re-use of old buildings, temporary community use and reconnecting the community. In the proposal, unused land falls from 32.4% to 24.6% of the area, while mixed use rises from 6.3% to 9.9%.',
     impact:
-      'A studio proposal: the buildings were surveyed visually, not structurally, and nothing was built.',
+      'A studio proposal: the survey was visual, not structural, and nothing was built. Land-use shares come from the 2018 jury sheet, and some roadside shops and canal-side settlements were not surveyed.',
     tags: ['Urban Design', 'Heritage Conservation', 'Public Realm'],
     galleryImages: [
       {
@@ -372,13 +373,14 @@ export const portfolioProjects: PortfolioProject[] = [
     overview:
       'A courtyard housing proposal for the employees of HSTU, Dinajpur: four home types of 1,200 to 2,200 sq ft, each arranged around a double-height courtyard.',
     keyFacts: [
-      { label: 'Employees', value: '787' },
+      { label: 'Employees', value: '783' },
       { label: 'Families needing a home', value: '350' },
       { label: 'Home types', value: 'Four, 1,200 to 2,200 sq ft' },
       { label: 'Model', value: 'Member-funded co-operative' },
+      { label: 'Site', value: 'About 5.5 ha · 24% built, 69% green' },
     ],
     context:
-      'A survey of HSTU employees found that 60% live outside the campus and that quarters take 40% of salary. Of 787 employees, 350 families need a home. Demand is highest for the 1,700 sq ft home (32%), then the 1,400 sq ft home (28%).',
+      'A survey of HSTU employees found that 60% live outside the campus and that quarters take 40% of salary. The university has 783 employees, and the scheme targets 350 families. Demand is highest for the 1,700 sq ft home (32%), then the 1,400 sq ft home (28%).',
     concept:
       'How can the traditional Bangladeshi courtyard be reinvented for a multi-storey block? The courtyard is stacked vertically, so daylight and air reach each home while privacy and connection are kept.',
     process:
