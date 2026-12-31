@@ -6,6 +6,7 @@ category: Healthy Cities
 keywords: street trees Dhaka, urban cooling Bangladesh, urban heat island, tree canopy, healthy cities Bangladesh, climate responsive design, green infrastructure
 tags: street trees Dhaka, urban cooling Bangladesh, urban heat island, tree canopy, healthy cities Bangladesh, climate responsive design, green infrastructure
 date: 2026-12-02
+updated: 2026-12-31
 slug: street-trees-cooling-dhaka
 image: /journal/street-trees-shade-dhaka-optimized-1200.webp
 imageAlt: A Dhaka street shaded by two rows of large trees, with people walking in the cool shade
@@ -60,11 +61,11 @@ The Change Initiative recommends planting 56.5 square kilometres of trees in the
 
 4. Give trees room to grow. A tree in a narrow concrete pit stays small. Soil volume, water and space decide whether a tree becomes a canopy or stays a stick. Plan the pit with the road, not after it.
 
-5. Plant where the heat hurts most. Low income and densely populated neighbourhoods have the fewest trees and the most heat. Cooling is also a question of fairness. The first trees should go where people have the least shade.
+5. Plant where the heat hurts most. Low income and densely populated neighbourhoods have the fewest trees and the most heat. Cooling is also a question of fairness, because [outdoor workers lose about 24 days of work a year to heat](/blogs/outdoor-workers-heat-dhaka-24-days/). The first trees should go where people have the least shade.
 
 ## Shade Is Infrastructure
 
-A street tree is often treated as decoration, something to add if there is money left over. The research says it is infrastructure, as real as a drain or a footpath. It cools the air people breathe, shades the road that radiates heat back at them, and makes walking possible in months when walking now feels impossible.
+A street tree is often treated as decoration, something to add if there is money left over. The research says it is infrastructure, as real as a drain or a footpath. It cools the air people breathe, shades the road that radiates heat back at them, and [makes walking possible](/blogs/walkable-streets-1100-steps-dhaka/) in months when walking now feels impossible.
 
 Dhaka has lost almost half its tree cover in one lifetime. The trees that remain are doing work no machine can replace cheaply. The next road, the next footpath, the next housing block should be designed with the trees in it from the start, not around what is left after the concrete is poured.
 

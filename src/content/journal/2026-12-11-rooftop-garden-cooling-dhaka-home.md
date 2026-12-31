@@ -1,11 +1,12 @@
 ---
 title: Can a Rooftop Garden Cool Your Dhaka Home by 2.4 Degrees?
 subtitle: Green roofs cut indoor heat by 2.4 degrees in a 2025 review.
-description: A 2025 BMJ Public Health review of 141 studies found green roofs cut indoor temperatures by 2.4 degrees Celsius. Dhaka has about 4,500 hectares of roofs and only a small share carry gardens. What rooftop greening can and cannot do for Bangladesh.
+description: A 2025 review of 141 studies found green roofs cut indoor temperatures by 2.4 degrees Celsius. What a rooftop garden can and cannot do for a Dhaka home.
 category: Healthy Cities
 keywords: rooftop garden Dhaka, green roof cooling, urban heat Bangladesh, healthy cities, urban planning Dhaka, climate adaptation Dhaka, BMJ Public Health 2025
 tags: rooftop garden Dhaka, green roof cooling, urban heat Bangladesh, healthy cities, urban planning Dhaka, climate adaptation Dhaka, BMJ Public Health 2025
 date: 2026-12-11
+updated: 2026-12-31
 slug: rooftop-garden-cooling-dhaka-home
 image: /journal/rooftop-garden-dhaka-optimized-1200.webp
 imageAlt: A lush rooftop garden with potted trees and vegetables on a Dhaka apartment building, dense city rooftops behind it
@@ -25,7 +26,7 @@ The result for green roofs was clear. Compared with conventional roofs, green ro
 
 Two point four degrees may sound small. Inside a top floor flat in April, it is not small. It can be the difference between a room that needs air conditioning all night and a room where a fan is enough. It is also heat that never enters the building, so it does not have to be removed with electricity.
 
-The same review found that green walls cut indoor temperatures by 2.08 degrees, and reflective paints cut indoor temperatures by 1.69 degrees. Plants were not magic. They were simply the strongest of the ordinary options measured.
+The same review found that green walls cut indoor temperatures by 2.08 degrees, and reflective paints cut indoor temperatures by 1.69 degrees. Plants were not magic. They were simply the strongest of the ordinary options measured. Lower down in a house, [a well designed courtyard](/blogs/courtyard-cooling-healthy-cities-bangladesh/) can cool the rooms too.
 
 ## Why a Garden Cools a Roof
 
@@ -53,7 +54,7 @@ Policy is moving, slowly. Dhaka North City Corporation announced a 5 percent tax
 
 Honesty matters here. A rooftop garden cools the building under it. It does not cool the whole street the way a row of large trees can, and it does not replace parks, wetlands or canals. If every roof in Dhaka turned green tomorrow, the city would still need its lost water bodies and its street trees.
 
-A garden also needs water in the dry months, and care every week. Plants that die in March give no shade in April. Chemical fertiliser washed off a roof goes into the same drains and canals the city is trying to save, which is why growers in Dhaka advise organic fertiliser instead.
+A garden also needs water in the dry months, and care every week. Plants that die in March give no shade in April. Chemical fertiliser washed off a roof goes into [the same drains and canals the city is trying to save](/blogs/dhaka-waterlogging-drains-not-rain/), which is why growers in Dhaka advise organic fertiliser instead.
 
 And tenants need protection. In many buildings the roof is shared, locked, or controlled by the owner. A policy that rewards only owners, while the people who water the plants are tenants, will grow fewer gardens than it promises.
 

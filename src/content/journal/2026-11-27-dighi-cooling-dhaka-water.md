@@ -1,15 +1,14 @@
 ---
 title: Can a Dighi Cool Dhaka? The Answer Is Smaller Than We Think
 subtitle: A pond alone cools little. Shade, size and clean water do the work.
-description: Dhaka has lost 61 percent of its waterbodies since 1980. Research
-  shows a small pond cools the air by only 0.2 to 0.6 degrees, but shade, size
-  and clean water change that.
+description: Dhaka has lost 61 percent of its waterbodies since 1980. A small pond cools the air by only 0.2 to 0.6 degrees. Shade, size and clean water do more.
 category: Healthy Cities
 tags: Blue Space, Dhaka Waterbodies, Urban Heat Island, Healthy Cities, Climate Adaptation
 keywords: dighi Dhaka, urban pond cooling, blue space Bangladesh, healthy cities
   Bangladesh, urban heat island, climate responsive design, waterbody
   restoration, Amitabh Chondro Roy
 date: 2026-11-27
+updated: 2026-12-31
 slug: dighi-cooling-dhaka-water
 image: /journal/media-generation-rooftop-garden-dhaka-dighi-0-b49dd415-3bda-47f7-8861-d2b9bb6962fa-optimized-1200-1.webp
 imageAlt: A restored dighi in Dhaka with shade trees, a walking path and people
@@ -40,7 +39,7 @@ A later parametric study by Syafii and colleagues in 2021 reached a similar conc
 
 ## The Trees Around the Water Do Most of the Work
 
-Here is the finding that changes the plan. In the same Dutch simulations, the best designs combined water with shade trees, fountains or water mist. The feeling of heat, measured as PET, could fall by as much as 7 degrees at 3 in the afternoon, but that difference came mainly from the shade of the trees, not from the water itself.
+Here is the finding that changes the plan. In the same Dutch simulations, the best designs combined water with shade trees, fountains or water mist. The feeling of heat, measured as PET, could fall by as much as 7 degrees at 3 in the afternoon, but that difference came mainly from [the shade of the trees](/blogs/street-trees-cooling-dhaka/), not from the water itself.
 
 So the rule is simple. Do not save a dighi and then pave its banks and cut its trees. Save the dighi with its trees, its walking path and its open sky. Water plus shade is the combination that cools people. Water alone is not.
 
@@ -58,7 +57,7 @@ That is why a fenced, dirty pond is a missed chance. The water is there. The ben
 
 ## What Dhaka Has Already Lost
 
-The loss is not only about heat. Waterbodies and wetlands hold rainwater. When they are filled, the rain has nowhere to go.
+The loss is not only about heat. Waterbodies and wetlands hold rainwater. When they are filled, the rain has nowhere to go. That is one reason [Dhaka floods without more rain](/blogs/dhaka-waterlogging-drains-not-rain/).
 
 Dialogue Earth reported that of the 56 canals that once flowed in Dhaka, only 12 remain. A 2012 study by the Centre for Environmental and Geographic Information Services found Dhaka had lost 75 percent of its perennial wetlands in four decades. The Change Initiative report puts the same story in numbers for 1980 to 2024: built up area grew sevenfold, tree cover fell from 21.6 percent to 11.6 percent, and waterbodies fell by 61 percent.
 

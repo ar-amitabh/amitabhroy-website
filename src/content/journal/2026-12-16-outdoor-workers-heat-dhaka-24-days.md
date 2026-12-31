@@ -1,11 +1,12 @@
 ---
 title: Heat Costs Dhaka's Outdoor Workers 24 Days a Year
 subtitle: Shade, water and rest are missing infrastructure, research shows.
-description: Dhaka outdoor workers miss 24 workdays a year to extreme heat and lose 8.5 percent of income, IIED research found. Why shade, water, rest and toilets are city infrastructure.
+description: Dhaka outdoor workers miss 24 workdays a year to extreme heat and lose 8.5 percent of income, IIED found. Why shade, water, rest and toilets matter.
 category: Healthy Cities
 keywords: outdoor workers heat Dhaka, heat stress Bangladesh, rickshaw pullers heat, Lancet Countdown 2025, occupational health Dhaka, climate adaptation Bangladesh, healthy cities
 tags: outdoor workers heat Dhaka, heat stress Bangladesh, rickshaw pullers heat, Lancet Countdown 2025, occupational health Dhaka, climate adaptation Bangladesh, healthy cities
 date: 2026-12-16
+updated: 2026-12-31
 slug: outdoor-workers-heat-dhaka-24-days
 image: /journal/outdoor-workers-heat-dhaka-optimized-1200.webp
 imageAlt: A rickshaw puller resting in tree shade and drinking water on a hot Dhaka street at midday, construction workers and city traffic behind him
@@ -57,11 +58,11 @@ There is one more finding that should change how we design housing. In the IIED 
 
 As Ritu Bharadwaj, IIED's director of climate resilience, put it: workers leave a hot worksite for a home with a tin roof, one fan and frequent power cuts, giving them no chance to recover. A body that cannot cool down at night starts the next day already in debt. Sleep loss, mistakes at work and rising stress are not separate problems. They are the same heat, following the worker home.
 
-This is why heat protection cannot stop at the factory gate or the construction fence. The cool roof, the ventilated room and the shaded street are part of the same system as the water point and the rest break. Our earlier look at street trees showed how much cooling a tree canopy can deliver at street level. For outdoor workers, that shade is not scenery. It is safety equipment.
+This is why heat protection cannot stop at the factory gate or the construction fence. The cool roof, the ventilated room and the shaded street are part of the same system as the water point and the rest break. Our [earlier look at street trees](/blogs/street-trees-cooling-dhaka/) showed how much cooling a tree canopy can deliver at street level. For outdoor workers, that shade is not scenery. It is safety equipment.
 
 ## Shade, Water, Rest and Toilets Are Infrastructure
 
-Cities already know how to build protection into public space. We build bus stops so passengers can wait. We build footpaths so people can walk. Heat protection asks for the same seriousness, in four ordinary pieces.
+Cities already know how to build protection into public space. We build bus stops so passengers can wait. We build [footpaths so people can walk](/blogs/walkable-streets-1100-steps-dhaka/). Heat protection asks for the same seriousness, in four ordinary pieces.
 
 First, shaded rest points where outdoor work actually happens: rickshaw stands, bus stops, markets, ferry points and construction sites. A bench, a roof or a tree, and space to sit without being moved on. The Dhaka survey found only 12 percent of rickshaw pullers had shade access at work. That number should embarrass a city that depends on their labour every day.
 

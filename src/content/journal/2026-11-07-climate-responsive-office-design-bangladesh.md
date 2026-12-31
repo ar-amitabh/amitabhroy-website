@@ -1,5 +1,6 @@
 ---
 title: "Why Office Buildings in Bangladesh Need More Than Air Conditioning"
+seoTitle: "Why Bangladesh Offices Need More Than Air Conditioning"
 subtitle: "Rethinking workplace comfort through climate-responsive architecture, passive cooling and human-centred design."
 description: "Explore climate-responsive office design in Bangladesh, from solar shading and natural ventilation to indoor air quality and employee wellbeing."
 category: "Climate-Responsive Architecture"

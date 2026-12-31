@@ -1,12 +1,13 @@
 ---
 title: "Can Workplace Design Influence Employee Wellbeing? Lessons from Rangpur"
-seoTitle: "Can Workplace Design Influence Employee Wellbeing? Lessons from Rangpur"
+seoTitle: "Workplace Design and Employee Wellbeing: Rangpur Lessons"
 subtitle: "What 30 IT professionals told me about their work environments, and how their responses shaped a human-centred workplace proposal for Rangpur Hi-Tech Park."
 description: "Can office design support employee wellbeing? Explore findings from a Rangpur Hi-Tech Park study and practical lessons for healthier workplaces in Bangladesh."
 category: "Human-Centred Architecture"
 tags: "Workplace Wellbeing, Biophilic Design, Rangpur Hi-Tech Park, Indoor Environmental Quality, Human-Centred Architecture"
 keywords: "workplace wellbeing architecture in Bangladesh, human-centred workplace design Bangladesh, employee wellbeing office design, Rangpur Hi-Tech Park thesis, biophilic workplace design Bangladesh, healthy office architecture, Workplace Design, Employee Wellbeing, Bangladesh Architecture, Rangpur Hi-Tech Park, Biophilic Design, Indoor Environmental Quality, Architectural Research, Amitabh Chondro Roy, Amitabh Roy"
 date: 2026-11-07
+updated: 2026-12-31
 order: 3
 slug: workplace-wellbeing-architecture-bangladesh-rangpur
 image: "/journal/workplace-wellbeing-architecture-bangladesh-rangpur.jpg"

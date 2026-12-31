@@ -6,6 +6,7 @@ category: Healthy Cities
 keywords: Dhaka waterlogging, Dhaka drainage, Dhaka canals khals, monsoon flooding Dhaka, RAJUK DAP, urban flooding Bangladesh, healthy cities
 tags: Dhaka waterlogging, Dhaka drainage, Dhaka canals khals, monsoon flooding Dhaka, RAJUK DAP, urban flooding Bangladesh, healthy cities
 date: 2026-12-18
+updated: 2026-12-31
 slug: dhaka-waterlogging-drains-not-rain
 image: /journal/dhaka-waterlogging-drains-optimized-1200.webp
 imageAlt: A rickshaw pulling through knee-deep monsoon water on a Dhaka street beside a clogged roadside drain and a narrow waste-choked canal, dense buildings behind
@@ -50,9 +51,9 @@ Reporting from the ground agrees. Dhaka's two city corporations spent about Tk 1
 
 ## The City Paved Its Own Sponge
 
-Drains are only half the system. The other half is storage: ponds, wetlands and floodplains that hold rain until rivers can take it. Dhaka has been paving that sponge for decades.
+Drains are only half the system. The other half is storage: ponds, wetlands and floodplains that hold rain until rivers can take it. Dhaka has been paving that sponge for decades. The loss is about more than water, because [a dighi with trees also cools the people around it](/blogs/dighi-cooling-dhaka-water/).
 
-The research puts Dhaka's ratio of impervious built-up area to remaining retention area at 9.88. Every square kilometre of pond and wetland now receives runoff from nearly ten square kilometres of roofs and roads. Chattogram's ratio is 0.64. Dhaka's pond density, 4.95 per square kilometre, is less than half the national district median of 12.13.
+The research puts Dhaka's ratio of impervious built-up area to remaining retention area at 9.88. Every square kilometre of pond and wetland now receives runoff from nearly ten square kilometres of roofs and roads. Those roofs could at least do more, as [Dhaka's rooftop gardens](/blogs/rooftop-garden-cooling-dhaka-home/) show. Chattogram's ratio is 0.64. Dhaka's pond density, 4.95 per square kilometre, is less than half the national district median of 12.13.
 
 The Detailed Area Plan tells the same story in official numbers: surface water bodies covered 20.57 percent of Dhaka's central area in 1995 and only 2.9 percent by 2023. RAJUK's DAP 2022-2035 sets aside 7.0 percent of its 1,528 square kilometres for water bodies and retention, plus 24.5 percent as flood-flow zones, and proposes 14 eco-parks and 55 water parks. Nearly three years on, planners say those parks remain largely stalled while flooding after even light rain grows worse.
 

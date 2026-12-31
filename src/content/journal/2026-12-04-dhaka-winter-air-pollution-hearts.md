@@ -1,11 +1,12 @@
 ---
 title: Dhaka's Winter Air Is Harming Our Hearts
 subtitle: One in six heart deaths in Dhaka links to PM2.5. Winter is worst.
-description: A 2025 Dhaka study links PM2.5 to 16% of heart deaths, nearly 29% in the cold months. What the research says, where the pollution comes from, and what can change it.
+description: A 2025 Dhaka study links PM2.5 to 16% of heart deaths, and nearly 29% in the cold months. Where the pollution comes from, and what can change it.
 category: Healthy Cities
 keywords: Dhaka air pollution, PM2.5 Bangladesh, winter smog Dhaka, cardiovascular health, healthy cities Bangladesh, air quality, climate responsive design
 tags: Dhaka air pollution, PM2.5 Bangladesh, winter smog Dhaka, cardiovascular health, healthy cities Bangladesh, air quality, climate responsive design
 date: 2026-12-04
+updated: 2026-12-31
 slug: dhaka-winter-air-pollution-hearts
 image: /journal/dhaka-winter-smog-optimized-1200.webp
 imageAlt: A Dhaka street on a hazy winter morning, rickshaws moving through smog under large trees
@@ -52,13 +53,13 @@ Bangladesh already has a plan. The National Air Quality Management Plan 2024 to 
 
 The measures in the plan follow the sources. Cleaner brick kiln technology. An end to open waste burning. Dust control at construction sites and mechanical sweeping of roads. Cleaner cooking in homes. Better public transport so fewer private cars crowd the same roads. And more monitoring, so people know which days are dangerous and can protect themselves.
 
-There are things that help at the scale of a street, too. The trees from our last post do not clean the air of PM2.5, and no honest writer should claim they do. But a shaded, walkable street means fewer short car trips, and fewer short car trips mean less exhaust at the place where people breathe it. Cooling, walking and clean air are the same project, not three separate ones.
+There are things that help at the scale of a street, too. [The street trees from our last post](/blogs/street-trees-cooling-dhaka/) do not clean the air of PM2.5, and no honest writer should claim they do. But a shaded, walkable street means fewer short car trips, and fewer short car trips mean less exhaust at the place where people breathe it. Cooling, walking and clean air are the same project, not three separate ones.
 
 On the worst days, the practical advice is simple. Check the air quality index before the day starts. Keep children and older people indoors when the air is at its worst. Wear a proper mask outside on bad days, not a cloth one. And do not burn waste or leaves in the neighbourhood, a habit that adds smoke exactly where children play.
 
 ## The Air Is a Design Problem
 
-Air pollution is usually talked about as an environment problem, or a health problem. For a city, it is also a design problem. The kilns around the city, the waste burned in the open, the dust from uncovered ground, the traffic that never moves, these are all decisions about how Dhaka is built and run. They can be decided differently.
+Air pollution is usually talked about as an environment problem, or a health problem. For a city, it is also a design problem. The kilns around the city, the waste burned in the open, the dust from uncovered ground, the traffic that never moves, these are all decisions about how Dhaka is built and run. They can be decided differently. So can [the windows that decide what people breathe at home](/blogs/window-ventilation-tb-dhaka-homes/) and [the noise around hospitals and schools](/blogs/dhaka-noise-silent-zones-heart/).
 
 December is the month the problem shows itself most clearly. The pale sun, the heavy throat, the cough that comes back every winter, these are not weather. They are measurements, and now we have the numbers for what they cost. One in six heart deaths in this city is linked to the air. That is a number worth designing against.
 

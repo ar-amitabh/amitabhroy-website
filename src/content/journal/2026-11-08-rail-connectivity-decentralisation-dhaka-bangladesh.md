@@ -2,11 +2,12 @@
 title: "Could Better Rail Connections Help Decentralise Dhaka?"
 seoTitle: "Could Better Rail Connections Help Decentralise Dhaka?"
 subtitle: "An architectural designer's view on the Bogura–Sirajganj rail link, affordable commuter passes and why regional cities need more than a faster train."
-description: "Could better rail links support the decentralisation of Dhaka? An architectural designer explores the Bogura–Sirajganj line, commuter passes, train design and stronger regional cities."
+description: "Could better rail links help decentralise Dhaka? An architectural designer on the Bogura–Sirajganj line, commuter passes and stronger regional cities."
 category: "Urban Planning and Mobility"
 tags: "Urban Decentralisation, Bogura-Sirajganj Rail, Public Transport, Regional Development, Rangpur Hi-Tech Park"
 keywords: "decentralisation of Dhaka, Bogura–Sirajganj railway line, Dhaka to Dinajpur train journey, monthly commuter pass Bangladesh, regional development in Bangladesh, Rangpur Hi-Tech Park connectivity, Amitabh Chondro Roy, Amitabh Roy"
 date: "2026-11-08"
+updated: 2026-12-31
 order: 4
 slug: "rail-connectivity-decentralisation-dhaka-bangladesh"
 image: "/journal/rail-connectivity-decentralisation-dhaka-bangladesh.jpg"

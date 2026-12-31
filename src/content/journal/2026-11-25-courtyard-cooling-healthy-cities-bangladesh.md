@@ -6,6 +6,7 @@ category: Healthy Cities
 tags: Courtyard Cooling, Healthy Cities, Passive Cooling, Biophilic Design, Urban Heat Island
 keywords: courtyard cooling Bangladesh, dome roof passive cooling, healthy cities Bangladesh, biophilic design Bangladesh, urban heat island Dhaka, uthan architecture, Amitabh Chondro Roy
 date: 2026-11-25
+updated: 2026-12-31
 slug: courtyard-cooling-healthy-cities-bangladesh
 image: /journal/media-generation-a-hopeful-photorealistic-wide-0-982fd729-7bf8-47ad-9176-17630aa2a9e0-optimized-1200.webp
 imageAlt: A green healthy city in Bangladesh with a courtyard house, rooftop
@@ -54,7 +55,7 @@ That tells us something practical. A courtyard helps, but only if the rest of th
 
 Dhaka is hot, dense and often flooded. Experts in Dhaka now urge rooftop and vertical gardening to reduce the urban heat island effect. The RAJUK Climate Resilient Green Action Plan and the Detailed Area Plan 2022 to 2035 point in the same direction. Canals are described as the veins of Dhaka. When they are filled or blocked, the city cannot breathe or drain.
 
-A dighi, a pond, is not only a water body. It cools the air around it, holds rainwater, and gives people a place to sit, walk and meet. A rooftop garden cools the roof below it. A shaded street makes walking and cycling possible, even in summer.
+A dighi, a pond, is not only a water body. It cools the air around it, holds rainwater, and gives people a place to sit, walk and meet. [A rooftop garden](/blogs/rooftop-garden-cooling-dhaka-home/) cools the roof below it. A shaded street makes walking and cycling possible, even in summer.
 
 These are not luxury ideas. They are low cost, local and proven in our climate.
 
@@ -62,7 +63,7 @@ These are not luxury ideas. They are low cost, local and proven in our climate.
 
 ## Five Practical Steps
 
-1. Keep the courtyard. In a house, keep an open uthan, even a small one. In an office, keep an open court or a shaded atrium. Let air move through it.
+1. Keep the courtyard. In a house, keep an open uthan, even a small one. In an office, keep an open court or a shaded atrium. Let air move through it. Moving air matters for health too, as [the link between windows and TB in Dhaka homes](/blogs/window-ventilation-tb-dhaka-homes/) shows.
 2. Choose the roof with care. A dome or a well ventilated roof can move more air than a flat roof. Avoid a high parapet that traps hot air.
 3. Shade the windows first. Use deep eaves, bamboo screens, jaali and planting. Shading is cheaper than cooling a room after the sun has heated it.
 4. Bring plants to every level. A tree in the courtyard, plants on the balcony, and a garden on the roof all help. Choose native plants that survive heat and rain.

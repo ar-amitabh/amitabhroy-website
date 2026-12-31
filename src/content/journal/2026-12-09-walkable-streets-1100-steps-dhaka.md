@@ -1,11 +1,12 @@
 ---
 title: Can a Walkable Street Add 1,100 Steps to Your Day?
 subtitle: A 2025 Nature study found walkable cities add 1,100 steps a day.
-description: Moving to a more walkable city added 1,100 daily steps in a 2025 Nature study of 2.1 million people. Dhaka already walks more than any other mode, but 44% of its roads have no footpath. What walkability means for Bangladesh.
+description: Moving to a more walkable city added 1,100 daily steps in a 2025 Nature study. Many Dhaka trips are made on foot, yet 44% of its roads have no footpath.
 category: Healthy Cities
 keywords: walkable streets Dhaka, walkability health, pedestrian safety Bangladesh, healthy cities, urban planning Dhaka, walking steps study, Nature 2025
 tags: walkable streets Dhaka, walkability health, pedestrian safety Bangladesh, healthy cities, urban planning Dhaka, walking steps study, Nature 2025
 date: 2026-12-09
+updated: 2026-12-31
 slug: walkable-streets-1100-steps-dhaka
 image: /journal/walkable-street-dhaka-optimized-1200.webp
 imageAlt: People walking on a wide shaded footpath in Dhaka, rickshaws passing on the road beside them
@@ -54,13 +55,13 @@ Walkability is not one thing. It is a small set of ordinary things, done togethe
 
 First, a continuous footpath. A footpath that ends after a hundred metres, or is blocked by a parked motorcycle, a tea stall, a transformer or a pile of steel rods, is not a footpath. It is an obstacle course that pushes people into traffic.
 
-Second, shade. In Dhaka's heat, shade decides whether a walk happens at all. On the Aurangajeb Road pedestrian lane, people gave their highest marks to one thing above the rest, the great canopy of trees that shades it. Ninety four percent named those trees.
+Second, shade. In Dhaka's heat, shade decides whether a walk happens at all. On the Aurangajeb Road pedestrian lane, people gave their highest marks to one thing above the rest, the great canopy of trees that shades it. Ninety four percent named those trees. Research on [how street trees cool Dhaka](/blogs/street-trees-cooling-dhaka/) explains why.
 
 Third, safe crossings. People are killed crossing where there is no signal, walking in the road because the footpath is taken, or stepping off a broken kerb in front of a bus. A crossing at street level, with a signal that gives pedestrians enough time, is cheaper than a foot overbridge and far more people use it.
 
 Fourth, destinations close by. Walkability needs something to walk to. A school, a market, a pharmacy and a park within a short walk turn walking from exercise into everyday life. That is why mixed use streets, where shops and homes share the same block, work better than streets of only houses or only offices.
 
-Fifth, safety for everyone. Footpaths are unsafe for women, with risks of harassment, and unusable for elderly people and people on wheelchairs. A street that works for a child, an old person and a wheelchair user works for everyone.
+Fifth, safety for everyone. Footpaths are unsafe for women, with risks of harassment that help explain [the safety tax women pay to travel](/blogs/dhaka-women-safety-tax-travel/), and unusable for elderly people and people on wheelchairs. A street that works for a child, an old person and a wheelchair user works for everyone.
 
 ## What Can Change in Dhaka
 

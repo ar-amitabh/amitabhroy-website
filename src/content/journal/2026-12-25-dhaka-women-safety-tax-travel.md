@@ -1,11 +1,12 @@
 ---
 title: Dhaka Women Pay a Safety Tax to Travel
 subtitle: Safety costs women about Tk 63 extra on a one-way trip.
-description: New December 2026 research puts a price on safety for women travelling in Dhaka, about Tk 63 extra per one-way trip, while DTCA surveys show the metro mainly serves better-off women and the bus still carries most women to work.
+description: A December 2026 survey of 279 women puts the price of feeling safe in Dhaka at about Tk 63 extra per one-way trip. The metro helps, but few can use it.
 category: Healthy Cities
 keywords: women transport Dhaka, safety premium Dhaka, Dhaka metro women, gender and transport Bangladesh, safe public transport, healthy cities Bangladesh, urban mobility
 tags: women transport Dhaka, safety premium Dhaka, Dhaka metro women, gender and transport Bangladesh, safe public transport, healthy cities Bangladesh, urban mobility
 date: 2026-12-25
+updated: 2026-12-31
 slug: dhaka-women-safety-tax-travel
 image: /journal/dhaka-women-safety-tax-optimized-1200.webp
 imageAlt: A woman in a teal sari waits at a well-lit Dhaka bus stop as a city bus approaches and an elevated metro train passes behind her
@@ -54,9 +55,9 @@ A household can afford a fare on paper while the woman inside it cannot claim Tk
 
 Three changes follow from this evidence, and none of them needs a new rail line first.
 
-First, make the bus safe, because that is where women already are. Enforce reserved seats, punish harassment visibly, train and monitor bus staff, and light the stops where women wait. Every taka of safety premium women pay to escape the bus is a measure of bus failure.
+First, make the bus safe, because that is where women already are. Enforce reserved seats, punish harassment visibly, train and monitor bus staff, and light the stops where women wait. Shade there would help everyone, including [the outdoor workers who lose the most to heat](/blogs/outdoor-workers-heat-dhaka-24-days/). Every taka of safety premium women pay to escape the bus is a measure of bus failure.
 
-Second, treat the walk as part of the transport system. Lit footpaths, safe crossings and clear sightlines around stations and bus stops decide whether the safety inside a train means anything at all, for the 87 percent who arrive on foot or by rickshaw.
+Second, treat the walk as part of the transport system. [Lit footpaths, safe crossings](/blogs/walkable-streets-1100-steps-dhaka/) and clear sightlines around stations and bus stops decide whether the safety inside a train means anything at all, for the 87 percent who arrive on foot or by rickshaw.
 
 Third, test a fare concession for women without an income of their own, as Delhi did with free bus travel for women in 2019, followed by Tamil Nadu, Karnataka and Punjab. Alam notes those schemes raised women's share of bus ridership and let some women travel and work who could not before. Crowding and harassment persisted, so a concession is not a cure. But it loosens the exact knot the Dhaka data expose.
 

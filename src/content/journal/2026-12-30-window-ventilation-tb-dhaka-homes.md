@@ -1,11 +1,12 @@
 ---
 title: A Window Can Help Fight TB in Dhaka Homes
 subtitle: Poor indoor air raises TB risk. Design can change that.
-description: Research links poor ventilation in Dhaka slum and kutcha homes to higher tuberculosis risk, while a 2025 Mirpur simulation shows low-cost design changes can cut indoor heat and improve air.
+description: Poor ventilation in Dhaka slum and kutcha homes is linked to higher TB risk. A 2025 Mirpur simulation shows low-cost design changes can cut indoor heat.
 category: Healthy Cities
 keywords: tuberculosis Bangladesh, ventilation Dhaka homes, healthy housing Bangladesh, indoor air quality, informal housing Dhaka, passive cooling, healthy cities
 tags: tuberculosis Bangladesh, ventilation Dhaka homes, healthy housing Bangladesh, indoor air quality, informal housing Dhaka, passive cooling, healthy cities
 date: 2026-12-30
+updated: 2026-12-31
 slug: window-ventilation-tb-dhaka-homes
 image: /journal/window-ventilation-tb-dhaka-optimized-1200.webp
 imageAlt: Morning sunlight streams through a large open window into a modest Dhaka home as fresh air moves a light curtain
@@ -25,7 +26,7 @@ A review published on 4 August 2025 in the journal Challenges looked at why TB h
 
 The review names poor ventilation and poor indoor air quality as one mechanism. Poor indoor air quality was associated with a 1.68-fold increase in contracting TB in a study it cites. Both kutcha houses and Dhaka slum dwellings show poor air quality and ventilation, with higher indoor pollutants than other housing.
 
-That is not only about germs. Cooking smoke, crowding, malnutrition and delayed care all matter. But air is the part architects and planners can directly change.
+That is not only about germs. Cooking smoke, crowding, malnutrition and delayed care all matter, and so does [Dhaka's winter air pollution](/blogs/dhaka-winter-air-pollution-hearts/) outside. But air is the part architects and planners can directly change.
 
 ## The Same Closed Room Is Also Too Hot
 
@@ -37,7 +38,7 @@ Read those two findings together. A window, a vent near the roof, a shaded openi
 
 ## What Healthy Ventilation Looks Like in Bangladesh
 
-First, every sleeping room needs two openings, not one. Air needs a way in and a way out. A high vent lets hot air escape. A low or mid-level window lets cooler air enter. Where a second wall is impossible, a roof vent or a ventilated ridge can help.
+First, every sleeping room needs two openings, not one. Air needs a way in and a way out. In a house, [a small courtyard](/blogs/courtyard-cooling-healthy-cities-bangladesh/) can give an inner room its second opening. A high vent lets hot air escape. A low or mid-level window lets cooler air enter. Where a second wall is impossible, a roof vent or a ventilated ridge can help.
 
 Second, cooking smoke needs its own exit. A chimney, hood or high kitchen vent protects the person cooking, who is often a woman, and keeps smoke out of the sleeping space.
 

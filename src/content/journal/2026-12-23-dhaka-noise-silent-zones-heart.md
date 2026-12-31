@@ -1,11 +1,12 @@
 ---
 title: Dhaka's Silent Zones Are 140 Times Too Loud
 subtitle: Hospitals and schools sit in noise far above the legal limit.
-description: Silent zones around hospitals and schools in Bangladeshi cities average 71.46 dBA against a 50 dBA limit, about 140 times the permitted acoustic energy. New research links the noise to heart risk.
+description: Silent zones around hospitals and schools in Bangladeshi cities average 71.46 dBA against a 50 dBA limit, about 140 times the permitted acoustic energy.
 category: Healthy Cities
 keywords: Dhaka noise pollution, silent zone Dhaka, traffic noise Bangladesh, hydraulic horn, noise and hypertension, healthy cities Bangladesh, urban health
 tags: Dhaka noise pollution, silent zone Dhaka, traffic noise Bangladesh, hydraulic horn, noise and hypertension, healthy cities Bangladesh, urban health
 date: 2026-12-23
+updated: 2026-12-31
 slug: dhaka-noise-silent-zones-heart
 image: /journal/dhaka-noise-silent-zones-optimized-1200.webp
 imageAlt: Buses, trucks and rickshaws crowd a Dhaka street in front of a hospital and school silent zone sign while children walk on the footpath
@@ -68,7 +69,7 @@ First, test noise where vehicles are already tested. Make an acoustic fitness ch
 
 Second, measure the silent zones continuously. Small decibel monitors at hospital and school perimeters, beside the existing air quality network, would create the detection probability that is missing today. What gets measured can be enforced. What is never measured stays a signboard.
 
-Third, design the quiet in. Heavy vehicle setbacks, barriers, planted buffers and building layouts that put wards and classrooms away from the road all use the same physics as that Sylhet measurement. Architects cannot silence a city, but a hospital that turns its quiet rooms inward and its buffer outward starts with an advantage no sign can give.
+Third, design the quiet in. Heavy vehicle setbacks, barriers, planted buffers and building layouts that put wards and classrooms away from the road all use the same physics as that Sylhet measurement. Architects cannot silence a city, but a hospital that turns its quiet rooms inward and its buffer outward starts with an advantage no sign can give. On the street side, [walkable streets](/blogs/walkable-streets-1100-steps-dhaka/) can replace some of the short trips that bring the horns.
 
 Fourth, treat the health side. Free blood pressure screening and reliable medicine refills in ward clinics would catch the hypertension that noise and city stress help create, especially among men aged 35 to 69.
 
@@ -76,7 +77,7 @@ There is an early sign of movement. Dhaka Metropolitan Police announced a specia
 
 ## The Honest Limit
 
-Noise is not the only reason city hearts are under strain. Air pollution, tobacco, diet, inactivity and untreated hypertension all carry large shares, and the noise figures here are estimates built on international risk relationships, not a Bangladeshi dose-response study. Nobody should read 14.3 percent as an exact count.
+Noise is not the only reason city hearts are under strain. [Air pollution](/blogs/dhaka-winter-air-pollution-hearts/), tobacco, diet, inactivity and untreated hypertension all carry large shares, and the noise figures here are estimates built on international risk relationships, not a Bangladeshi dose-response study. Nobody should read 14.3 percent as an exact count.
 
 But the core finding needs no estimate at all. Fifteen official measurements. Fifteen breaches. The quietest places in law, around hospitals and schools, carrying about 140 times the permitted acoustic energy.
 
