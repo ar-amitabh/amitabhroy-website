@@ -382,6 +382,14 @@ const caseStudies = [
       'Aerial view of the 500-bed medical college and hospital proposal: brick and concrete blocks around a circular water court crossed by a bridge',
     overview:
       'A 500-bed medical college and hospital proposal in Manikganj, organised around courtyards instead of corridors, with cross-ventilated wards, daylight-oriented rooms and passive thermal design.',
+    figures: [
+      ['/work/500-bed-hospital-design/ground-floor-plan-1536.webp', 'Ground floor plan around the water courtyard'],
+      ['/work/500-bed-hospital-design/second-floor-plan-1536.webp', 'Second floor plan: intensive care, delivery and wards'],
+      ['/work/500-bed-hospital-design/section-1536.webp', 'Section A–A′'],
+      ['/work/500-bed-hospital-design/physical-model-1536.webp', 'Physical study model'],
+      ['/work/500-bed-hospital-design/waiting-corridor-1536.webp', 'Waiting corridor facing planting: design intent. Illustrative, AI-assisted visualisation.'],
+      ['/work/500-bed-hospital-design/ward-1536.webp', 'Ward with a green outlook: design intent. Illustrative, AI-assisted visualisation.'],
+    ],
   },
   {
     slug: 'sundar-bari-climate-housing',
@@ -396,6 +404,12 @@ const caseStudies = [
       'View from a bamboo-framed space over the Sundar Bari homestead, with cattle shelter, pond and planting',
     overview:
       'A competition entry for a courtyard house on the coast of the Bay of Bengal, organised as three yards: a planted front, a shaded central courtyard and a permeable back.',
+    figures: [
+      ['/work/sundar-bari-climate-housing/aerial-1536.webp', 'The courtyard house and its yards from above'],
+      ['/work/sundar-bari-climate-housing/courtyard-1536.webp', 'Courtyard: the home of daily activities, open to the sky'],
+      ['/work/sundar-bari-climate-housing/garden-pond-1536.webp', 'Garden and pond beside the house'],
+      ['/work/sundar-bari-climate-housing/competition-sheet-1536.webp', 'SEARCH competition presentation sheet (group entry, 2020)'],
+    ],
   },
   {
     slug: 'renewal-of-public-realm-dinajpur',
@@ -409,6 +423,14 @@ const caseStudies = [
       'Dinajpur urban study board: land-use map, land-use charts and proposed interventions plan',
     overview:
       'A studio proposal for the historic core of Dinajpur: heritage-first zoning, pedestrian circulation and active streets, plazas and riverfront.',
+    figures: [
+      ['/work/renewal-of-public-realm-dinajpur/master-plan-13-moves-1536.webp', 'Proposed master plan with the 13 design moves numbered (2018 studio proposal)'],
+      ['/work/renewal-of-public-realm-dinajpur/existing-land-use-2017-1536.webp', 'Existing land use, 2017 (from the RS map and field survey)'],
+      ['/work/renewal-of-public-realm-dinajpur/detail-plans-1536.webp', 'Detail studies: community housing, Chawk Bazar, parking and the canal side'],
+      ['/work/renewal-of-public-realm-dinajpur/physical-model-1536.webp', 'Physical model of the study area'],
+      ['/work/renewal-of-public-realm-dinajpur/canal-walkway-1536.webp', 'Canal-side walkway and vendor space, conceptual view. Illustrative, AI-assisted visualisation.'],
+      ['/work/renewal-of-public-realm-dinajpur/playground-1536.webp', 'Community playground on leftover ground, conceptual view. Illustrative, AI-assisted visualisation.'],
+    ],
   },
   {
     slug: 'hstu-residential-complex',
@@ -422,6 +444,35 @@ const caseStudies = [
       'Aerial view of the HSTU residential complex: branching apartment clusters around a playing field, with planting, a pond and perimeter roads',
     overview:
       'A courtyard housing proposal for the employees of HSTU, Dinajpur: four home types of 1,200 to 2,200 sq ft, each arranged around a double-height courtyard.',
+    figures: [
+      ['/work/hstu-residential-complex/physical-model-1536.webp', 'Physical model of the complex'],
+      ['/work/hstu-residential-complex/site-section-1536.webp', 'Section with micro-courtyards and terraces'],
+      ['/work/hstu-residential-complex/floor-1700-1536.webp', 'Typical residential floor: units of about 1,700 sq ft'],
+      ['/work/hstu-residential-complex/unit-1200-1536.webp', '1,200 sq ft home, illustrative view'],
+      ['/work/hstu-residential-complex/unit-1400-1536.webp', '1,400 sq ft home, illustrative view'],
+      ['/work/hstu-residential-complex/unit-1700-1536.webp', '1,700 sq ft home, illustrative view'],
+      ['/work/hstu-residential-complex/unit-2200-1536.webp', '2,200 sq ft home, illustrative view'],
+    ],
+  },
+  {
+    slug: 'internship-construction-drawings',
+    title: 'Internship: Construction Drawings, Sthapotik',
+    year: '2019',
+    location: 'Dhaka, Bangladesh',
+    categories: ['Architecture'],
+    tags: ['Construction Drawings', 'Detailing', 'Internship'],
+    image: '/internship-construction-drawings.webp',
+    imageAlt:
+      'Ground floor and first floor construction drawings with grid lines and door and window tags',
+    seoTitle: 'Construction Drawings: Sthapotik Internship',
+    seoDescription: 'Working drawings from a 2019 internship at Sthapotik, Dhaka: floor plans with door and window tags and a full window detail.',
+    overview:
+      'Construction drawings for one institutional building, from a seven-week curricular internship at Sthapotik in Dhaka: working plans with every door and window tagged, and the details behind the tags.',
+    figures: [
+      ['/work/internship-construction-drawings/ground-floor-working-plan-1536.webp', 'Ground floor working plan with door and window tags'],
+      ['/work/internship-construction-drawings/first-floor-working-plan-1536.webp', 'First floor working plan'],
+      ['/work/internship-construction-drawings/window-ss-2-detail-1536.webp', 'Window SS-2: plan, elevation, section A-A and grille detail'],
+    ],
   },
   {
     slug: 'skf-commercial-office-visualization',
