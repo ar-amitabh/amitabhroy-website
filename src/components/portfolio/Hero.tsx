@@ -36,7 +36,7 @@ export default function Hero() {
           transition={{ duration: 0.8, delay: 0.5, ease: 'easeOut' }}
           className="text-lg sm:text-xl text-white mb-4 max-w-2xl mx-auto drop-shadow-lg"
         >
-          Architect | Urban Planning &amp; Sustainable Design
+          Architectural Designer | Urban Planning &amp; Sustainable Design
         </motion.p>
         <motion.p
           initial={{ y: 30, opacity: 0 }}
