@@ -13,7 +13,7 @@ export default function PrivacyPage() {
           <p className="type-label mb-3">Last updated · 2 December 2026</p>
           <h1 className="type-h1 mb-4">Privacy Policy</h1>
           <p className="type-body-lg text-graphite-soft mb-10 max-w-[62ch]">
-            This is the personal website of Amitabh Chondro Roy, an architect and urban-planning
+            This is the personal website of Amitabh Chondro Roy, an architectural designer and urban-planning
             researcher based in Bogra, Bangladesh. This page explains what information this site
             collects, and what it does not.
           </p>

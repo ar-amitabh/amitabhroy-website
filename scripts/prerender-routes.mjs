@@ -165,7 +165,7 @@ function buildBreadcrumbSchema(routePath, routeTitle) {
 function buildRouteHtml(template, route) {
   const fullTitle =
     route.title === 'Home'
-      ? 'Amitabh Chondro Roy | Architect & Urban Planning Researcher, Bangladesh'
+      ? 'Amitabh Chondro Roy | Architectural Designer & Urban Planning Researcher, Bangladesh'
       : route.title.includes(SITE_NAME)
         ? route.title
         : `${route.title} | ${SITE_NAME}`;
@@ -404,7 +404,7 @@ const routes = [
     outFile: 'index.html',
     title: 'Home',
     description:
-      'Amitabh Chondro Roy is an architect and urban planning researcher in Bangladesh focused on human-centred, climate-responsive design and healthy cities.',
+      'Amitabh Chondro Roy is an architectural designer and urban planning researcher in Bangladesh focused on human-centred, climate-responsive design and healthy cities.',
     image: '/og-image.jpg',
     type: 'profile',
     noscriptHtml: `<h1>Amitabh Chondro Roy</h1><p>Architecture, urban planning and sustainable design in Bangladesh.</p><p>Human-centred, climate-responsive and sustainable design, informed by architecture, urban planning and empirical workplace research.</p>`,
@@ -420,11 +420,11 @@ const routes = [
   {
     path: '/about',
     outFile: 'about/index.html',
-    title: 'About Amitabh Chondro Roy | Architect & Urban Planning Researcher',
+    title: 'About Amitabh Chondro Roy | Architectural Designer & Urban Planning Researcher',
     description:
-      'About Amitabh Chondro Roy, B.Arch (HSTU) and IAB AR-260 architect researching healthy cities, climate-responsive architecture, and urban planning in Bangladesh.',
+      'About Amitabh Chondro Roy, B.Arch (HSTU) architectural designer researching healthy cities, climate-responsive architecture, and urban planning in Bangladesh.',
     image: '/amitabh-chondro-roy-architect-portrait.jpg',
-    noscriptHtml: `<h1>About Amitabh Chondro Roy (Amitabh Roy)</h1><p>Designing with evidence, climate, and human wellbeing in view. Architect (IAB Associate Member AR-260) and urban-planning researcher based in Bangladesh.</p>`,
+    noscriptHtml: `<h1>About Amitabh Chondro Roy (Amitabh Roy)</h1><p>Designing with evidence, climate, and human wellbeing in view. Architectural designer and urban-planning researcher based in Bangladesh.</p>`,
   },
   {
     path: '/work',

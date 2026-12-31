@@ -94,4 +94,4 @@ Jiang et al., Proceedings of the National Academy of Sciences (2025), "Prioritiz
 Change Initiative, 2025, reported by The Daily Star, 27 July 2025, Dhaka tree cover 21.6 percent in 1980 to 11.6 percent in 2024, built up area sevenfold, land surface temperature up 3 to 5 degrees, 56.5 square kilometres of trees recommended.
 World Bank, "An Unsustainable Life: The Impact of Heat on Health and the Economy of Bangladesh", reported by The Business Standard, Dhaka warmed 1.4 degrees Celsius over four decades, heat index up 2.9 degrees, healthy vegetation 17 percent in 1989 to 2 percent in 2020, heat stress 7.7 percent higher in 2023 than in 1980.
 
-Written by Amitabh Chondro Roy, Architect and Urban Planning Researcher. Read more: amitabhroy.bd. Green Health Urbana by Amitabh Chondro Roy.
+Written by Amitabh Chondro Roy, Architectural Designer and Urban Planning Researcher. Read more: amitabhroy.bd. Green Health Urbana by Amitabh Chondro Roy.

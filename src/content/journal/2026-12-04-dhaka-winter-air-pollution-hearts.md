@@ -89,6 +89,6 @@ Department of Environment, National Air Quality Management Action Plan, reported
 
 ---
 
-Written by Amitabh Chondro Roy, Architect and Urban Planning Researcher
+Written by Amitabh Chondro Roy, Architectural Designer and Urban Planning Researcher
 Read more: amitabhroy.bd
 Green Health Urbana by Amitabh Chondro Roy

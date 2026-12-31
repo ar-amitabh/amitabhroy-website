@@ -105,7 +105,7 @@ In my thesis survey of 30 employees, 80 percent reported eye strain, 86.7 percen
 
 ---
 
-Written by **Amitabh Chondro Roy**, Architect and Urban Planning Researcher ([About &amp; CV](/about) · [Research](/research))
+Written by **Amitabh Chondro Roy**, Architectural Designer and Urban Planning Researcher ([About &amp; CV](/about) · [Research](/research))
 
 Read more: [amitabhroy.bd](https://amitabhroy.bd/)
 

@@ -4,7 +4,7 @@ import { motion, useReducedMotion, useScroll, useTransform, type Variants } from
 import { ArrowDown, ArrowRight, Download } from 'lucide-react';
 
 const NAME_TEXT = 'Amitabh Chondro Roy';
-const TITLE_TEXT = 'ARCHITECT & URBAN PLANNING RESEARCHER';
+const TITLE_TEXT = 'ARCHITECTURAL DESIGNER & URBAN PLANNING RESEARCHER';
 const SUBTITLE_TEXT =
   'Human-centred, climate-responsive and sustainable design, informed by architecture, urban planning and research.';
 

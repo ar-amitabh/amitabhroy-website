@@ -1,8 +1,8 @@
 ---
 title: "Could Better Rail Connections Help Decentralise Dhaka?"
 seoTitle: "Could Better Rail Connections Help Decentralise Dhaka?"
-subtitle: "An architect's view on the Bogura–Sirajganj rail link, affordable commuter passes and why regional cities need more than a faster train."
-description: "Could better rail links support the decentralisation of Dhaka? An architect explores the Bogura–Sirajganj line, commuter passes, train design and stronger regional cities."
+subtitle: "An architectural designer's view on the Bogura–Sirajganj rail link, affordable commuter passes and why regional cities need more than a faster train."
+description: "Could better rail links support the decentralisation of Dhaka? An architectural designer explores the Bogura–Sirajganj line, commuter passes, train design and stronger regional cities."
 category: "Urban Planning and Mobility"
 tags: "Urban Decentralisation, Bogura-Sirajganj Rail, Public Transport, Regional Development, Rangpur Hi-Tech Park"
 keywords: "decentralisation of Dhaka, Bogura–Sirajganj railway line, Dhaka to Dinajpur train journey, monthly commuter pass Bangladesh, regional development in Bangladesh, Rangpur Hi-Tech Park connectivity, Amitabh Chondro Roy, Amitabh Roy"
@@ -90,7 +90,7 @@ The proposed Bogura–Sirajganj connection is an important opportunity to improv
 
 The wider idea is worth pursuing: reliable rail services, affordable passes for regular travellers, employer support, comfortable commuter coaches and regional cities with the services and jobs people need. These elements must be planned together.
 
-As an architect, my interest is in what happens after the train arrives. Can someone build a career in Rangpur? Can a company operate there without depending on daily visits from Dhaka? Can a young professional stay close to family while still accessing national opportunities?
+As an architectural designer, my interest is in what happens after the train arrives. Can someone build a career in Rangpur? Can a company operate there without depending on daily visits from Dhaka? Can a young professional stay close to family while still accessing national opportunities?
 
 If better rail links help make those choices realistic, they will do more than shorten a journey. They will give Bangladesh more than one centre of opportunity.
 
@@ -120,4 +120,4 @@ It is a commuter train designed to make longer journeys more comfortable and use
 
 ---
 
-*About the author:* **Amitabh Chondro Roy** is an architect and graduate of the Department of Architecture at Hajee Mohammad Danesh Science and Technology University (HSTU). His interests include urban planning, climate-responsive architecture, regional development and human-centred design.
+*About the author:* **Amitabh Chondro Roy** is an architectural designer and graduate of the Department of Architecture at Hajee Mohammad Danesh Science and Technology University (HSTU). His interests include urban planning, climate-responsive architecture, regional development and human-centred design.

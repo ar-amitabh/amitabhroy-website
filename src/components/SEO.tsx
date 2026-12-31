@@ -66,7 +66,7 @@ export default function SEO({
           image: imageUrl,
           jobTitle: ['Architectural Designer', 'Urban Planning Researcher'],
           description:
-            'Amitabh Chondro Roy (Amitabh Roy) is an architect and urban-planning researcher focused on human-centred design, climate-responsive architecture, environmental analysis, and sustainable urban development.',
+            'Amitabh Chondro Roy (Amitabh Roy) is an architectural designer and urban-planning researcher focused on human-centred design, climate-responsive architecture, environmental analysis, and sustainable urban development.',
           alumniOf: {
             '@type': 'CollegeOrUniversity',
             name: 'Hajee Mohammad Danesh Science and Technology University',
@@ -152,7 +152,7 @@ export default function SEO({
         name="keywords"
         content={
           keywords ??
-          'Amitabh Chondro Roy, Amitabh Roy, Ar. Amitabh Roy, architect, urban planning, sustainable design, climate-responsive architecture, Bangladesh'
+          'Amitabh Chondro Roy, Amitabh Roy, Ar. Amitabh Roy, architectural designer, urban planning, sustainable design, climate-responsive architecture, Bangladesh'
         }
       />
       <meta name="author" content={siteName} />

@@ -90,6 +90,6 @@ The Financial Express, 29 October 2026, "Rooftop gardening by city-dwellers grow
 
 ---
 
-Written by Amitabh Chondro Roy, Architect and Urban Planning Researcher
+Written by Amitabh Chondro Roy, Architectural Designer and Urban Planning Researcher
 Read more: amitabhroy.bd
 Green Health Urbana by Amitabh Chondro Roy

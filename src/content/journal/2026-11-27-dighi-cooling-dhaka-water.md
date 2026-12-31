@@ -110,7 +110,7 @@ Clean water, a good view, calm sound, easy access and a place to walk and sit. L
 
 ---
 
-Written by **Amitabh Chondro Roy**, Architect and Urban Planning Researcher ([About &amp; CV](/about) · [Research](/research))
+Written by **Amitabh Chondro Roy**, Architectural Designer and Urban Planning Researcher ([About &amp; CV](/about) · [Research](/research))
 
 Read more: [amitabhroy.bd](https://amitabhroy.bd/)
 

@@ -36,7 +36,7 @@ export default function HomePage() {
     <div className="bg-paper text-graphite">
       <SEO
         title="Home"
-        description="Amitabh Chondro Roy is an architect and urban planning researcher in Bangladesh focused on human-centred, climate-responsive design and healthy cities."
+        description="Amitabh Chondro Roy is an architectural designer and urban planning researcher in Bangladesh focused on human-centred, climate-responsive design and healthy cities."
         path="/"
         profilePage
       />
@@ -178,7 +178,7 @@ export default function HomePage() {
               <div className="fx-rise mx-auto max-w-sm overflow-hidden border border-stone bg-paper lg:mx-0">
                 <img
                   src="/amitabh-chondro-roy-architect-portrait.jpg"
-                  alt="Portrait of Amitabh Chondro Roy, architect and urban planning researcher"
+                  alt="Portrait of Amitabh Chondro Roy, architectural designer and urban planning researcher"
                   width={847}
                   height={1024}
                   loading="lazy"
@@ -193,7 +193,7 @@ export default function HomePage() {
                 </h2>
               </div>
               <p className="type-body-lg mt-6 max-w-[62ch] text-graphite">
-                I am an architect and urban-planning researcher in Bangladesh exploring how daylight,
+                I am an architectural designer and urban-planning researcher in Bangladesh exploring how daylight,
                 natural ventilation, courtyards and biophilic design improve human wellbeing. A B.Arch
                 graduate of HSTU and a 2026 Open Doors Diploma of High Achievement recipient in
                 Urbanism, I work across architectural practice, environmental analysis and

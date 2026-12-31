@@ -18,7 +18,7 @@ A person can spend eight or nine hours at a desk without giving much thought to 
 
 But what happens when the discomfort is built into the space itself? A desk may be too far from a window. The room may have little fresh air. Sunlight may fall directly across a computer screen. There may be nowhere quiet to concentrate or somewhere comfortable to take a short break.
 
-As an architect, I have become interested in how these everyday conditions affect the way people experience a workplace—and what **workplace wellbeing architecture in Bangladesh** looks like when it starts with the building user. The question became especially important during my Bachelor of Architecture thesis at Hajee Mohammad Danesh Science and Technology University. My [research focused on a proposed human-centred work environment for Rangpur Hi-Tech Park](/research).
+As an architectural designer, I have become interested in how these everyday conditions affect the way people experience a workplace—and what **workplace wellbeing architecture in Bangladesh** looks like when it starts with the building user. The question became especially important during my Bachelor of Architecture thesis at Hajee Mohammad Danesh Science and Technology University. My [research focused on a proposed human-centred work environment for Rangpur Hi-Tech Park](/research).
 
 I wanted to understand what employees actually noticed about their offices before deciding what the building should provide. I began with a small survey of IT and IT-enabled services professionals. Their answers helped me look at workplace design from a different point of view: the view of the person who has to use the building every day.
 
@@ -175,4 +175,4 @@ The full thesis and anonymised research materials—including the dataset, quest
 
 **About the author**
 
-[Amitabh Chondro Roy](/about) is an architect and graduate of the Department of Architecture at Hajee Mohammad Danesh Science and Technology University. His interests include human-centred design, climate-responsive architecture, workplace wellbeing and the relationship between the built environment and everyday life.
+[Amitabh Chondro Roy](/about) is an architectural designer and graduate of the Department of Architecture at Hajee Mohammad Danesh Science and Technology University. His interests include human-centred design, climate-responsive architecture, workplace wellbeing and the relationship between the built environment and everyday life.

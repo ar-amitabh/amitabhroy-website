@@ -37,7 +37,7 @@ export default function About() {
             <figure className="overflow-hidden border border-stone bg-paper-raised">
               <img
                 src="/amitabh-chondro-roy-architect-portrait.jpg"
-                alt="Amitabh Chondro Roy — Architect and Urban Planning Researcher specialising in healthy cities, climate-responsive architecture, and urban planning in Bangladesh"
+                alt="Amitabh Chondro Roy — Architectural Designer and Urban Planning Researcher specialising in healthy cities, climate-responsive architecture, and urban planning in Bangladesh"
                 width={847}
                 height={1024}
                 fetchPriority="high"
@@ -53,7 +53,7 @@ export default function About() {
           <div className="lg:col-span-7">
             <div className="max-w-[65ch] space-y-5 text-lg leading-[1.65] text-graphite">
               <p>
-                I am <strong>Amitabh Chondro Roy</strong>, an architect and urban-planning
+                I am <strong>Amitabh Chondro Roy</strong>, an architectural designer and urban-planning
                 researcher working on healthy cities, climate-responsive architecture, urban
                 planning, and human-centred design in Bangladesh.
               </p>
