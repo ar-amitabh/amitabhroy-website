@@ -36,7 +36,7 @@ export default function SEO({
   const siteName = 'Amitabh Chondro Roy';
   const fullTitle =
     title === 'Home'
-      ? 'Amitabh Chondro Roy | Architect & Urban Planning Researcher, Bangladesh'
+      ? 'Amitabh Chondro Roy | Architectural Designer & Urban Planning Researcher, Bangladesh'
       : title.includes(siteName)
         ? title
         : `${title} | ${siteName}`;
@@ -47,7 +47,7 @@ export default function SEO({
   const fullUrl = `${siteUrl}${canonicalPath}`;
   const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
   const resolvedImageAlt =
-    imageAlt || 'Amitabh Chondro Roy — Architect and Urban Planning Professional';
+    imageAlt || 'Amitabh Chondro Roy — Architectural Designer and Urban Planning Researcher';
 
   const profileStructuredData = profilePage
     ? {
@@ -64,7 +64,7 @@ export default function SEO({
           familyName: 'Roy',
           url: siteUrl,
           image: imageUrl,
-          jobTitle: ['Architect', 'Urban Planning Professional'],
+          jobTitle: ['Architectural Designer', 'Urban Planning Researcher'],
           description:
             'Amitabh Chondro Roy (Amitabh Roy) is an architect and urban-planning researcher focused on human-centred design, climate-responsive architecture, environmental analysis, and sustainable urban development.',
           alumniOf: {
