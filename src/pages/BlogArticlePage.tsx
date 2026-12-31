@@ -171,7 +171,7 @@ export default function BlogArticlePage() {
           <div className="mt-6 flex flex-wrap items-center gap-2.5 border-y border-stone py-4 type-caption text-graphite-soft">
             <span className="font-medium text-graphite">By Amitabh Chondro Roy</span>
             <span aria-hidden="true">·</span>
-            <span>Architect &amp; Urban Planning Researcher</span>
+            <span>Architectural Designer &amp; Urban Planning Researcher</span>
             <span aria-hidden="true">·</span>
             <span className="inline-flex items-center gap-1.5 font-mono text-xs text-forest-deep">
               <Clock size={14} />
