@@ -1,0 +1,13 @@
+# This folder holds only the CV file. The CV page itself is part of /about/.
+# An older version of the site left its own page and rules in this folder on
+# the server, so /cv/ kept showing that page. These two files replace them.
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteRule ^(index\.html)?$ https://amitabhroy.bd/about/#cv [NE,R=301,L]
+
+    # One address for the file: https, no www (rules in the parent folder do
+    # not run here).
+    RewriteCond %{HTTPS} !=on [OR]
+    RewriteCond %{HTTP_HOST} !^amitabhroy\.bd$ [NC]
+    RewriteRule ^ https://amitabhroy.bd%{REQUEST_URI} [L,R=301,NE]
+</IfModule>

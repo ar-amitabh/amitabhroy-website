@@ -162,7 +162,8 @@ Options -Indexes -MultiViews
     ExpiresByType image/png                "access plus 1 year"
     ExpiresByType image/webp               "access plus 1 year"
     ExpiresByType image/svg+xml            "access plus 1 year"
-    ExpiresByType application/pdf          "access plus 1 month"
+    # Short, so a new CV and its headers reach visitors and Google the same day
+    ExpiresByType application/pdf          "access plus 1 hour"
     ExpiresByType application/javascript   "access plus 1 year"
     ExpiresByType text/css                 "access plus 1 year"
     ExpiresByType application/manifest+json "access plus 1 week"
