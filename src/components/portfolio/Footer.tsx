@@ -49,7 +49,7 @@ export default function Footer() {
             </p>
             <p className="mt-2 max-w-lg font-sans text-sm leading-relaxed text-[#C7C4BD]/85">
               Human-centred, climate-responsive and sustainable design, informed by architecture,
-              urban planning and research. Based in Bogra, Bangladesh.
+              urban planning and research.
             </p>
             <div className="mt-6 flex flex-wrap items-center gap-4">
               <a
