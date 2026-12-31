@@ -1,5 +1,9 @@
 import { z } from 'zod';
 
+// The Content-Security-Policy forbids eval. Without this, zod tests for it on
+// load and the browser logs a policy violation on every page.
+z.config({ jitless: true });
+
 export const PURPOSE_OPTIONS = [
   'Admissions or academic',
   'Job opportunity',

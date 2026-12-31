@@ -1,5 +1,5 @@
 import { parseFrontmatter } from '../lib/frontmatter';
-import { markdownToPlainText } from '../lib/markdown';
+import { markdownToPlainText, withoutRepeatedTitle } from '../lib/markdown';
 
 export interface JournalPost {
   slug: string;
@@ -83,7 +83,7 @@ function toPost(path: string, raw: string): (JournalPost & { order: number }) | 
     updated: data.updated && data.updated.trim() > date ? data.updated.trim() : '',
     image: data.image?.trim() ?? '',
     imageAlt: data.imagealt?.trim() || title,
-    content: body.trim(),
+    content: withoutRepeatedTitle(body, title).trim(),
     readingMinutes: readingMinutes(body),
     order: Number(data.order) || 0,
   };
@@ -104,26 +104,28 @@ export function getJournalPost(slug: string): JournalPost | undefined {
   return postsBySlug.get(slug);
 }
 
+/**
+ * Closest posts by category and tags, plus the post published just before this
+ * one (the oldest wraps round to the newest), so every post is linked from at
+ * least one other. scripts/lib/journal.mjs picks the same posts.
+ */
 export function getRelatedPosts(currentSlug: string, limit = 3): JournalPost[] {
-  const current = postsBySlug.get(currentSlug);
-  const candidates = posts.filter((p) => p.slug !== currentSlug);
-  if (!current) return candidates.slice(0, limit);
+  const index = posts.findIndex((post) => post.slug === currentSlug);
+  if (index === -1) return posts.slice(0, limit);
 
+  const current = posts[index];
+  const neighbour = posts[(index + 1) % posts.length];
   const currentTags = new Set(current.tags.map((t) => t.toLowerCase()));
-  return [...candidates]
-    .sort((a, b) => {
-      const score = (post: JournalPost) => {
-        let s = post.category === current.category ? 3 : 0;
-        for (const t of post.tags) {
-          if (currentTags.has(t.toLowerCase())) s += 1;
-        }
-        return s;
-      };
-      const diff = score(b) - score(a);
-      if (diff !== 0) return diff;
-      return new Date(b.date).getTime() - new Date(a.date).getTime();
-    })
-    .slice(0, limit);
+  const score = (post: JournalPost) =>
+    (post.category === current.category ? 3 : 0) +
+    post.tags.filter((t) => currentTags.has(t.toLowerCase())).length;
+
+  // `posts` is newest first and sort() is stable, so ties stay newest first.
+  const closest = posts
+    .filter((post) => post !== current && post !== neighbour)
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, limit - 1);
+  return neighbour === current ? closest : [...closest, neighbour];
 }
 
 export interface FaqItem {

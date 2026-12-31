@@ -4,7 +4,7 @@ const ALLOWED_TAGS = new Set([
   'TABLE', 'THEAD', 'TBODY', 'TR', 'TH', 'TD'
 ]);
 
-const ALLOWED_ATTRIBUTES = new Set(['alt', 'class', 'height', 'href', 'rel', 'src', 'target', 'width']);
+const ALLOWED_ATTRIBUTES = new Set(['alt', 'class', 'height', 'href', 'loading', 'rel', 'src', 'target', 'width']);
 const SAFE_PROTOCOLS = new Set(['http:', 'https:', 'mailto:']);
 
 function isSafeUrl(value: string, allowMailto = false): boolean {

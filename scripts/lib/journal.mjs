@@ -71,11 +71,35 @@ export async function loadJournalPosts() {
       image: data.image || '/og-image.jpg',
       imageAlt: data.imagealt || data.title || '',
       wordCount: body.split(/\s+/).filter(Boolean).length,
-      body,
+      body: withoutRepeatedTitle(body, data.title || slug),
     });
   }
 
   return posts.sort(
     (a, b) => new Date(b.date).getTime() - new Date(a.date).getTime() || b.order - a.order,
   );
+}
+
+/** Mirrors getRelatedPosts() in src/data/journal.ts. */
+export function relatedPosts(posts, current, limit = 3) {
+  const index = posts.indexOf(current);
+  const neighbour = posts[(index + 1) % posts.length];
+  const tags = new Set(current.tags.map((t) => t.toLowerCase()));
+  const score = (post) =>
+    (post.category === current.category ? 3 : 0) +
+    post.tags.filter((t) => tags.has(t.toLowerCase())).length;
+  const closest = posts
+    .filter((post) => post !== current && post !== neighbour)
+    .sort((a, b) => score(b) - score(a))
+    .slice(0, limit - 1);
+  return neighbour === current ? closest : [...closest, neighbour];
+}
+
+/** Mirrors withoutRepeatedTitle() in src/lib/markdown.ts. */
+function withoutRepeatedTitle(markdown, title) {
+  const normalize = (value) => value.replace(/\s+/g, ' ').trim().toLowerCase();
+  const match = markdown.match(/^\s*#{1,2}\s+(.+?)\s*#*\s*(?:\n|$)/);
+  return match && normalize(match[1]) === normalize(title)
+    ? markdown.slice(match[0].length).trimStart()
+    : markdown;
 }

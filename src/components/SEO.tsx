@@ -1,4 +1,5 @@
 import { Helmet } from 'react-helmet-async';
+import { imageSize } from '../lib/images';
 
 interface SEOProps {
   title: string;
@@ -21,11 +22,26 @@ const SECTION_LABELS: Record<string, string> = {
   contact: 'Contact',
 };
 
+/**
+ * Search results cut titles at about 60 characters, so the author's name is
+ * added in full, in short or not at all, whichever fits.
+ * scripts/prerender-routes.mjs applies the same rule.
+ */
+function withAuthor(title: string, siteName: string): string {
+  if (title.includes(siteName)) return title;
+  const full = `${title} | ${siteName}`;
+  if (full.length <= 60) return full;
+  const short = `${title} | Amitabh Roy`;
+  return short.length <= 65 ? short : title;
+}
+
+const DEFAULT_IMAGE = '/og-image.jpg';
+
 export default function SEO({
   title,
   description,
   path,
-  image = '/og-image.jpg',
+  image = DEFAULT_IMAGE,
   imageAlt,
   type = 'website',
   keywords,
@@ -37,15 +53,15 @@ export default function SEO({
   const fullTitle =
     title === 'Home'
       ? 'Amitabh Chondro Roy | Architectural Designer & Urban Planning Researcher, Bangladesh'
-      : title.includes(siteName)
-        ? title
-        : `${title} | ${siteName}`;
+      : withAuthor(title, siteName);
   const siteUrl = 'https://amitabhroy.bd';
   // Every page's one address ends in a slash (https://amitabhroy.bd/about/),
   // matching the folder it is served from, sitemap.xml and .htaccess.
   const canonicalPath = path === '/' ? '/' : `${path.replace(/\/+$/, '')}/`;
   const fullUrl = `${siteUrl}${canonicalPath}`;
   const imageUrl = image.startsWith('http') ? image : `${siteUrl}${image}`;
+  // Only state the picture's size when it is known to be right.
+  const ogSize = image === DEFAULT_IMAGE ? { width: 1200, height: 630 } : imageSize(image);
   const resolvedImageAlt =
     imageAlt || 'Amitabh Chondro Roy — Architectural Designer and Urban Planning Researcher';
 
@@ -53,7 +69,7 @@ export default function SEO({
     ? {
         '@context': 'https://schema.org',
         '@type': 'ProfilePage',
-        dateModified: '2026-11-08T00:00:00+06:00',
+        dateModified: '2026-12-31T00:00:00+06:00',
         mainEntity: {
           '@type': 'Person',
           '@id': `${siteUrl}/#person`,
@@ -135,9 +151,8 @@ export default function SEO({
       <meta property="og:description" content={description} />
       <meta property="og:url" content={fullUrl} />
       <meta property="og:image" content={imageUrl} />
-      <meta property="og:image:width" content="1200" />
-      <meta property="og:image:height" content="630" />
-      <meta property="og:image:type" content="image/jpeg" />
+      {ogSize && <meta property="og:image:width" content={String(ogSize.width)} />}
+      {ogSize && <meta property="og:image:height" content={String(ogSize.height)} />}
       <meta property="og:image:alt" content={resolvedImageAlt} />
       <meta property="og:site_name" content={siteName} />
       <meta property="og:locale" content="en_US" />
@@ -146,6 +161,7 @@ export default function SEO({
       <meta name="twitter:title" content={fullTitle} />
       <meta name="twitter:description" content={description} />
       <meta name="twitter:image" content={imageUrl} />
+      <meta name="twitter:image:alt" content={resolvedImageAlt} />
 
       <link rel="canonical" href={fullUrl} />
       <meta

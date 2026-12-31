@@ -28,6 +28,17 @@ function formatEmphasis(text: string): string {
     .replace(/~~([^~\n]+)~~/g, '<del>$1</del>');
 }
 
+/**
+ * Every page has one address, ending in a slash. Links written without it
+ * (or with the full domain) would go through a redirect.
+ */
+export function internalHref(href: string): string {
+  const path = href.replace(/^https:\/\/(?:www\.)?amitabhroy\.bd(?=\/|$)/, '') || '/';
+  if (!path.startsWith('/') || path.startsWith('//')) return href;
+  const pathname = path.replace(/[?#].*$/, '');
+  return /\/$|\.\w+$/.test(pathname) ? path : `${pathname}/${path.slice(pathname.length)}`;
+}
+
 /** Inline formatting: code, images, links, bold, italic, strikethrough. */
 function renderInline(source: string): string {
   const placeholders: string[] = [];
@@ -49,15 +60,16 @@ function renderInline(source: string): string {
   text = text.replace(
     /!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g,
     (_match, alt: string, src: string, title?: string) =>
-      hold(`<img src="${src}" alt="${alt}"${title ? ` title="${title}"` : ''}>`),
+      hold(`<img src="${src}" alt="${alt}"${title ? ` title="${title}"` : ''} width="1200" height="800" loading="lazy">`),
   );
 
   text = text.replace(
     /\[([^\]]+)\]\(([^)\s]+)(?:\s+&quot;([^&]*)&quot;)?\)/g,
     (_match, label: string, href: string, title?: string) => {
-      const external = /^https?:\/\//i.test(href) && !href.startsWith('https://amitabhroy.bd');
+      const target = internalHref(href);
+      const external = /^https?:\/\//i.test(target);
       return hold(
-        `<a href="${href}"${title ? ` title="${title}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${formatEmphasis(label)}</a>`,
+        `<a href="${target}"${title ? ` title="${title}"` : ''}${external ? ' target="_blank" rel="noopener noreferrer"' : ''}>${formatEmphasis(label)}</a>`,
       );
     },
   );
@@ -189,6 +201,18 @@ export function renderMarkdown(source: string): string {
   }
 
   return html.join('\n');
+}
+
+/**
+ * Posts often open by repeating their own title as a heading. The page already
+ * shows the title as its h1, so that first heading is dropped.
+ */
+export function withoutRepeatedTitle(markdown: string, title: string): string {
+  const normalize = (value: string) => value.replace(/\s+/g, ' ').trim().toLowerCase();
+  const match = markdown.match(/^\s*#{1,2}\s+(.+?)\s*#*\s*(?:\n|$)/);
+  return match && normalize(match[1]) === normalize(title)
+    ? markdown.slice(match[0].length).trimStart()
+    : markdown;
 }
 
 /** Plain text used for reading time and SEO descriptions. */

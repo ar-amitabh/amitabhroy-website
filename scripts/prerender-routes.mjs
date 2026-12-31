@@ -1,10 +1,24 @@
 import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import path from 'node:path';
-import { loadJournalPosts } from './lib/journal.mjs';
+import { loadJournalPosts, relatedPosts } from './lib/journal.mjs';
 
 const SITE_URL = 'https://amitabhroy.bd';
 const SITE_NAME = 'Amitabh Chondro Roy';
 const DIST_DIR = path.resolve('dist');
+const imageSizes = JSON.parse(await readFile(path.resolve('src/data/imageSizes.json'), 'utf8'));
+
+/** The main picture of a page, with the srcset of coverProps() in src/lib/images.ts. */
+function preloadCover(src, sizes) {
+  const size = imageSizes[src];
+  const name = path.basename(src).replace(/\.\w+$/, '');
+  return {
+    preload: src,
+    preloadSizes: sizes,
+    preloadSrcset: size?.sized.length
+      ? [...size.sized.map((w) => `/sized/${name}-${w}.webp ${w}w`), `${src} ${size.width}w`].join(', ')
+      : '',
+  };
+}
 
 function escapeHtml(value = '') {
   return String(value)
@@ -13,6 +27,35 @@ function escapeHtml(value = '') {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+/** Mirrors internalHref() in src/lib/markdown.ts. */
+function internalHref(href) {
+  const target = href.replace(/^https:\/\/(?:www\.)?amitabhroy\.bd(?=\/|$)/, '') || '/';
+  if (!target.startsWith('/') || target.startsWith('//')) return href;
+  const [, pathname, rest] = target.match(/^([^?#]*)(.*)$/);
+  return /\/$|\.\w+$/.test(pathname) ? target : `${pathname}/${rest}`;
+}
+
+/** Escaped text with its links kept, so crawlers can follow them without scripts. */
+function inlineHtml(source) {
+  const plain = (value) =>
+    escapeHtml(value.replace(/\*\*([^*]+)\*\*/g, '$1').replace(/\*([^*]+)\*/g, '$1'));
+  let html = '';
+  let last = 0;
+  for (const match of source.matchAll(/(!?)\[([^\]]*)\]\(([^)\s]+)\)/g)) {
+    html += plain(source.slice(last, match.index));
+    const [whole, isImage, label, href] = match;
+    if (isImage) {
+      html += `<img src="${escapeHtml(href)}" alt="${escapeHtml(label)}" width="1200" height="800" loading="lazy" style="max-width:100%;height:auto" />`;
+    } else if (/^(https?:|mailto:|\/)/i.test(href)) {
+      html += `<a href="${escapeHtml(internalHref(href))}">${plain(label)}</a>`;
+    } else {
+      html += plain(label);
+    }
+    last = match.index + whole.length;
+  }
+  return html + plain(source.slice(last));
 }
 
 function markdownToSimpleHtml(markdown) {
@@ -30,11 +73,7 @@ function markdownToSimpleHtml(markdown) {
     } else if (line === '---') {
       out.push('<hr />');
     } else {
-      const cleaned = line
-        .replace(/\[([^\]]+)\]\(([^)]+)\)/g, '$1')
-        .replace(/\*\*([^*]+)\*\*/g, '$1')
-        .replace(/\*([^*]+)\*/g, '$1');
-      out.push(`<p>${escapeHtml(cleaned)}</p>`);
+      out.push(`<p>${inlineHtml(line)}</p>`);
     }
   }
   return out.join('\n');
@@ -133,13 +172,37 @@ function buildBreadcrumbSchema(routePath, routeTitle) {
   };
 }
 
+/** Same rule as withAuthor() in src/components/SEO.tsx. */
+function withAuthor(title) {
+  if (title.includes(SITE_NAME)) return title;
+  const full = `${title} | ${SITE_NAME}`;
+  if (full.length <= 60) return full;
+  const short = `${title} | Amitabh Roy`;
+  return short.length <= 65 ? short : title;
+}
+
+// Tags that react-helmet writes again once the page runs. Marking the static
+// copies lets it replace them, so no page ends up with two of the same tag.
+const HELMET_TAGS =
+  /<meta (?:property="(?:og:site_name|og:locale|og:image:width|og:image:height)"|name="(?:author|robots|twitter:card)")[^>]*?(?=\s*\/?>)/g;
+
+const SITE_NAV = `<nav aria-label="Main pages"><p>${[
+  ['/', 'Home'],
+  ['/about/', 'About and CV'],
+  ['/work/', 'Work and case studies'],
+  ['/research/', 'Research'],
+  ['/blogs/', 'Journal'],
+  ['/design/', 'Graphic design'],
+  ['/contact/', 'Contact'],
+]
+  .map(([href, label]) => `<a href="${href}">${label}</a>`)
+  .join(' · ')}</p></nav>`;
+
 function buildRouteHtml(template, route) {
   const fullTitle =
     route.title === 'Home'
       ? 'Amitabh Chondro Roy | Architectural Designer & Urban Planning Researcher, Bangladesh'
-      : route.title.includes(SITE_NAME)
-        ? route.title
-        : `${route.title} | ${SITE_NAME}`;
+      : withAuthor(route.title);
   // Every page's one address ends in a slash (https://amitabhroy.bd/about/),
   // matching the folder it is served from, sitemap.xml and .htaccess.
   const fullUrl = `${SITE_URL}${canonicalPath(route.path)}`;
@@ -191,6 +254,21 @@ function buildRouteHtml(template, route) {
       `<meta name="twitter:image" content="${escapeHtml(imageUrl)}" data-rh="true" />`,
     );
 
+  if (route.image && route.image !== '/og-image.jpg') {
+    // The template states the size of og-image.jpg, not of this picture.
+    const size = imageSizes[route.image];
+    html = html.replace(
+      /(\s*<meta property="og:image:(width|height)" content=")[^"]*("[^>]*>)/g,
+      (_tag, start, side, end) => (size ? `${start}${size[side]}${end}` : ''),
+    );
+  }
+  html = html.replace(HELMET_TAGS, (tag) => `${tag} data-rh="true"`);
+
+  if (route.path !== '/') {
+    // The hero picture is only on the home page.
+    html = html.replace(/\s*<link rel="preload" href="\/hero-courtyard[^>]*>/g, '');
+  }
+
   const breadcrumbSchema = buildBreadcrumbSchema(route.path, route.title);
   const schemas = [];
   if (breadcrumbSchema) schemas.push(breadcrumbSchema);
@@ -204,11 +282,15 @@ function buildRouteHtml(template, route) {
     `    <meta name="description" content="${escapeHtml(route.description)}" data-rh="true" />`,
     `    <link rel="canonical" href="${escapeHtml(fullUrl)}" data-rh="true" />`,
     `    <meta property="og:url" content="${escapeHtml(fullUrl)}" data-rh="true" />`,
+    `    <meta name="twitter:image:alt" content="${escapeHtml(route.imageAlt || fullTitle)}" data-rh="true" />`,
+    route.preload
+      ? `    <link rel="preload" as="image" href="${escapeHtml(route.preload)}"${route.preloadSrcset ? ` imagesrcset="${escapeHtml(route.preloadSrcset)}" imagesizes="${escapeHtml(route.preloadSizes)}"` : ''} fetchpriority="high" />`
+      : '',
     route.keywords
       ? `    <meta name="keywords" content="${escapeHtml(route.keywords)}" data-rh="true" />`
       : '',
     ...schemas.map(
-      (schema) => `    <script type="application/ld+json">${JSON.stringify(schema)}</script>`,
+      (schema) => `    <script type="application/ld+json" data-rh="true">${JSON.stringify(schema)}</script>`,
     ),
   ]
     .filter(Boolean)
@@ -219,11 +301,11 @@ function buildRouteHtml(template, route) {
   if (route.noscriptHtml) {
     html = html.replace(
       '<div id="root"></div>',
-      `<div id="root"><main style="max-width:56rem;margin:0 auto;padding:5.5rem 1.5rem 3rem;font-family:Georgia,serif;color:#343638;background:#F6F4EF;line-height:1.7">${route.noscriptHtml}</main></div>`,
+      `<div id="root"><main style="max-width:56rem;margin:0 auto;padding:5.5rem 1.5rem 3rem;font-family:Georgia,serif;color:#343638;background:#F6F4EF;line-height:1.7">${route.noscriptHtml}${SITE_NAV}</main></div>`,
     );
     html = html.replace(
       /<noscript>\s*<div[\s\S]*?<\/div>\s*<\/noscript>/i,
-      `<noscript>\n      <div style="max-width:48rem;margin:4rem auto;padding:0 1.5rem;font-family:Georgia,serif;color:#343638;background:#F6F4EF;line-height:1.7">\n${route.noscriptHtml}\n      </div>\n    </noscript>`,
+      `<noscript>\n      <div style="max-width:48rem;margin:4rem auto;padding:0 1.5rem;font-family:Georgia,serif;color:#343638;background:#F6F4EF;line-height:1.7">\n${route.noscriptHtml}\n${SITE_NAV}\n      </div>\n    </noscript>`,
     );
   }
 
@@ -234,6 +316,15 @@ const baseTemplate = await readFile(path.join(DIST_DIR, 'index.html'), 'utf8');
 
 // 1. Load all journal posts
 const journalPosts = await loadJournalPosts();
+
+// Covers as the pages show them, by project address.
+const projectCovers = Object.fromEntries(
+  [
+    ...(await readFile(path.resolve('src/data/projects.ts'), 'utf8')).matchAll(
+      /^ {4}slug: '([^']+)'[\s\S]*?^ {4}image: '([^']+)'/gm,
+    ),
+  ].map((match) => [match[1], match[2]]),
+);
 
 // 2. Define portfolio case studies for pre-rendering
 const caseStudies = [
@@ -281,6 +372,7 @@ const caseStudies = [
   {
     slug: '500-bed-hospital-design',
     title: '500 Bed Medical College & Hospital',
+    seoDescription: 'A 500-bed medical college and hospital proposal in Manikganj, organised around courtyards, with cross-ventilated wards and daylight-oriented rooms.',
     year: '2019',
     location: 'Manikganj, Bangladesh',
     categories: ['Architecture', 'Landscape'],
@@ -294,6 +386,7 @@ const caseStudies = [
   {
     slug: 'sundar-bari-climate-housing',
     title: 'Sundar Bari: A Courtyard House for the Coast',
+    seoDescription: 'A competition entry for a courtyard house on the Bay of Bengal coast, set out as three yards: planted front, shaded central court, permeable back.',
     year: '2020',
     location: 'Coastal Bangladesh',
     categories: ['Competitions', 'Architecture', 'Landscape'],
@@ -333,6 +426,7 @@ const caseStudies = [
   {
     slug: 'skf-commercial-office-visualization',
     title: 'SK+F Commercial Workplace Visualization',
+    seoDescription: 'Architectural visualization of the SK+F office in Dhaka, made during an internship: timber acoustic ceilings, balanced lighting and shared work zones.',
     year: '2019',
     location: 'Dhaka, Bangladesh',
     categories: ['Architecture'],
@@ -352,14 +446,14 @@ const routes = [
     outFile: 'index.html',
     title: 'Home',
     description:
-      'Amitabh Chondro Roy is an architectural designer and urban planning researcher in Bangladesh focused on human-centred, climate-responsive design and healthy cities.',
+      'Amitabh Chondro Roy is an architectural designer and urban planning researcher in Bangladesh, focused on climate-responsive design and healthy cities.',
     image: '/og-image.jpg',
     type: 'profile',
     noscriptHtml: `<h1>Amitabh Chondro Roy</h1><p>Architecture, urban planning and sustainable design in Bangladesh.</p><p>Human-centred, climate-responsive and sustainable design, informed by architecture, urban planning and empirical workplace research.</p>`,
     jsonLd: {
       '@context': 'https://schema.org',
       '@type': 'ProfilePage',
-      dateModified: '2026-11-08T00:00:00+06:00',
+      dateModified: '2026-12-31T00:00:00+06:00',
       mainEntity: {
         '@id': `${SITE_URL}/#person`,
       },
@@ -372,10 +466,12 @@ const routes = [
     description:
       'About Amitabh Chondro Roy, B.Arch (HSTU) architectural designer researching healthy cities, climate-responsive architecture, and urban planning in Bangladesh.',
     image: '/amitabh-chondro-roy-architect-portrait.jpg',
+    preload: '/amitabh-chondro-roy-architect-portrait.jpg',
     noscriptHtml: `<h1>About Amitabh Chondro Roy (Amitabh Roy)</h1><p>Designing with evidence, climate, and human wellbeing in view. Architectural designer and urban-planning researcher based in Bangladesh.</p>`,
   },
   {
     path: '/work',
+    ...preloadCover(projectCovers[caseStudies[0].slug] ?? caseStudies[0].image, '(min-width: 768px) 50vw, 100vw'),
     outFile: 'work/index.html',
     title: 'Architecture & Urban Design Case Studies',
     description:
@@ -467,6 +563,7 @@ const routes = [
   },
   {
     path: '/blogs',
+    ...(journalPosts[0] ? preloadCover(journalPosts[0].image, '(min-width: 1024px) 50vw, 100vw') : {}),
     outFile: 'blogs/index.html',
     title: 'Architecture, Climate & Urban Design Journal',
     description:
@@ -558,6 +655,7 @@ for (const project of caseStudies) {
     keywords: `${project.title}, ${project.tags.join(', ')}, ${project.location}, Amitabh Chondro Roy`,
     image: project.image,
     imageAlt: project.imageAlt,
+    ...preloadCover(projectCovers[project.slug] ?? project.image, 'max(100vw, 456px)'),
     type: 'article',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -660,9 +758,10 @@ for (const post of journalPosts) {
     keywords: post.keywords,
     image: post.image,
     imageAlt: post.imageAlt,
+    ...(post.image === '/og-image.jpg' ? {} : preloadCover(post.image, '(min-width: 768px) 704px, 100vw')),
     type: 'article',
     jsonLd: postSchemas,
-    noscriptHtml: `<article><h1>${escapeHtml(post.title)}</h1>${post.subtitle ? `<p><em>${escapeHtml(post.subtitle)}</em></p>` : ''}<p>By Amitabh Chondro Roy · ${escapeHtml(post.date)}</p>${markdownToSimpleHtml(post.body)}</article>`,
+    noscriptHtml: `<article><h1>${escapeHtml(post.title)}</h1>${post.subtitle ? `<p><em>${escapeHtml(post.subtitle)}</em></p>` : ''}<p>By <a href="/about/">Amitabh Chondro Roy</a>, Architectural Designer &amp; Urban Planning Researcher · Published ${escapeHtml(post.date)}${post.updated ? ` · Updated ${escapeHtml(post.updated)}` : ''}</p>${markdownToSimpleHtml(post.body)}<h2>Related essays</h2><ul>${relatedPosts(journalPosts, post).map((related) => `<li><a href="/blogs/${escapeHtml(related.slug)}/">${escapeHtml(related.title)}</a></li>`).join('')}</ul></article>`,
   });
 }
 

@@ -216,6 +216,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     slug: '500-bed-hospital-design',
     title: '500 Bed Medical College & Hospital',
+    seoDescription: 'A 500-bed medical college and hospital proposal in Manikganj, organised around courtyards, with cross-ventilated wards and daylight-oriented rooms.',
     category: 'Architecture',
     categories: ['Architecture', 'Landscape'],
     year: '2019',
@@ -265,6 +266,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     slug: 'sundar-bari-climate-housing',
     title: 'Sundar Bari: A Courtyard House for the Coast',
+    seoDescription: 'A competition entry for a courtyard house on the Bay of Bengal coast, set out as three yards: planted front, shaded central court, permeable back.',
     category: 'Competitions',
     categories: ['Competitions', 'Architecture', 'Landscape'],
     year: '2020',
@@ -431,6 +433,7 @@ export const portfolioProjects: PortfolioProject[] = [
   {
     slug: 'skf-commercial-office-visualization',
     title: 'SK+F Commercial Workplace Visualization',
+    seoDescription: 'Architectural visualization of the SK+F office in Dhaka, made during an internship: timber acoustic ceilings, balanced lighting and shared work zones.',
     category: 'Architecture',
     categories: ['Architecture'],
     year: '2019',
