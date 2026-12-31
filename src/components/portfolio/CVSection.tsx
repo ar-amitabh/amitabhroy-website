@@ -21,7 +21,7 @@ const highlights = [
   },
   {
     title: 'Professional practice',
-    text: 'Architect at Abode Engineers (Bogra, 2022–Present), former Intern Architect at Sthapotik (Dhaka), and visual identity designer for 70+ international clients.',
+    text: 'Architectural Designer (part-time) at Abode Engineers (Bogra, 2022–Present), former Intern Architect at Sthapotik (Dhaka), and visual identity designer for 70+ international clients.',
   },
 ];
 
