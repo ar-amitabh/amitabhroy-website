@@ -3,7 +3,7 @@ import { Briefcase, Award, GraduationCap } from 'lucide-react';
 export default function Experience() {
   const experiences = [
     {
-      role: 'Architect',
+      role: 'Architectural Designer (Part-Time)',
       company: 'Abode Engineers',
       location: 'Bogra, Bangladesh',
       period: '2022–Present',
