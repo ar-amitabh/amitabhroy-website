@@ -387,8 +387,8 @@ const caseStudies = [
       ['/work/500-bed-hospital-design/second-floor-plan-1536.webp', 'Second floor plan: intensive care, delivery and wards'],
       ['/work/500-bed-hospital-design/section-1536.webp', 'Section A–A′'],
       ['/work/500-bed-hospital-design/physical-model-1536.webp', 'Physical study model'],
-      ['/work/500-bed-hospital-design/waiting-corridor-1536.webp', 'Waiting corridor facing planting: design intent. Illustrative, AI-assisted visualisation.'],
-      ['/work/500-bed-hospital-design/ward-1536.webp', 'Ward with a green outlook: design intent. Illustrative, AI-assisted visualisation.'],
+      ['/work/500-bed-hospital-design/waiting-corridor-1536.webp', 'Waiting corridor facing planting: design intent'],
+      ['/work/500-bed-hospital-design/ward-1536.webp', 'Ward with a green outlook: design intent'],
     ],
   },
   {
@@ -428,8 +428,8 @@ const caseStudies = [
       ['/work/renewal-of-public-realm-dinajpur/existing-land-use-2017-1536.webp', 'Existing land use, 2017 (from the RS map and field survey)'],
       ['/work/renewal-of-public-realm-dinajpur/detail-plans-1536.webp', 'Detail studies: community housing, Chawk Bazar, parking and the canal side'],
       ['/work/renewal-of-public-realm-dinajpur/physical-model-1536.webp', 'Physical model of the study area'],
-      ['/work/renewal-of-public-realm-dinajpur/canal-walkway-1536.webp', 'Canal-side walkway and vendor space, conceptual view. Illustrative, AI-assisted visualisation.'],
-      ['/work/renewal-of-public-realm-dinajpur/playground-1536.webp', 'Community playground on leftover ground, conceptual view. Illustrative, AI-assisted visualisation.'],
+      ['/work/renewal-of-public-realm-dinajpur/canal-walkway-1536.webp', 'Canal-side walkway and vendor space, conceptual view'],
+      ['/work/renewal-of-public-realm-dinajpur/playground-1536.webp', 'Community playground on leftover ground, conceptual view'],
     ],
   },
   {

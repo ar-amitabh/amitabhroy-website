@@ -300,7 +300,7 @@ export const portfolioProjects: PortfolioProject[] = [
         src: '/work/500-bed-hospital-design/waiting-corridor-1536.webp',
         width: 869,
         height: 652,
-        caption: 'Waiting corridor facing planting: design intent. Illustrative, AI-assisted visualisation.',
+        caption: 'Waiting corridor facing planting: design intent',
         alt: 'Black and white view of a daylit hospital waiting corridor beside large windows with planting',
       },
       {
@@ -308,7 +308,7 @@ export const portfolioProjects: PortfolioProject[] = [
         src: '/work/500-bed-hospital-design/ward-1536.webp',
         width: 1003,
         height: 565,
-        caption: 'Ward with a green outlook: design intent. Illustrative, AI-assisted visualisation.',
+        caption: 'Ward with a green outlook: design intent',
         alt: 'Black and white view of a hospital ward with a row of beds and planted terraces outside',
       },
     ],
@@ -432,7 +432,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         group: 'Study and proposal',
         src: '/old-dinajpur-street-proposal.webp',
-        caption: 'Proposal for the old core: old buildings preserved and heavy vehicles restricted. Illustrative, AI-assisted visualisation.',
+        caption: 'Proposal for the old core: old buildings preserved and heavy vehicles restricted',
         alt: 'Street view of the proposal for Old Dinajpur: restored brick and arcaded buildings, shaded footpaths and people walking on a street free of heavy vehicles',
         width: 1600,
         height: 900,
@@ -440,7 +440,7 @@ export const portfolioProjects: PortfolioProject[] = [
       {
         group: 'Study and proposal',
         src: '/old-dinajpur-chawk-bazar.webp',
-        caption: 'Chawk Bazar proposal: local materials and permanent space with facilities. Illustrative, AI-assisted visualisation.',
+        caption: 'Chawk Bazar proposal: local materials and permanent space with facilities',
         alt: 'Proposed Chawk Bazar: brick and concrete market stalls with timber ceilings and perforated brick screens along a paved, tree-shaded walkway',
         width: 1600,
         height: 900,
@@ -482,7 +482,7 @@ export const portfolioProjects: PortfolioProject[] = [
         src: '/work/renewal-of-public-realm-dinajpur/canal-walkway-1536.webp',
         width: 1004,
         height: 565,
-        caption: 'Canal-side walkway and vendor space, conceptual view. Illustrative, AI-assisted visualisation.',
+        caption: 'Canal-side walkway and vendor space, conceptual view',
         alt: 'Conceptual view of a paved canal-side walkway with vendors, trees and seating',
       },
       {
@@ -490,7 +490,7 @@ export const portfolioProjects: PortfolioProject[] = [
         src: '/work/renewal-of-public-realm-dinajpur/playground-1536.webp',
         width: 1003,
         height: 565,
-        caption: 'Community playground on leftover ground, conceptual view. Illustrative, AI-assisted visualisation.',
+        caption: 'Community playground on leftover ground, conceptual view',
         alt: 'Conceptual view of a small playground with swings, a ball court and benches between walls',
       },
     ],
