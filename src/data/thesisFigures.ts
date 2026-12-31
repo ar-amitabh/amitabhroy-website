@@ -110,7 +110,7 @@ export const spatialFigures: ThesisFigure[] = [
     figure: 'Figure 6.32',
     title: 'Natural view as a green lens',
     caption:
-      'Deep interior sightlines of 20 feet or more terminate in planting, making the 20-20-20 visual rest rule part of everyday desk work a response to the eye strain that 80% of the 30 respondents reported.',
+      'Deep interior sightlines of 20 feet or more terminate in planting, making the 20-20-20 visual rest rule part of everyday desk work, a response to the eye strain that 80% of the 30 respondents reported.',
     alt: 'Open-plan office with floor-to-ceiling glazing framing trees and campus greenery, with planting between desk clusters.',
     image: '/research/figures/natural-view-green-lens',
     width: 1541,
