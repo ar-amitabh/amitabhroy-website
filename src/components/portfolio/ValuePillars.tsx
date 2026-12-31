@@ -25,7 +25,7 @@ export default function ValuePillars() {
 
   const experiences = [
     {
-      role: 'Architect',
+      role: 'Architectural Designer (Part-Time)',
       company: 'Abode Engineers',
       location: 'Bogra, Bangladesh',
       period: '2022–Present',
