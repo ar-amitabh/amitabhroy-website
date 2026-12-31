@@ -4,7 +4,7 @@ import { ArrowRight, Award, ChevronDown, Compass, Download, GraduationCap, Badge
 
 const titleBlock = [
   { icon: Compass, label: 'Practice', value: 'Architecture and urban planning research' },
-  { icon: BadgeCheck, label: 'Registration', value: 'IAB Associate Member, AR-260' },
+  { icon: BadgeCheck, label: 'Role', value: 'Architectural Designer, Abode Engineers' },
   { icon: GraduationCap, label: 'Degree', value: 'B.Arch, HSTU' },
   { icon: Award, label: 'Recognition', value: 'Open Doors 2026, Diploma of High Achievement' },
 ];
