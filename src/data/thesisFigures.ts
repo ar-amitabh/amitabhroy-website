@@ -99,7 +99,7 @@ export const spatialFigures: ThesisFigure[] = [
     figure: 'Figure 6.30',
     title: 'Biophilic environment',
     caption:
-      'Interior planting and daylight deliver the views of greenery that 26.7% named as their first priority, supporting the 76.7% who report work stress at least sometimes.',
+      'Interior planting and daylight deliver the views of greenery that 26.7% of the 30 respondents named as their first priority, a response to the work stress that 76.7% of the 30 respondents reported at least sometimes.',
     alt: 'Exterior render of a biophilic office building with planted terraces, cascading greenery and deep shaded balconies overlooking a landscaped courtyard.',
     image: '/research/figures/biophilic-environment',
     width: 1672,
@@ -110,7 +110,7 @@ export const spatialFigures: ThesisFigure[] = [
     figure: 'Figure 6.32',
     title: 'Natural view as a green lens',
     caption:
-      'Deep interior sightlines of 20 feet or more terminate in planting, making the 20-20-20 visual rest rule part of everyday desk work and easing the eye strain reported by 80% of respondents.',
+      'Deep interior sightlines of 20 feet or more terminate in planting, making the 20-20-20 visual rest rule part of everyday desk work a response to the eye strain that 80% of the 30 respondents reported.',
     alt: 'Open-plan office with floor-to-ceiling glazing framing trees and campus greenery, with planting between desk clusters.',
     image: '/research/figures/natural-view-green-lens',
     width: 1541,

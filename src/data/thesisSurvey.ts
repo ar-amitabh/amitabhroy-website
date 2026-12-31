@@ -3,12 +3,10 @@
  * Rangpur Hi-Tech Park". Single source of truth for the /research dashboard.
  *
  * All ratings use a 5-point Likert scale (1 = very low, 5 = very high).
- * Percentages are the rounded values reported in the thesis (Chapter 5).
- *
- * Note: the per-dimension change figures are the percentages reported in the
- * thesis, not values recomputed from the rounded means. Recomputing from the
- * two-decimal means drifts by up to 0.3 points (for example 38.6% vs 38.9%),
- * so the reported figure is stored explicitly.
+ * The "proposed" values are what respondents expected of a workplace that was
+ * described to them. Always show the two ratings or the gap between them in
+ * rating points, never a percentage gain: nothing was built or measured, and
+ * the productivity row is a rating, not output.
  */
 
 export const surveyMeta = {
@@ -21,13 +19,13 @@ export const surveyMeta = {
   scaleMax: 5,
   baselineMean: 3.12,
   proposedMean: 4.07,
-  /** Rounded mean uplift across the six rated dimensions. */
-  meanGain: 30.4,
-  /** Expected growth in perceived productivity. */
-  productivityGain: 21.9,
+  /** Perceived productivity: current workplace, then the proposed one. Ratings, not output. */
+  productivityBaseline: 3.2,
+  productivityProposed: 3.9,
 } as const;
 
-export const pctChange = (from: number, to: number) => ((to - from) / from) * 100;
+/** Difference between two five-point ratings, in rating points. */
+export const ratingGap = (from: number, to: number) => (to - from).toFixed(2);
 
 export type JobRole = {
   label: string;
@@ -58,7 +56,7 @@ export const priorities: Priority[] = [
   { label: 'Breakout & rest areas', count: 3, color: 'var(--blush)' },
   // 'Greenery & daylight' is the thesis label for this item — keep it
   // verbatim. It is a separate item from 'Views of greenery' and is not
-  // part of the combined 53.4% share, so it gets a dark, clearly distinct
+  // part of the combined 53.3% share, so it gets a dark, clearly distinct
   // colour (near-black graphite) instead of the pale stone grey that was
   // indistinguishable from the blush segment.
   { label: 'Greenery & daylight', count: 3, color: 'var(--graphite)' },
@@ -66,11 +64,10 @@ export const priorities: Priority[] = [
 
 /**
  * Share choosing "Views of greenery" or "Ventilation & temperature" as their
- * single most important intervention. Sum of the two rounded 26.7% shares,
- * as reported in the thesis. The separate "Greenery & daylight" item (3 of 30)
+ * single most important intervention: 16 of 30 respondents. The separate "Greenery & daylight" item (3 of 30)
  * is not part of this combined share.
  */
-export const combinedPriorityShare = 53.4;
+export const combinedPriorityShare = 53.3;
 
 export type IeqDimension = {
   key: string;
@@ -78,17 +75,15 @@ export type IeqDimension = {
   short: string;
   baseline: number;
   proposed: number;
-  /** Change reported in the thesis, in percent. */
-  changePct: number;
 };
 
 export const ieqDimensions: IeqDimension[] = [
-  { key: 'physical', label: 'Physical comfort', short: 'Physical', baseline: 3.0, proposed: 3.97, changePct: 32.2 },
-  { key: 'ergonomic', label: 'Ergonomic comfort', short: 'Ergonomic', baseline: 3.2, proposed: 4.07, changePct: 27.1 },
-  { key: 'light', label: 'Light & ventilation', short: 'Light & vent.', baseline: 2.93, proposed: 4.07, changePct: 38.6 },
-  { key: 'focus', label: 'Concentration', short: 'Focus', baseline: 3.13, proposed: 4.17, changePct: 33.0 },
-  { key: 'mental', label: 'Mental comfort', short: 'Mental', baseline: 3.23, proposed: 4.13, changePct: 27.8 },
-  { key: 'productivity', label: 'Perceived productivity', short: 'Productivity', baseline: 3.2, proposed: 3.9, changePct: 21.9 },
+  { key: 'physical', label: 'Physical comfort', short: 'Physical', baseline: 3.0, proposed: 3.97 },
+  { key: 'ergonomic', label: 'Ergonomic comfort', short: 'Ergonomic', baseline: 3.2, proposed: 4.07 },
+  { key: 'light', label: 'Light & ventilation', short: 'Light & vent.', baseline: 2.93, proposed: 4.07 },
+  { key: 'focus', label: 'Concentration', short: 'Focus', baseline: 3.13, proposed: 4.17 },
+  { key: 'mental', label: 'Mental comfort', short: 'Mental', baseline: 3.23, proposed: 4.13 },
+  { key: 'productivity', label: 'Perceived productivity', short: 'Productivity', baseline: 3.2, proposed: 3.9 },
 ];
 
 export const healthFrequencies = ['Never', 'Rarely', 'Sometimes', 'Often', 'Daily'] as const;
@@ -149,8 +144,6 @@ export type BriefRow = {
   dimension: string;
   baseline: number;
   target: number;
-  /** Change reported in the thesis, in percent. */
-  gain: number;
   gap: Gap;
   strategy: string;
   criteria: string[];
@@ -161,7 +154,6 @@ export const briefMatrix: BriefRow[] = [
     dimension: 'Light, air & greenery',
     baseline: 2.93,
     target: 4.07,
-    gain: 38.6,
     gap: 'Critical',
     strategy:
       'Orient the building envelope on the east–west axis and thread daylight atria and shaded micro-courtyards through the plan.',
@@ -175,7 +167,6 @@ export const briefMatrix: BriefRow[] = [
     dimension: 'Physical & postural comfort',
     baseline: 3.0,
     target: 3.97,
-    gain: 32.2,
     gap: 'High',
     strategy:
       'Specify height-adjustable sit–stand desks and task seating, with generous personal clearance between work settings.',
@@ -189,7 +180,6 @@ export const briefMatrix: BriefRow[] = [
     dimension: 'Concentration & acoustics',
     baseline: 3.13,
     target: 4.17,
-    gain: 33.0,
     gap: 'High',
     strategy:
       'Separate active collaboration zones from quiet focus pods, with three to five focus booths on every floor.',
@@ -203,7 +193,6 @@ export const briefMatrix: BriefRow[] = [
     dimension: 'Mental comfort & rest',
     baseline: 3.23,
     target: 4.13,
-    gain: 27.8,
     gap: 'Moderate',
     strategy:
       'Design shaded outdoor terraces and biophilic rest lounges that look onto planting rather than back-of-house areas.',

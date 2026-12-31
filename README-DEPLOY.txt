@@ -64,16 +64,15 @@ Photography gallery (on /work)
   * Category filters: All / Architecture / Urban Life / Landscape / Nature.
 
 Research dashboard (on /research, updated to the Chapter 5 dataset)
-  * The thesis survey is a data dashboard: n = 30, baseline IEQ 3.12,
-    proposed 4.07 (+30.4%), perceived productivity +21.9%.
+  * The thesis survey is a data dashboard: n = 30, current workplace
+    rated 3.12 of 5, proposed one 4.07; perceived productivity 3.20 and 3.90.
   * Figure 5.1 six aggregated job-role groups, Figure 5.4 first-choice
     priorities (interactive doughnut), Figure 5.2 baseline vs proposed with a
     bar/radar switch, Figure 5.3 symptom frequency (revised field data),
     Figure 5.5 ranked preferences, and the Table 5.1 survey-to-brief matrix.
-  * The per-dimension changes are the percentages reported in the thesis
-    (32.2 / 27.1 / 38.6 / 33.0 / 27.8 / 21.9), stored explicitly in
-    src/data/thesisSurvey.ts so they do not drift when recomputed from the
-    rounded means.
+  * Gaps between the two ratings are shown in rating points, never as a
+    percentage gain. They are expectations of an imagined design, not measured
+    results. The figures live in src/data/thesisSurvey.ts.
   * "Spatial translation: form finding & design outcomes" adds the four
     Chapter 5 renders: Figure 5-6 proposed masterplan, Figure 5-26 courtyard,
     Figure 5-30 biophilic environment and Figure 5-32 natural view. Each has

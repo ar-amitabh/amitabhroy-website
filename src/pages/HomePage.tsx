@@ -103,10 +103,11 @@ export default function HomePage() {
                 Designing a Human-Centred Work Environment for the Employee of Rangpur Hi-Tech Park
               </h3>
               <p className="mt-4 text-base leading-[1.65] text-graphite-soft">
-                A survey of 30 IT/ITES professionals found light, ventilation and greenery scored
-                lowest in existing offices (2.93 / 5.00). The thesis turns those findings into an
-                18-attribute design framework with a projected +30.4% improvement in indoor
-                environmental quality.
+                I surveyed 30 IT/ITES employees from 9 companies. Light, ventilation and greenery scored
+                lowest in their current workplaces (2.93 out of 5), and the thesis turns the answers into
+                an 18-attribute design framework. On average they rated the proposed workplace 4.07 out
+                of 5, against 3.12 for their current one. These are ratings of an imagined design, not
+                measured gains.
               </p>
               <div className="mt-6 flex flex-wrap items-center gap-6 border-t border-stone pt-5">
                 <Link to="/research/" className="link-underline text-sm">
@@ -129,8 +130,8 @@ export default function HomePage() {
                   <dd className="mt-1 font-mono text-lg text-graphite">30 people</dd>
                 </div>
                 <div>
-                  <dt className="type-label text-graphite-soft">IEQ gain</dt>
-                  <dd className="mt-1 font-mono text-lg text-graphite">+30.4%</dd>
+                  <dt className="type-label text-graphite-soft">Mean rating, of 5</dt>
+                  <dd className="mt-1 font-mono text-lg text-graphite">3.12 to 4.07</dd>
                 </div>
                 <div>
                   <dt className="type-label text-graphite-soft">Framework</dt>

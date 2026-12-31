@@ -43,7 +43,7 @@ export default function PriorityDonut() {
       insight={
         <>
           <strong className="font-semibold text-graphite">Views of greenery and ventilation &amp; temperature each hold 26.7%.</strong>{' '}
-          Together they carry {combinedPriorityShare}% of first-choice demand, so the brief leads with
+          Together they are the first choice of 16 of the 30 respondents ({combinedPriorityShare}%), so the brief leads with
           biophilic micro-climates rather than a single headline feature. 'Greenery &amp; daylight' (10.0%) is a
           separate, smaller item and is not part of that combined share.
         </>

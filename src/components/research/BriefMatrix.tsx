@@ -1,6 +1,6 @@
 import { useId } from 'react';
 import { Check } from 'lucide-react';
-import { briefMatrix, type Gap } from '../../data/thesisSurvey';
+import { briefMatrix, type Gap, ratingGap } from '../../data/thesisSurvey';
 
 const gapStyles: Record<Gap, string> = {
   Critical: 'border-terracotta/50 bg-blush/40 text-terracotta-deep',
@@ -62,7 +62,7 @@ export default function BriefMatrix() {
           </thead>
           <tbody>
             {briefMatrix.map((row) => {
-              const gain = row.gain;
+              const gain = ratingGap(row.baseline, row.target);
               return (
                 <tr
                   key={row.dimension}
@@ -82,7 +82,7 @@ export default function BriefMatrix() {
                     </span>
                     <span className="font-mono text-xs text-graphite-soft"> / 5</span>
                     <span className="mt-1 block whitespace-nowrap font-mono text-xs font-medium text-forest-deep">
-                      target {row.target.toFixed(2)} · +{gain.toFixed(1)}%
+                      proposed {row.target.toFixed(2)} · +{gain} pts
                     </span>
                   </td>
                   <td className="py-5 pr-4 type-caption text-graphite-soft">{row.strategy}</td>
@@ -106,7 +106,7 @@ export default function BriefMatrix() {
       {/* Narrow screens */}
       <div className="mt-6 grid gap-4 lg:hidden">
         {briefMatrix.map((row) => {
-          const gain = row.gain;
+          const gain = ratingGap(row.baseline, row.target);
           return (
             <article
               key={row.dimension}
@@ -122,7 +122,7 @@ export default function BriefMatrix() {
               </div>
               <p className="mt-2 font-mono text-xs tabular-nums text-graphite-soft">
                 <span className="font-serif text-xl text-graphite">{row.baseline.toFixed(2)}</span> / 5
-                <span className="ml-2 text-forest-deep">target {row.target.toFixed(2)} · +{gain.toFixed(1)}%</span>
+                <span className="ml-2 text-forest-deep">proposed {row.target.toFixed(2)} · +{gain} pts</span>
               </p>
               <p className="mt-3 type-caption text-graphite-soft">{row.strategy}</p>
               <ul className="mt-3 space-y-1.5 border-t border-stone pt-3">

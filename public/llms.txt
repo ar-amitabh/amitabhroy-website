@@ -15,7 +15,7 @@ academic CV, and architectural photography.
 - [Home](https://amitabhroy.bd/): design philosophy, selected architectural works, approach principles, and research summary.
 - [About](https://amitabhroy.bd/about/): biography, education (B.Arch, HSTU), Open Doors 2026 Diploma of High Achievement in Urbanism, client reviews, and downloadable Academic CV PDF.
 - [Work & Case Studies](https://amitabhroy.bd/work/): architectural, urban design, and competition case studies, brand identity portfolio, and photography gallery.
-- [Research & Publications](https://amitabhroy.bd/research/): empirical workplace wellbeing study for Rangpur Hi-Tech Park (`n = 30` IT/ITES respondents across 9 firms; baseline mean IEQ `3.12 / 5.00` vs. proposed `4.07 / 5.00`, `+30.4%` improvement; perceived productivity `+21.9%`; 18-attribute human-centered design framework).
+- [Research & Publications](https://amitabhroy.bd/research/): workplace wellbeing survey for the Rangpur Hi-Tech Park thesis. 30 IT/ITES employees from 9 companies rated their current workplace `3.12 / 5` on average and a proposed workplace described to them `4.07 / 5`; perceived productivity was rated `3.20` and `3.90`. These are ratings of an imagined design by a small sample, not measured gains. Includes an 18-attribute human-centred design framework.
 - [Journal](https://amitabhroy.bd/blogs/): long-form essays on architecture, climate, and place.
 - [Contact](https://amitabhroy.bd/contact/): direct email, phone, and collaboration inquiries.
 

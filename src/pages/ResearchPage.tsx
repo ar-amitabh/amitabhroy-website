@@ -32,11 +32,11 @@ export default function ResearchPage() {
     image: '/research-rangpur-hitech-park-conceptual-visual.jpg',
     tags: ['Human-Centred Design', 'Sustainable Architecture', 'Workplace Design', 'Urban Planning'],
     highlights: [
-      'Conducted a structured field survey with 30 IT / ITES professionals to evaluate workplace comfort',
+      'Surveyed 30 IT / ITES employees from 9 companies about comfort in their workplaces',
       'Developed climate-responsive passive design strategies for composite sub-tropical conditions',
       'Integrated biophilic micro-courtyards and greenery to support psychological restoration',
       'Formulated an 18 Design Attributes Framework translating occupant data into spatial criteria',
-      'Achieved a +30.4% projected improvement in mean IEQ and +21.9% perceived productivity uplift',
+      'Respondents rated the proposed environment 4.07 out of 5, against 3.12 for their current workplace. These are ratings by 30 people of an imagined design, not measured gains',
     ],
   };
 
@@ -111,7 +111,7 @@ export default function ResearchPage() {
       '@id': 'https://amitabhroy.bd/research/#dataset',
       name: 'Rangpur Hi-Tech Park Employee Workplace Wellbeing & IEQ Survey Dataset (n = 30)',
       description:
-        'Structured questionnaire dataset of 30 IT/ITES professionals across 9 firms in Bangladesh measuring 6 workplace environmental dimensions (baseline mean IEQ 3.12/5.00 vs. proposed 4.07/5.00, +30.4% improvement).',
+        'Questionnaire answers from 30 IT/ITES employees of 9 companies in Bangladesh, who rated six workplace dimensions on a five-point scale for their current workplace (mean 3.12) and for a proposed human-centred workplace described to them (mean 4.07). The ratings are perceptions and expectations, not measured performance.',
       url: 'https://amitabhroy.bd/research/#field-evidence',
       sameAs: 'https://doi.org/10.5281/zenodo.23915357',
       license: 'https://creativecommons.org/licenses/by/4.0/',
@@ -130,7 +130,7 @@ export default function ResearchPage() {
         'Daylight & Natural Ventilation Satisfaction',
         'Thermal Comfort',
         'Ergonomic Comfort',
-        'Perceived Productivity Impact',
+        'Perceived Productivity (self-rated)',
       ],
     },
   ];

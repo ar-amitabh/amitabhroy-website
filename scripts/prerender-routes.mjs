@@ -451,7 +451,7 @@ const routes = [
         '@id': `${SITE_URL}/research/#dataset`,
         name: 'Rangpur Hi-Tech Park Employee Workplace Wellbeing & IEQ Survey Dataset (n = 30)',
         description:
-          'Structured questionnaire dataset of 30 IT/ITES professionals across 9 firms in Bangladesh measuring 6 workplace environmental dimensions (baseline mean IEQ 3.12/5.00 vs. proposed 4.07/5.00, +30.4% improvement).',
+          'Questionnaire answers from 30 IT/ITES employees of 9 companies in Bangladesh, who rated six workplace dimensions on a five-point scale for their current workplace (mean 3.12) and for a proposed human-centred workplace described to them (mean 4.07). The ratings are perceptions and expectations, not measured performance.',
         url: `${SITE_URL}/research/#field-evidence`,
         sameAs: 'https://doi.org/10.5281/zenodo.23915357',
         license: 'https://creativecommons.org/licenses/by/4.0/',
@@ -463,7 +463,7 @@ const routes = [
         },
       },
     ],
-    noscriptHtml: `<h1>Workplace Wellbeing &amp; Climate-Responsive Design Research — Amitabh Chondro Roy</h1><p>Designing a Human-Centred Work Environment for the Employee of Rangpur Hi-Tech Park (Zenodo DOI: 10.5281/zenodo.23915357, ORCID: 0009-0004-6847-0225).</p><p>Sample size: 30 IT/ITES professionals · Baseline IEQ mean: 3.12 / 5.00 · Proposed IEQ mean: 4.07 / 5.00 (+30.4%) · Perceived productivity: +21.9%.</p>`,
+    noscriptHtml: `<h1>Workplace Wellbeing &amp; Climate-Responsive Design Research — Amitabh Chondro Roy</h1><p>Designing a Human-Centred Work Environment for the Employee of Rangpur Hi-Tech Park (Zenodo DOI: 10.5281/zenodo.23915357, ORCID: 0009-0004-6847-0225).</p><p>My survey asked 30 IT/ITES employees from 9 companies to rate their current workplace and a proposed one described to them. The mean rating was 3.12 out of 5 for the current workplace and 4.07 for the proposed one. Perceived productivity was rated 3.20 and 3.90. These are ratings of an imagined design by a small sample, not measured gains.</p>`,
   },
   {
     path: '/blogs',

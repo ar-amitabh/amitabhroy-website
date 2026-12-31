@@ -7,7 +7,7 @@ import IeqComparison from './IeqComparison';
 import HealthSymptoms from './HealthSymptoms';
 import BriefMatrix from './BriefMatrix';
 import SpatialTranslation from './SpatialTranslation';
-import { jobRoles, preferences, surveyMeta, totalPreferenceSelections } from '../../data/thesisSurvey';
+import { jobRoles, preferences, ratingGap, surveyMeta, totalPreferenceSelections } from '../../data/thesisSurvey';
 
 const kpis = [
   {
@@ -16,7 +16,7 @@ const kpis = [
     decimals: 0,
     prefix: '',
     suffix: '',
-    sub: 'IT / ITES professionals',
+    sub: 'employees, 9 companies',
     valueClass: 'text-graphite',
     icon: Users,
     iconClass: 'text-forest-deep',
@@ -38,18 +38,18 @@ const kpis = [
     decimals: 2,
     prefix: '',
     suffix: '',
-    sub: `+${surveyMeta.meanGain}% against baseline`,
+    sub: `expected, ${ratingGap(surveyMeta.baselineMean, surveyMeta.proposedMean)} points higher`,
     valueClass: 'text-forest-deep',
     icon: TrendingUp,
     iconClass: 'text-forest',
   },
   {
     label: 'Perceived productivity',
-    value: surveyMeta.productivityGain,
-    decimals: 1,
-    prefix: '+',
-    suffix: '%',
-    sub: 'expected growth',
+    value: surveyMeta.productivityProposed,
+    decimals: 2,
+    prefix: '',
+    suffix: '',
+    sub: `expected, ${surveyMeta.productivityBaseline.toFixed(2)} today`,
     valueClass: 'text-terracotta-deep',
     icon: TrendingUp,
     iconClass: 'text-terracotta-deep',
@@ -87,14 +87,14 @@ export default function ResearchDashboard() {
           <p className="mt-3 max-w-3xl type-body text-graphite-soft">
             Indoor environmental quality, ergonomic comfort and perceived productivity were rated for the
             workplace as it is today and for the human-centred environment proposed at Rangpur Hi-Tech
-            Park. The results became the architectural brief and the evidence base for the thesis’s 18
+            Park. The second set are ratings of an imagined design, not measured gains. The results became the architectural brief and the evidence base for the thesis’s 18
             Design Attributes Framework.
           </p>
 
           <div className="mt-5 flex flex-wrap items-center gap-2">
             <span className="tag-pill inline-flex items-center gap-1.5">
               <Database size={12} className="text-forest-deep" aria-hidden="true" />
-              Verified field dataset · n = 30
+              Survey dataset · n = 30
             </span>
             <span className="tag-pill inline-flex items-center gap-1.5">
               <MapPin size={12} className="text-forest-deep" aria-hidden="true" />

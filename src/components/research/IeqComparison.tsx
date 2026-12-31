@@ -2,7 +2,7 @@ import { useState } from 'react';
 import { motion, useReducedMotion } from 'framer-motion';
 import { BarChart3, Radar as RadarIcon } from 'lucide-react';
 import ChartCard from './ChartCard';
-import { ieqDimensions, surveyMeta } from '../../data/thesisSurvey';
+import { ieqDimensions, ratingGap, surveyMeta } from '../../data/thesisSurvey';
 
 const VIEWBOX = { width: 420, height: 384 };
 const RADAR = { cx: 210, cy: 190, radius: 116 };
@@ -46,9 +46,7 @@ export default function IeqComparison({ className = '' }: { className?: string }
   const reduceMotion = useReducedMotion();
 
   const lightAndAir = ieqDimensions[2];
-  const lightGain = lightAndAir.changePct;
   const productivity = ieqDimensions[5];
-  const productivityGain = productivity.changePct;
 
   const baselineValues = ieqDimensions.map((dimension) => dimension.baseline);
   const proposedValues = ieqDimensions.map((dimension) => dimension.proposed);
@@ -100,9 +98,13 @@ export default function IeqComparison({ className = '' }: { className?: string }
       className={className}
       insight={
         <>
-          Every dimension improves. Light and air gains most at{' '}
-          <strong className="font-semibold text-forest-deep">+{lightGain.toFixed(1)}%</strong>; productivity
-          gains least at +{productivityGain.toFixed(1)}%, yet comfort still converts into output.
+          Respondents expected better on every dimension. The widest gap is light and air,{' '}
+          <strong className="font-semibold text-forest-deep">
+            {lightAndAir.baseline.toFixed(2)} to {lightAndAir.proposed.toFixed(2)}
+          </strong>
+          ; the narrowest is perceived productivity, {productivity.baseline.toFixed(2)} to{' '}
+          {productivity.proposed.toFixed(2)}. These are ratings of a described workplace, not measured
+          gains.
         </>
       }
     >
@@ -122,7 +124,6 @@ export default function IeqComparison({ className = '' }: { className?: string }
         {view === 'bar' ? (
           <div className="space-y-4">
               {ieqDimensions.map((dimension) => {
-                const gain = dimension.changePct;
                 return (
                   <div key={dimension.key}>
                     <div className="flex items-baseline justify-between gap-3">
@@ -132,7 +133,7 @@ export default function IeqComparison({ className = '' }: { className?: string }
                         <span aria-hidden="true"> → </span>
                         <span className="sr-only"> to </span>
                         <span className="text-graphite font-medium">{dimension.proposed.toFixed(2)}</span>
-                        <span className="ml-2 text-forest-deep font-medium">+{gain.toFixed(1)}%</span>
+                        <span className="ml-2 text-forest-deep font-medium">+{ratingGap(dimension.baseline, dimension.proposed)} pts</span>
                       </span>
                     </div>
                     <div className="mt-2 space-y-1.5">
@@ -245,7 +246,7 @@ export default function IeqComparison({ className = '' }: { className?: string }
                       <span className="font-semibold">{dimension.proposed.toFixed(2)}</span>
                     </span>
                     <span className="block font-mono text-[11px] font-medium text-forest-deep">
-                      +{dimension.changePct.toFixed(1)}%
+                      +{ratingGap(dimension.baseline, dimension.proposed)} pts
                     </span>
                   </li>
                 ))}
@@ -254,13 +255,13 @@ export default function IeqComparison({ className = '' }: { className?: string }
           )}
 
         <table className="sr-only">
-          <caption>Mean ratings before and after the proposed intervention, out of five</caption>
+          <caption>Mean ratings of the current workplace and of the proposed one, out of five</caption>
           <thead>
             <tr>
               <th scope="col">Dimension</th>
               <th scope="col">Current baseline</th>
               <th scope="col">Proposed environment</th>
-              <th scope="col">Change</th>
+              <th scope="col">Difference in points</th>
             </tr>
           </thead>
           <tbody>
@@ -269,7 +270,7 @@ export default function IeqComparison({ className = '' }: { className?: string }
                 <th scope="row">{dimension.label}</th>
                 <td>{dimension.baseline.toFixed(2)}</td>
                 <td>{dimension.proposed.toFixed(2)}</td>
-                <td>+{dimension.changePct.toFixed(1)}%</td>
+                <td>+{ratingGap(dimension.baseline, dimension.proposed)}</td>
               </tr>
             ))}
           </tbody>
