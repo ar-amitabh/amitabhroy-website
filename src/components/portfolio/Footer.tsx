@@ -15,6 +15,7 @@ export default function Footer() {
     { label: 'GitHub', href: 'https://github.com/ar-amitabh' },
     { label: 'Behance', href: 'https://www.behance.net/aramitabh' },
     { label: 'Academia.edu', href: 'https://independent.academia.edu/AmitabhROy11' },
+    { label: 'YouTube · Urban Thoughtcast', href: 'https://www.youtube.com/@UrbanThoughtCast' },
   ];
 
   const pageLinks = [
