@@ -13,6 +13,8 @@ export default function Footer() {
     { label: 'Zenodo DOI · 10.5281/zenodo.23915357', href: 'https://doi.org/10.5281/zenodo.23915357' },
     { label: 'LinkedIn', href: 'https://linkedin.com/in/aramitabh' },
     { label: 'GitHub', href: 'https://github.com/ar-amitabh' },
+    { label: 'Behance', href: 'https://www.behance.net/aramitabh' },
+    { label: 'Academia.edu', href: 'https://independent.academia.edu/AmitabhROy11' },
   ];
 
   const pageLinks = [
