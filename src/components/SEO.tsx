@@ -74,7 +74,7 @@ export default function SEO({
           '@type': 'Person',
           '@id': `${siteUrl}/#person`,
           name: siteName,
-          alternateName: ['Amitabh Roy', 'Ar. Amitabh Roy', 'Ar. Amitabh Chondro Roy'],
+          alternateName: ['Amitabh Roy'],
           givenName: 'Amitabh',
           additionalName: 'Chondro',
           familyName: 'Roy',
@@ -168,7 +168,7 @@ export default function SEO({
         name="keywords"
         content={
           keywords ??
-          'Amitabh Chondro Roy, Amitabh Roy, Ar. Amitabh Roy, architectural designer, urban planning, sustainable design, climate-responsive architecture, Bangladesh'
+          'Amitabh Chondro Roy, Amitabh Roy, architectural designer, urban planning, sustainable design, climate-responsive architecture, Bangladesh'
         }
       />
       <meta name="author" content={siteName} />

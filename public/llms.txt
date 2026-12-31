@@ -5,7 +5,7 @@
 > architecture and sustainable urban development.
 
 This is the personal portfolio and academic research site of Amitabh Chondro Roy
-(also known as Amitabh Roy, Ar. Amitabh Roy). It documents architectural and urban
+(also known as Amitabh Roy). It documents architectural and urban
 design case studies, empirical workplace wellbeing research (Zenodo DOI:
 10.5281/zenodo.23915357), long-form essays on passive cooling in Bangladesh, an
 academic CV, and architectural photography.
@@ -38,7 +38,7 @@ academic CV, and architectural photography.
 
 ## Key Facts & Academic Identifiers
 
-- Full name: Amitabh Chondro Roy (also known as Amitabh Roy, Ar. Amitabh Roy)
+- Full name: Amitabh Chondro Roy (also known as Amitabh Roy)
 - Profession: Architectural Designer (part-time, Abode Engineers); Urban Planning Researcher
 - Location: Bogra, Bangladesh
 - Education: Bachelor of Architecture (B.Arch), Hajee Mohammad Danesh Science and Technology University (HSTU), Dinajpur, Bangladesh
