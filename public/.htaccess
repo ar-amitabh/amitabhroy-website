@@ -59,23 +59,26 @@ ErrorDocument 404 /index.html
     RewriteRule ^ - [L,R=404]
 
     # Existing directories with no index file (e.g. /journal/, a real image
-    # folder) would otherwise 403 on directory listing; send them to the SPA.
+    # folder) are not pages. They answer 404 with the site's own "not found"
+    # page (ErrorDocument above) instead of a copy of the home page.
     RewriteCond %{REQUEST_FILENAME} -d
     RewriteCond %{REQUEST_FILENAME}/index.html !-f
-    RewriteRule ^ /index.html [L]
+    RewriteRule ^ - [L,R=404]
 
-    # React single-page application routing + pre-rendered static route HTML
+    # Pre-rendered HTML for every page. An address that has no page answers 404
+    # and still shows the site's "not found" page. It used to answer 200 with the
+    # home page, which search engines read as duplicates of the home page.
     RewriteRule (^|/)index\.html$ - [L]
     RewriteRule ^(about|work|research|blogs|contact|privacy|terms|design)/?$ /$1/index.html [L]
     RewriteCond %{DOCUMENT_ROOT}/blogs/$1/index.html -f
     RewriteRule ^blogs/([^/]+)/?$ /blogs/$1/index.html [L]
-    RewriteRule ^blogs/.+$ /index.html [L]
     RewriteCond %{DOCUMENT_ROOT}/work/$1/index.html -f
     RewriteRule ^work/([^/]+)/?$ /work/$1/index.html [L]
-    RewriteRule ^work/.+$ /index.html [L]
+    # Old CMS addresses are redirected to the journal by the page itself.
+    RewriteRule ^admin(/.*)?$ /index.html [L]
     RewriteCond %{REQUEST_FILENAME} !-f
     RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteRule . /index.html [L]
+    RewriteRule . - [L,R=404]
 </IfModule>
 
 # Disable directory browsing and MultiViews
@@ -110,6 +113,14 @@ Options -Indexes -MultiViews
     <IfModule mod_headers.c>
         Header always set Content-Type "text/plain; charset=utf-8"
         Header always set Cache-Control "public, max-age=86400"
+    </IfModule>
+</Files>
+
+# The CV is a PDF and cannot carry a canonical tag, so its one address is
+# stated in a header instead.
+<Files "Amitabh_Chondro_Roy_Academic_CV.pdf">
+    <IfModule mod_headers.c>
+        Header set Link "<https://amitabhroy.bd/cv/Amitabh_Chondro_Roy_Academic_CV.pdf>; rel=\"canonical\""
     </IfModule>
 </Files>
 
