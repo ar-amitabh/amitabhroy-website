@@ -308,7 +308,7 @@ const caseStudies = [
       'The thesis offers a reusable human-centred framework for workplace and Hi-Tech Park design in Bangladesh, paired with a post-occupancy evaluation protocol. Its limit: the survey is small and not representative, and ratings of the proposal measure expectation, not experience.',
     ],
     figures: [
-      ['/hi-tech-park/rangpur-site-sun-path-wind-diagram-1536.webp', 'Site analysis: sun path and prevailing north-west wind at Khalishakuri, Rangpur'],
+      ['/hi-tech-park/rangpur-site-sun-path-wind-diagram-1536.webp', 'Site analysis: sun path and south-west summer wind at Khalishakuri, Rangpur'],
       ['/hi-tech-park/hi-tech-park-form-generation-1536.webp', 'Form generation: from three functions to one campus around water'],
       ['/research/figures/proposed-masterplan-1536.webp', 'Proposed masterplan: building blocks around the central landscape and retention pond'],
       ['/hi-tech-park/hi-tech-park-ground-floor-plan-1536.webp', 'Ground floor plan: courtyards at the centre and shallow plates for daylight'],
