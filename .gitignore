@@ -21,3 +21,6 @@ dist-ssr
 *.sln
 *.sw?
 .env
+
+# Smaller copies of cover images, made by scripts/image-sizes.mjs
+public/sized

@@ -2,6 +2,7 @@ import { Link } from 'react-router-dom';
 import { ArrowUpRight, Clock } from 'lucide-react';
 import SEO from '../components/SEO';
 import { getJournalPosts } from '../data/journal';
+import { coverProps } from '../lib/images';
 import { sanitizeUrl } from '../lib/sanitizeHtml';
 
 const publishedDate = (value: string) =>
@@ -123,8 +124,8 @@ export default function BlogsPage() {
                     <img
                       src={sanitizeUrl(featured.image)}
                       alt={featured.imageAlt || featured.title}
-                      width={1280}
-                      height={800}
+                      {...coverProps(featured.image)}
+                      sizes="(min-width: 1024px) 50vw, 100vw"
                       loading="eager"
                       fetchPriority="high"
                       decoding="async"
@@ -195,8 +196,8 @@ export default function BlogsPage() {
                         <img
                           src={sanitizeUrl(blog.image)}
                           alt={blog.imageAlt || blog.title}
-                          width={416}
-                          height={234}
+                          {...coverProps(blog.image)}
+                          sizes="(min-width: 640px) 208px, 144px"
                           loading="lazy"
                           decoding="async"
                           className="aspect-video h-full w-full bg-stone/25 object-cover transition-transform duration-700 group-hover:scale-[1.03]"

@@ -33,6 +33,8 @@ export default function DesignPage() {
                 <ZoomImage
                   src={`/brand-logo-design-${i + 1}.jpg`}
                   alt={`Brand identity design for ${client}`}
+                  width={1080}
+                  height={1080}
                   className="aspect-square w-full object-cover"
                   badge={false}
                 />

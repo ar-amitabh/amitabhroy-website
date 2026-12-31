@@ -63,6 +63,7 @@ export default function ZoomImage({ src, alt, className, width, height, srcSet, 
           width={width}
           height={height}
           loading={priority ? 'eager' : 'lazy'}
+          fetchPriority={priority ? 'high' : undefined}
           className={className}
         />
         {badge && (

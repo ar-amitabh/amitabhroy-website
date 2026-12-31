@@ -8,6 +8,9 @@ import ProjectIndex from '../components/portfolio/ProjectIndex';
 import { portfolioProjects } from '../data/projects';
 import { getJournalPosts } from '../data/journal';
 
+// Full-width sheets; on phones the frame is taller than the picture.
+const WIDE_SHEET = '(min-width: 1440px) 1312px, (min-width: 768px) 100vw, 133vw';
+
 const principles = [
   {
     icon: Users,
@@ -36,7 +39,7 @@ export default function HomePage() {
     <div className="bg-paper text-graphite">
       <SEO
         title="Home"
-        description="Amitabh Chondro Roy is an architectural designer and urban planning researcher in Bangladesh focused on human-centred, climate-responsive design and healthy cities."
+        description="Amitabh Chondro Roy is an architectural designer and urban planning researcher in Bangladesh, focused on climate-responsive design and healthy cities."
         path="/"
         profilePage
       />
@@ -52,8 +55,8 @@ export default function HomePage() {
             </Link>
           </div>
           <div className="space-y-14">
-            <ProjectSheet project={portfolioProjects[0]} index={0} ratio="aspect-[4/3] md:aspect-[16/8]" />
-            <ProjectSheet project={portfolioProjects[1]} index={1} ratio="aspect-[16/9] md:aspect-[16/8]" />
+            <ProjectSheet project={portfolioProjects[0]} index={0} ratio="aspect-[4/3] md:aspect-[16/8]" sizes={WIDE_SHEET} />
+            <ProjectSheet project={portfolioProjects[1]} index={1} ratio="aspect-[16/9] md:aspect-[16/8]" sizes={WIDE_SHEET} />
             <div className="grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
               <ProjectSheet project={portfolioProjects[2]} index={2} />
               <ProjectSheet project={portfolioProjects[3]} index={3} />

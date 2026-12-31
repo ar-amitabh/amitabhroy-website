@@ -4,7 +4,9 @@
   "version": "0.0.0",
   "type": "module",
   "scripts": {
+    "predev": "node scripts/image-sizes.mjs",
     "dev": "vite",
+    "prebuild": "node scripts/image-sizes.mjs",
     "build": "vite build",
     "postbuild": "node scripts/copy-deploy-readme.mjs && node scripts/prerender-routes.mjs && node scripts/build-sitemap.mjs && node scripts/check-csp-hash.mjs",
     "lint": "eslint .",

@@ -5,6 +5,7 @@ import { motion, useScroll, useSpring } from 'framer-motion';
 import SEO from '../components/SEO';
 import { extractFaqItems, getJournalPost, getRelatedPosts } from '../data/journal';
 import { markdownToPlainText, renderMarkdown } from '../lib/markdown';
+import { coverProps } from '../lib/images';
 import { sanitizeHtml, sanitizeUrl } from '../lib/sanitizeHtml';
 
 const publishedDate = (value: string) =>
@@ -192,8 +193,8 @@ export default function BlogArticlePage() {
               <img
                 src={coverImage}
                 alt={blog.imageAlt || blog.title}
-                width={1280}
-                height={800}
+                {...coverProps(coverImage)}
+                sizes="(min-width: 768px) 704px, 100vw"
                 loading="eager"
                 fetchPriority="high"
                 decoding="async"

@@ -21,6 +21,7 @@ import BeforeAfterSlider from '../brand/BeforeAfterSlider';
 import ProjectSheet, { isBoard, sheetNumber } from './ProjectSheet';
 import ProjectIndex from './ProjectIndex';
 import ZoomImage from './Lightbox';
+import { coverProps } from '../../lib/images';
 
 const factIcons: Record<string, LucideIcon> = {
   Sheet: Hash,
@@ -63,6 +64,8 @@ function CaseStudy({ project }: { project: PortfolioProject }) {
         <ZoomImage
           src={project.image}
           alt={project.imageAlt}
+          {...coverProps(project.image)}
+          sizes="max(100vw, 456px)"
           priority
           /* Fixed height so the page does not jump while the image loads. */
           className={`h-[min(56.25vw,78svh)] min-h-[16rem] w-full ${
@@ -182,7 +185,13 @@ export default function Work({ activeProject = null }: WorkProps) {
         </p>
         <div className="mt-10 grid grid-cols-1 gap-x-8 gap-y-14 md:grid-cols-2">
           {portfolioProjects.map((project, index) => (
-            <ProjectSheet key={project.slug} project={project} index={index} headingLevel="h2" />
+            <ProjectSheet
+              key={project.slug}
+              project={project}
+              index={index}
+              headingLevel="h2"
+              priority={index === 0}
+            />
           ))}
         </div>
         <div className="mt-20">

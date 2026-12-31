@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { portfolioProjects } from '../../data/projects';
+import { coverProps } from '../../lib/images';
 import { sheetNumber } from './ProjectSheet';
 
 /** The drawing list: every project on one line. */
@@ -19,6 +20,8 @@ export default function ProjectIndex() {
             <img
               src={project.image}
               alt=""
+              {...coverProps(project.image)}
+              sizes="96px"
               loading="lazy"
               className="hidden h-14 w-24 object-cover opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 md:block"
             />

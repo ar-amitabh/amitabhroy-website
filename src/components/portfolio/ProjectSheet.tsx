@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, MapPin } from 'lucide-react';
+import { coverProps } from '../../lib/images';
 import { DrawLine, Reveal } from '../brand/Motion';
 import type { PortfolioProject } from '../../data/projects';
 
@@ -13,9 +14,13 @@ interface Props {
   index: number;
   ratio?: string;
   headingLevel?: 'h2' | 'h3';
+  /** Width the picture is shown at, for the browser to pick a file. */
+  sizes?: string;
+  /** Set on a sheet that is visible as soon as the page opens. */
+  priority?: boolean;
 }
 
-export default function ProjectSheet({ project, index, ratio = 'aspect-[3/2]', headingLevel = 'h3' }: Props) {
+export default function ProjectSheet({ project, index, ratio = 'aspect-[3/2]', headingLevel = 'h3', sizes = '(min-width: 768px) 50vw, 100vw', priority = false }: Props) {
   const Heading = headingLevel;
   return (
     <article className="group">
@@ -25,7 +30,10 @@ export default function ProjectSheet({ project, index, ratio = 'aspect-[3/2]', h
           <img
             src={project.image}
             alt={project.imageAlt}
-            loading="lazy"
+            {...coverProps(project.image)}
+            sizes={sizes}
+            loading={priority ? 'eager' : 'lazy'}
+            fetchPriority={priority ? 'high' : undefined}
             className={`w-full ${ratio} ${
               isBoard(project)
                 ? 'object-contain p-3'
